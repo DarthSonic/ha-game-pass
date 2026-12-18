@@ -5,9 +5,13 @@ the devices you choose. A ready-made dashboard shows the new games of the last w
 art, what is coming, what is leaving, recommendations by genre and rating, and, if you use the Xbox
 integration of Home Assistant, your own Xbox.
 
+<!-- ha-marketplace:exclude-start -->
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DarthSonic&repository=ha-game-pass&category=integration)
+<!-- ha-marketplace:exclude-end -->
 [![Open your Home Assistant instance and start setting up Xbox Game Pass.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox_game_pass)
 [![Open your Home Assistant instance and import the notification blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FDarthSonic%2Fha-game-pass%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxbox_game_pass%2Fgame_pass_news.yaml)
+
+![The dashboard's Coming & going view: games coming to Game Pass with their dates and Day One marks, and games leaving with the days left](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/dashboard.jpg)
 
 - **No account, no API key.** The integration reads the public Game Pass catalog that xbox.com and the
   Xbox apps use, for your store region and language.
@@ -22,6 +26,7 @@ integration of Home Assistant, your own Xbox.
 
 Requires Home Assistant 2026.11 or later.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 **Marketplace:** use the first button above, or open *Settings → Marketplace* and add
@@ -31,6 +36,7 @@ Home Assistant. Once the repository is in the Marketplace catalog, searching for
 
 **Manual:** copy `custom_components/xbox_game_pass` into the `custom_components` folder of your
 configuration and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
@@ -153,6 +159,10 @@ are fetched when you open a game and kept for a day, so they do not fill the dat
 arrows or the arrow keys to move through the pictures; *Close*, Esc or a click outside closes it. On
 phones the details fill the screen.
 
+![The details of a game: trailer, rating, platforms, developer, size, age rating, store price and description](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/details.jpg)
+
+![On a phone: the list of new games, and the details of one game filling the screen](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/phone.jpg)
+
 The views are sections views, so the columns follow the screen: one on a phone, two on a tablet in
 portrait, more on monitors and TVs. To change the dashboard, open it, *⋮ → Edit dashboard → Take
 control*. Everything except the game lists are cards that come with Home Assistant.
@@ -167,6 +177,10 @@ strategy:
   # max_columns: 4     most columns on wide screens
   # layout: grid       game lists as cover grids instead of lists
 ```
+
+With `layout: grid` the lists become grids of covers, here the *Discover* view:
+
+![The Discover view as cover grids: recommendations and the most popular games on console and on PC](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/grid.jpg)
 
 ### Game list card
 
