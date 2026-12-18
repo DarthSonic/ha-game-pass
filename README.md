@@ -86,7 +86,8 @@ database, so they do not grow it.
 A game is new when Microsoft lists it as *recently added* for the platform and its Game Pass date lies
 within the window. Only the date of that platform's pass counts, so a newer date of another pass (such
 as Premium) does not make an old game look new. The one exception is an EA Play game without a date of
-its own: it came to Game Pass with EA Play and takes the EA Play date. For EA Play, which has no
+its own: it came to Game Pass with EA Play and takes the EA Play date. A listed game without any
+date counts as new and is shown without one. For EA Play, which has no
 *recently added* list, the EA Play date counts. The first check after
 setup only learns the lists; from the second check on, every change fires a *News* event. A list that
 cannot be read keeps its last content, so a short outage never makes games look new or gone.

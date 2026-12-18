@@ -1116,9 +1116,13 @@ class XboxGamePassGamesCard extends HTMLElement {
     const slides = this._dialog.querySelector(".slides");
     if (slides) {
       slides.addEventListener("scroll", () => this._onScroll(), { passive: true });
-      slides.addEventListener("scrollend", () => {
+      // A swipe or wheel takes over from a step that is still gliding.
+      const forget = () => {
         this._target = null;
-      });
+      };
+      slides.addEventListener("scrollend", forget);
+      slides.addEventListener("pointerdown", forget, { passive: true });
+      slides.addEventListener("wheel", forget, { passive: true });
     }
     if (hadFocus || (this._dialog.open && !this.shadowRoot.activeElement)) {
       // The new content replaced the focused button; keep keys working in the dialog.
