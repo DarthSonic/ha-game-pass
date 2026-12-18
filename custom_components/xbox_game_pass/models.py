@@ -79,10 +79,10 @@ class Game:
     def entry_date(self, platform: str) -> datetime | None:
         """When the product joined (or joins) Game Pass on a platform.
 
-        The pass of that platform counts first: other passes (Premium, EA Play) have
-        their own dates, which would make old games look new. Only a console or PC game
-        without any date of its own pass, like an EA Play game that came to Game Pass
-        through EA Play, takes the latest date of the passes it has.
+        Only the pass of that platform counts: other passes (Premium) have their own
+        dates, which would make old games look new. The one exception is EA Play: an EA
+        Play game comes to console and PC Game Pass with EA Play, and its console or PC
+        pass then has no date at all, so it takes the EA Play date.
         """
         if platform == PLATFORM_CONSOLE and self.console_date is not None:
             return self.console_date
@@ -92,8 +92,10 @@ class Game:
                 return dates.entry
         if platform not in (PLATFORM_CONSOLE, PLATFORM_PC) or any(d.entry_tba for d in own):
             return None
-        others = [d.entry for d in self.passes.values() if d.entry is not None]
-        return max(others) if others else None
+        for dates in self._pass_values(PLATFORM_EA_PLAY):
+            if dates.entry is not None:
+                return dates.entry
+        return None
 
     def entry_tba(self, platform: str) -> bool:
         """True when the product is announced for the platform without a date."""

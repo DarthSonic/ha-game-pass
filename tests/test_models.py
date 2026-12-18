@@ -63,8 +63,8 @@ def test_ea_play_game_without_console_date() -> None:
     assert mysims.entry_date("console") == datetime(2026, 11, 5, 17, tzinfo=UTC)
 
 
-def test_own_pass_date_wins_over_other_passes() -> None:
-    """A newer date of another pass does not make an old console game new."""
+def test_only_ea_play_dates_are_borrowed() -> None:
+    """A newer Premium date makes no game new; only EA Play fills a missing date."""
     parsed = parse_game(
         "TEST",
         {
@@ -76,9 +76,24 @@ def test_own_pass_date_wins_over_other_passes() -> None:
         },
         None,
     )
+    assert parsed is not None
     assert parsed.entry_date("console") == datetime(2022, 6, 30, tzinfo=UTC)
-    assert parsed.entry_date("pc") == datetime(2026, 12, 15, tzinfo=UTC)  # no PC pass date
+    assert parsed.entry_date("pc") is None  # the Premium date is not taken
     assert parsed.entry_date("ea_play") is None
+
+    both = parse_game(
+        "TEST2",
+        {
+            "ProductTitle": "EA game",
+            "PassMetadataByPassProductId": {
+                "CFQ7TTC0K5DH": {"EntryDateUTC": "2026-11-05T17:00:00Z"},
+                "CFQ7TTC0P85B": {"EntryDateUTC": "2026-12-15T00:00:00Z"},
+            },
+        },
+        None,
+    )
+    assert both is not None
+    assert both.entry_date("pc") == datetime(2026, 11, 5, 17, tzinfo=UTC)
 
 
 def test_pc_variant_pass_is_not_ea_play() -> None:

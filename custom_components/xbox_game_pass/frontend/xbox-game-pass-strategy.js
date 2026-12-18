@@ -979,6 +979,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._games = [];
     this._current = null;
     this._slide = 0;
+    this._target = null;
     this._frame = 0;
   }
 
@@ -1111,9 +1112,13 @@ class XboxGamePassGamesCard extends HTMLElement {
       canPlayHls: canPlayHls(),
     });
     this._slide = 0;
+    this._target = null;
     const slides = this._dialog.querySelector(".slides");
     if (slides) {
       slides.addEventListener("scroll", () => this._onScroll(), { passive: true });
+      slides.addEventListener("scrollend", () => {
+        this._target = null;
+      });
     }
     if (hadFocus || (this._dialog.open && !this.shadowRoot.activeElement)) {
       // The new content replaced the focused button; keep keys working in the dialog.
@@ -1129,7 +1134,11 @@ class XboxGamePassGamesCard extends HTMLElement {
     const slides = this._slides();
     if (!slides) return;
     const count = slides.children.length;
-    const target = Math.min(count - 1, Math.max(0, this._slide + delta));
+    // While the slides still glide, the shown slide is the old one: count on from where
+    // the last step goes, so quick clicks and key presses are not lost.
+    const from = this._target ?? this._slide;
+    const target = Math.min(count - 1, Math.max(0, from + delta));
+    this._target = target;
     slides.scrollTo({ left: target * slides.clientWidth });
   }
 
@@ -1141,6 +1150,7 @@ class XboxGamePassGamesCard extends HTMLElement {
       if (!slides || !slides.clientWidth) return;
       const count = slides.children.length;
       const index = Math.min(count - 1, Math.round(slides.scrollLeft / slides.clientWidth));
+      if (index === this._target) this._target = null;
       if (index === this._slide) return;
       this._slide = index;
       const counter = this._dialog.querySelector(".counter");
