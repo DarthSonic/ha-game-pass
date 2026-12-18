@@ -45,12 +45,14 @@ for (const view of dashboard.views) {
       const html = R.listHtml(games, card.kind, T, hass, { showPlatforms: card.show_platforms });
       lists.push({ entity: card.entity, kind: card.kind, count: games.length, html });
       if (!dialog && games.length && details) {
-        const ctx = { kind: card.kind, T, hass, showPlatforms: card.show_platforms, canPlayHls: true };
+        const ctx = { kind: card.kind, T, hass, showPlatforms: card.show_platforms, trailers: "hlsjs" };
         dialog = {
           game: games[0].title,
           loading: R.dialogHtml(games[0], null, "loading", ctx),
           done: R.dialogHtml(games[0], details, "done", ctx),
-          failed: R.dialogHtml(games[0], null, "error", { ...ctx, canPlayHls: false }),
+          native: R.dialogHtml(games[0], details, "done", { ...ctx, trailers: "native" }),
+          no_video: R.dialogHtml(games[0], details, "done", { ...ctx, trailers: "none" }),
+          failed: R.dialogHtml(games[0], null, "error", { ...ctx, trailers: "none" }),
         };
       }
     }

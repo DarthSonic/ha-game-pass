@@ -110,6 +110,7 @@ const TEXT = {
       failed: "More details could not be loaded right now.",
       screenshot: "Screenshot {n} of {total}",
       trailer: "Trailer",
+      trailerFailed: "This trailer cannot be played here.",
     },
     form: {
       entity: "Game list (sensor)",
@@ -190,6 +191,7 @@ const TEXT = {
       failed: "Weitere Details konnten gerade nicht geladen werden.",
       screenshot: "Screenshot {n} von {total}",
       trailer: "Trailer",
+      trailerFailed: "Dieser Trailer lässt sich hier nicht abspielen.",
     },
     form: {
       entity: "Spieleliste (Sensor)",
@@ -701,16 +703,19 @@ function statusText(game, kind, T, hass) {
   return "";
 }
 
-function slidesHtml(game, details, T, canPlayHls) {
+function slidesHtml(game, details, T, trailers) {
   const D = T.details;
   const slides = [];
-  if (details && canPlayHls) {
+  if (details && (trailers === "native" || trailers === "hlsjs")) {
+    // Native playback gets the stream as its source; for hls.js the card attaches the
+    // player once the dialog is shown (see _attachTrailers).
+    const source = trailers === "native" ? "src" : "data-hls";
     for (const trailer of details.trailers || []) {
       const src = safeUrl(trailer.hls);
       if (!src) continue;
       const poster = sized(trailer.preview, 1280);
       slides.push(
-        `<figure class="slide"><video controls preload="none" playsinline src="${esc(src)}"` +
+        `<figure class="slide"><video controls preload="none" playsinline ${source}="${esc(src)}"` +
           (poster ? ` poster="${esc(poster)}"` : "") +
           ` aria-label="${esc(trailer.title || D.trailer)}"></video></figure>`,
       );
@@ -734,9 +739,9 @@ function slidesHtml(game, details, T, canPlayHls) {
 }
 
 function dialogHtml(game, details, state, ctx) {
-  const { kind, T, hass, showPlatforms, canPlayHls } = ctx;
+  const { kind, T, hass, showPlatforms, trailers } = ctx;
   const D = T.details;
-  const slides = slidesHtml(game, details, T, canPlayHls);
+  const slides = slidesHtml(game, details, T, trailers);
   const many = slides.length > 1;
   const media = slides.length
     ? `<div class="media"><div class="slides">${slides.join("")}</div>` +
@@ -870,6 +875,12 @@ const CARD_STYLE = `
     max-height: 62dvh; display: flex; align-items: center; justify-content: center;
   }
   .slide img, .slide video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .slide { position: relative; }
+  .slide-note {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0;
+    max-width: 80%; padding: 8px 14px; border-radius: 8px; text-align: center;
+    background: rgba(0, 0, 0, 0.72); color: #fff;
+  }
   .nav {
     all: unset; position: absolute; top: 50%; transform: translateY(-50%);
     width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
@@ -952,18 +963,46 @@ const CARD_STYLE = `
 
 /* --- game list card: element ----------------------------------------------------- */
 
-let hlsSupport;
-function canPlayHls() {
-  if (hlsSupport === undefined) {
+// Microsoft's trailers are HLS streams of fMP4 parts with a separate audio track. Apple's
+// WebKit plays them itself; Chromium-based browsers (Chrome, Edge, Android, the Companion
+// app) claim HLS support but refuse these streams, so they get hls.js, which plays them
+// through Media Source Extensions. hls.js ships with the integration (frontend/vendor) and
+// is loaded only when a game with a trailer is opened. The path follows STRATEGY_URL in
+// const.py; the file ends in .js, which every server sends as JavaScript (a module needs that).
+const HLS_URL = "/xbox_game_pass_frontend/vendor/hls.min.js?v=1.7.5";
+
+let trailerMode;
+function trailerPlayback() {
+  if (trailerMode === undefined) {
+    trailerMode = "none";
     try {
-      hlsSupport = Boolean(
+      const native = Boolean(
         document.createElement("video").canPlayType("application/vnd.apple.mpegurl"),
       );
+      const apple = /Apple/.test(navigator.vendor || "");
+      const mse = "MediaSource" in window || "ManagedMediaSource" in window;
+      if (native && apple) trailerMode = "native";
+      else if (mse) trailerMode = "hlsjs";
+      else if (native) trailerMode = "native";
     } catch (err) {
-      hlsSupport = false;
+      trailerMode = "none";
     }
   }
-  return hlsSupport;
+  return trailerMode;
+}
+
+let hlsModule;
+function loadHls() {
+  if (!hlsModule) {
+    hlsModule = import(HLS_URL).then(
+      (module) => module.default,
+      (err) => {
+        hlsModule = undefined; // try again with the next dialog
+        throw err;
+      },
+    );
+  }
+  return hlsModule;
 }
 
 // Details already fetched in this browser tab, by game id.
@@ -981,6 +1020,11 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._slide = 0;
     this._target = null;
     this._frame = 0;
+    this._players = new Set();
+  }
+
+  disconnectedCallback() {
+    this._stopTrailers();
   }
 
   connectedCallback() {
@@ -1104,13 +1148,15 @@ class XboxGamePassGamesCard extends HTMLElement {
   _renderDialog(details, state) {
     const { game, kind, showPlatforms } = this._current;
     const hadFocus = this._dialog.open && this.shadowRoot.activeElement !== null;
+    this._stopTrailers();
     this._dialog.innerHTML = dialogHtml(game, details, state, {
       kind,
       T: texts(this._hass),
       hass: this._hass,
       showPlatforms,
-      canPlayHls: canPlayHls(),
+      trailers: trailerPlayback(),
     });
+    this._attachTrailers();
     this._slide = 0;
     this._target = null;
     const slides = this._dialog.querySelector(".slides");
@@ -1197,8 +1243,63 @@ class XboxGamePassGamesCard extends HTMLElement {
 
   _onDialogClose() {
     this._dialog.querySelectorAll("video").forEach((video) => video.pause());
+    this._stopTrailers();
     this._dialog.innerHTML = "";
     this._current = null;
+  }
+
+  async _attachTrailers() {
+    const videos = [...this._dialog.querySelectorAll("video[data-hls]")];
+    if (!videos.length) return;
+    let Hls;
+    try {
+      Hls = await loadHls();
+    } catch (err) {
+      videos.forEach((video) => this._trailerFailed(video));
+      return;
+    }
+    for (const video of videos) {
+      // The dialog may have closed or changed while hls.js was loading.
+      if (!video.isConnected) continue;
+      if (!Hls.isSupported()) {
+        this._trailerFailed(video);
+        continue;
+      }
+      // Only the playlists load now; the video itself loads once it is played.
+      const hls = new Hls({ autoStartLoad: false, capLevelToPlayerSize: true, enableWorker: false });
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        hls.startLoad();
+      };
+      video.addEventListener("play", start);
+      video.addEventListener("seeking", start);
+      hls.on(Hls.Events.ERROR, (event, data) => {
+        if (!data.fatal) return;
+        hls.destroy();
+        this._players.delete(hls);
+        this._trailerFailed(video);
+      });
+      hls.loadSource(video.dataset.hls);
+      hls.attachMedia(video);
+      this._players.add(hls);
+    }
+  }
+
+  _stopTrailers() {
+    for (const hls of this._players) hls.destroy();
+    this._players.clear();
+  }
+
+  _trailerFailed(video) {
+    const slide = video.closest(".slide");
+    if (!slide || slide.querySelector(".slide-note")) return;
+    video.controls = false;
+    const note = document.createElement("p");
+    note.className = "slide-note";
+    note.textContent = texts(this._hass).details.trailerFailed;
+    slide.append(note);
   }
 
   static getStubConfig(hass) {

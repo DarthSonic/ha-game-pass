@@ -146,8 +146,8 @@ dashboard finds the entities on its own and has four views:
   gamerscore, friends, time in game over the last week, the console, free storage and whether the new
   games fit on it.
 
-**Click a game** (its cover or its title) to open its details: a carousel of screenshots, the trailer
-where the browser can play it (Safari and the iOS app, among others), the full description,
+**Click a game** (its cover or its title) to open its details: a carousel of screenshots and
+trailers (with sound, in current browsers and the Companion apps), the full description,
 genres, rating, platforms, size, age rating and store price, and a link to the store page. The details
 are fetched when you open a game and kept for a day, so they do not fill the database. Swipe, use the
 arrows or the arrow keys to move through the pictures; *Close*, Esc or a click outside closes it. On
@@ -192,7 +192,8 @@ per day or week (*Settings → Devices & services → Helpers → Create helper 
 
 The integration only reads public catalog data from `catalog.gamepass.com`; it sends no personal data
 and needs no sign-in. Pictures and trailers in the dashboard load in your browser straight from
-Microsoft's image and video servers. These endpoints are not documented by Microsoft and can change; when they do, the
+Microsoft's image and video servers. The trailer player ([hls.js](https://github.com/video-dev/hls.js))
+comes with the integration and loads from your Home Assistant, not from the internet. These endpoints are not documented by Microsoft and can change; when they do, the
 entities keep their last data and the logs say what failed.
 
 This project is not affiliated with or endorsed by Microsoft. Xbox and Game Pass are trademarks of
@@ -231,5 +232,6 @@ release.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). The integration includes hls.js 1.7.5 (Apache License 2.0), see
+[frontend/vendor](custom_components/xbox_game_pass/frontend/vendor/README.md).
 <!-- ha-marketplace:exclude-end -->

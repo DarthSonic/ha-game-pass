@@ -244,9 +244,15 @@ async def test_game_dialog(
     assert "<script>" not in done
     assert "javascript:" not in done
     assert (
-        '<video controls preload="none" playsinline src="https://cdn.trailers.xboxservices.com/'
+        '<video controls preload="none" playsinline data-hls="https://cdn.trailers.xboxservices.com/'
         in done
     )
+    native = dialog["native"]
+    assert (
+        '<video controls preload="none" playsinline src="https://cdn.trailers.xboxservices.com/'
+        in native
+    )
+    assert "<video" not in dialog["no_video"]
     assert "apps.1.shot?w=2560 2560w" in done
     assert '<span class="counter">1 / 2</span>' in done
     assert "id Software" in done and "Bethesda Softworks" in done
