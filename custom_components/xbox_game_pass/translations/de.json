@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xbox Game Pass",
+        "description": "Wähle die Store-Region und die Sprache für Titel, Genres und Links. Beides ist mit deinen Home-Assistant-Einstellungen vorbelegt.",
+        "data": {
+          "market": "Store-Region",
+          "language": "Sprache"
+        },
+        "data_description": {
+          "market": "Ländercode mit zwei Buchstaben, zum Beispiel DE, AT oder CH. Katalog, Preise und Termine hängen davon ab.",
+          "language": "Sprachcode, zum Beispiel de-DE oder en-US."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Game-Pass-Katalog ist nicht erreichbar. Versuche es später noch einmal.",
+      "no_catalog": "Für diese Region gibt es keinen Game-Pass-Katalog."
+    },
+    "abort": {
+      "already_configured": "Diese Region und Sprache sind schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Game-Pass-Optionen",
+        "data": {
+          "platforms": "Plattformen",
+          "window_weeks": "Neue Spiele der letzten Wochen",
+          "include_dlc": "Erweiterungen und Season Passes mitzählen",
+          "scan_interval": "Prüfen alle",
+          "catalog_details": "Details des ganzen Katalogs laden"
+        },
+        "data_description": {
+          "platforms": "Je Plattform entsteht ein Gerät mit Sensoren, Kalender und Ereignis-Entität, dazu eines für alle Plattformen zusammen.",
+          "window_weeks": "Wie weit die Sensoren für neue Spiele zurückschauen. Microsoft führt etwa die letzten acht Wochen.",
+          "include_dlc": "Die Listen von Microsoft enthalten auch Erweiterungen zu Game-Pass-Spielen. Sie sind standardmäßig ausgeblendet.",
+          "scan_interval": "Stunden zwischen zwei Prüfungen. Kurz nach einem bekannten Start- oder Endtermin wird zusätzlich geprüft.",
+          "catalog_details": "Nötig für den Genre-Filter und Empfehlungen aus dem ganzen Katalog. Wird einmal am Tag im Hintergrund geladen."
+        }
+      }
+    },
+    "error": {
+      "no_platform": "Wähle mindestens eine Plattform."
+    }
+  },
+  "selector": {
+    "platforms": {
+      "options": {
+        "console": "Game Pass auf der Konsole",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play"
+      }
+    }
+  },
+  "device": {
+    "console": { "name": "Game Pass Konsole" },
+    "pc": { "name": "PC Game Pass" },
+    "ea_play": { "name": "EA Play" },
+    "all": { "name": "Game Pass gesamt" }
+  },
+  "entity": {
+    "calendar": {
+      "calendar": { "name": "Termine" }
+    },
+    "event": {
+      "game_news": {
+        "name": "Neuigkeiten",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "added": "Neu dazugekommen",
+              "announced": "Angekündigt",
+              "leaving": "Verlässt bald den Game Pass"
+            }
+          },
+          "platform": { "name": "Plattform" },
+          "count": { "name": "Anzahl" },
+          "titles": { "name": "Titel" },
+          "games": { "name": "Spiele" }
+        }
+      }
+    },
+    "number": {
+      "min_rating": { "name": "Mindestwertung" }
+    },
+    "select": {
+      "genre_filter": {
+        "name": "Genre-Filter",
+        "state": { "all": "Alle Genres" }
+      },
+      "platform_filter": {
+        "name": "Plattform-Filter",
+        "state": {
+          "all": "Alle Plattformen",
+          "console": "Konsole",
+          "pc": "PC",
+          "ea_play": "EA Play"
+        }
+      }
+    },
+    "sensor": {
+      "new_games": { "name": "Neue Spiele", "unit_of_measurement": "Spiele" },
+      "coming_soon": { "name": "Demnächst", "unit_of_measurement": "Spiele" },
+      "leaving_soon": { "name": "Verlässt bald", "unit_of_measurement": "Spiele" },
+      "next_arrival": { "name": "Nächster Neuzugang" },
+      "next_departure": { "name": "Nächster Abgang" },
+      "popular": { "name": "Am beliebtesten" },
+      "catalog_size": { "name": "Katalogumfang", "unit_of_measurement": "Spiele" },
+      "new_games_value": { "name": "Wert der neuen Spiele" },
+      "recommendations": { "name": "Empfehlungen", "unit_of_measurement": "Spiele" }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Der Game-Pass-Katalog konnte nicht gelesen werden: {error}"
+    }
+  }
+}

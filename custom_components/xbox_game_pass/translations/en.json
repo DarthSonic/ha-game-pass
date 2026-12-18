@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xbox Game Pass",
+        "description": "Choose the store region and the language of titles, genres and links. Both default to your Home Assistant settings.",
+        "data": {
+          "market": "Store region",
+          "language": "Language"
+        },
+        "data_description": {
+          "market": "Two-letter country code, for example US, GB or DE. The catalog, prices and dates depend on it.",
+          "language": "Language code, for example en-US or de-DE."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The Game Pass catalog could not be reached. Try again later.",
+      "no_catalog": "There is no Game Pass catalog for this region."
+    },
+    "abort": {
+      "already_configured": "This region and language are already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Game Pass options",
+        "data": {
+          "platforms": "Platforms",
+          "window_weeks": "New games of the last weeks",
+          "include_dlc": "Include add-ons and season passes",
+          "scan_interval": "Check every",
+          "catalog_details": "Load details of the whole catalog"
+        },
+        "data_description": {
+          "platforms": "A device with sensors, a calendar and an event entity is created for each platform, and one for all platforms together.",
+          "window_weeks": "How far back the 'new games' sensors look. Microsoft lists about the last eight weeks.",
+          "include_dlc": "Microsoft's lists also contain add-ons of Game Pass games. They are left out by default.",
+          "scan_interval": "Hours between two checks. A check is also run shortly after a known arrival or departure time.",
+          "catalog_details": "Needed for the genre filter and recommendations over the whole catalog. Loaded once a day in the background."
+        }
+      }
+    },
+    "error": {
+      "no_platform": "Choose at least one platform."
+    }
+  },
+  "selector": {
+    "platforms": {
+      "options": {
+        "console": "Game Pass on console",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play"
+      }
+    }
+  },
+  "device": {
+    "console": { "name": "Game Pass Console" },
+    "pc": { "name": "PC Game Pass" },
+    "ea_play": { "name": "EA Play" },
+    "all": { "name": "Game Pass Overall" }
+  },
+  "entity": {
+    "calendar": {
+      "calendar": { "name": "Schedule" }
+    },
+    "event": {
+      "game_news": {
+        "name": "News",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "added": "Added",
+              "announced": "Announced",
+              "leaving": "Leaving soon"
+            }
+          },
+          "platform": { "name": "Platform" },
+          "count": { "name": "Count" },
+          "titles": { "name": "Titles" },
+          "games": { "name": "Games" }
+        }
+      }
+    },
+    "number": {
+      "min_rating": { "name": "Minimum rating" }
+    },
+    "select": {
+      "genre_filter": {
+        "name": "Genre filter",
+        "state": { "all": "All genres" }
+      },
+      "platform_filter": {
+        "name": "Platform filter",
+        "state": {
+          "all": "All platforms",
+          "console": "Console",
+          "pc": "PC",
+          "ea_play": "EA Play"
+        }
+      }
+    },
+    "sensor": {
+      "new_games": { "name": "New games", "unit_of_measurement": "games" },
+      "coming_soon": { "name": "Coming soon", "unit_of_measurement": "games" },
+      "leaving_soon": { "name": "Leaving soon", "unit_of_measurement": "games" },
+      "next_arrival": { "name": "Next arrival" },
+      "next_departure": { "name": "Next departure" },
+      "popular": { "name": "Most popular" },
+      "catalog_size": { "name": "Catalog size", "unit_of_measurement": "games" },
+      "new_games_value": { "name": "Value of new games" },
+      "recommendations": { "name": "Recommendations", "unit_of_measurement": "games" }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "The Game Pass catalog could not be read: {error}"
+    }
+  }
+}

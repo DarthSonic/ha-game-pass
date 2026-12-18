@@ -1,0 +1,373 @@
+"""Data model of a Game Pass product, parsed from the catalog responses."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta
+from typing import Any
+
+from homeassistant.util import dt as dt_util
+
+from .const import PASS_IDS, PLATFORM_CONSOLE, PLATFORM_EA_PLAY, PLATFORM_PC, TBA_YEAR
+
+# Microsoft's platform names, mapped to short, stable names for attributes.
+_PLATFORM_NAMES = {
+    "XboxSeriesX": "xbox_series",
+    "XboxOne": "xbox_one",
+    "PC": "pc",
+    "XCloud": "cloud",
+    "Handheld": "handheld",
+}
+_SLUG_RE = re.compile(r"[^a-z0-9]+")
+DESCRIPTION_MAX = 300
+# Limits for the details a dashboard asks for when a game is opened.
+FULL_DESCRIPTION_MAX = 5000
+SCREENSHOTS_MAX = 12
+TRAILERS_MAX = 3
+
+
+@dataclass(slots=True)
+class PassDates:
+    """When a product joins and leaves one pass."""
+
+    entry: datetime | None = None
+    exit: datetime | None = None
+    entry_tba: bool = False
+
+
+@dataclass(slots=True)
+class Game:
+    """One product of the Game Pass catalog."""
+
+    id: str
+    title: str
+    description: str | None = None
+    developer: str | None = None
+    publisher: str | None = None
+    genres: list[str] = field(default_factory=list)
+    release_date: datetime | None = None
+    tile: str | None = None
+    poster: str | None = None
+    hero: str | None = None
+    platforms: list[str] = field(default_factory=list)
+    cloud: bool = False
+    product_type: str | None = None
+    rating: float | None = None
+    rating_count: int | None = None
+    size_bytes: int | None = None
+    price: float | None = None
+    price_formatted: str | None = None
+    currency: str | None = None
+    sale_price: float | None = None
+    ea_play: bool = False
+    age_rating: str | None = None
+    xbox_title_id: str | None = None
+    console_date: datetime | None = None
+    passes: dict[str, PassDates] = field(default_factory=dict)
+
+    # --- derived values -------------------------------------------------------
+
+    @property
+    def is_dlc(self) -> bool:
+        """True for add-ons, season passes and other non-game products."""
+        return self.product_type not in (None, "Game")
+
+    def _pass_values(self, platform: str) -> list[PassDates]:
+        return [self.passes[pid] for pid in PASS_IDS.get(platform, ()) if pid in self.passes]
+
+    def entry_date(self, platform: str) -> datetime | None:
+        """When the product joined (or joins) Game Pass on a platform.
+
+        The pass of that platform counts first: other passes (Premium, EA Play) have
+        their own dates, which would make old games look new. Only a console or PC game
+        without any date of its own pass, like an EA Play game that came to Game Pass
+        through EA Play, takes the latest date of the passes it has.
+        """
+        if platform == PLATFORM_CONSOLE and self.console_date is not None:
+            return self.console_date
+        own = self._pass_values(platform)
+        for dates in own:
+            if dates.entry is not None:
+                return dates.entry
+        if platform not in (PLATFORM_CONSOLE, PLATFORM_PC) or any(d.entry_tba for d in own):
+            return None
+        others = [d.entry for d in self.passes.values() if d.entry is not None]
+        return max(others) if others else None
+
+    def entry_tba(self, platform: str) -> bool:
+        """True when the product is announced for the platform without a date."""
+        values = self._pass_values(platform)
+        return bool(values) and all(d.entry_tba and d.entry is None for d in values)
+
+    def exit_date(self, platform: str) -> datetime | None:
+        """When the product leaves Game Pass on a platform, if announced."""
+        for dates in self._pass_values(platform):
+            if dates.exit is not None:
+                return dates.exit
+        exits = [d.exit for d in self.passes.values() if d.exit is not None]
+        return min(exits) if exits else None
+
+    def store_url(self, language: str) -> str:
+        """Link to the product page on xbox.com."""
+        slug = _SLUG_RE.sub("-", self.title.lower()).strip("-") or "game"
+        return f"https://www.xbox.com/{language.lower()}/games/store/{slug}/{self.id}"
+
+    def is_day_one(self, platform: str) -> bool:
+        """True when the game joins Game Pass on its release day."""
+        entry = self.entry_date(platform)
+        if entry is None or self.release_date is None:
+            return False
+        return abs(entry - self.release_date) <= timedelta(days=2)
+
+    def as_attribute(
+        self,
+        language: str,
+        *,
+        date: datetime | None = None,
+        exit_date: datetime | None = None,
+        tba: bool = False,
+        day_one: bool = False,
+        game_pass: list[str] | None = None,
+    ) -> dict[str, Any]:
+        """Compact dictionary for entity attributes and event data."""
+        data: dict[str, Any] = {
+            "id": self.id,
+            "title": self.title,
+            "image": image_url(self.tile, 300),
+            "hero": image_url(self.hero, 1280),
+            "url": self.store_url(language),
+            "date": date.isoformat() if date else None,
+        }
+        if tba:
+            data["date_tba"] = True
+        if exit_date is not None:
+            data["exit"] = exit_date.isoformat()
+        if day_one:
+            data["day_one"] = True
+        if game_pass is not None:
+            data["game_pass"] = game_pass
+        data.update(
+            {
+                "genres": self.genres,
+                "rating": self.rating,
+                "rating_count": self.rating_count,
+                "platforms": self.platforms,
+                "cloud": self.cloud,
+                "size_gb": round(self.size_bytes / 1024**3, 1) if self.size_bytes else None,
+                "price": self.price,
+                "price_formatted": self.price_formatted,
+                "release_date": self.release_date.date().isoformat() if self.release_date else None,
+                "ea_play": self.ea_play,
+                "dlc": self.is_dlc,
+                "age_rating": self.age_rating,
+                "xbox_title_id": self.xbox_title_id,
+            }
+        )
+        return data
+
+    # --- storage --------------------------------------------------------------
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize for the integration's store."""
+        data = asdict(self)
+        for key in ("release_date", "console_date"):
+            data[key] = data[key].isoformat() if data[key] else None
+        data["passes"] = {
+            pid: {
+                "entry": d.entry.isoformat() if d.entry else None,
+                "exit": d.exit.isoformat() if d.exit else None,
+                "entry_tba": d.entry_tba,
+            }
+            for pid, d in self.passes.items()
+        }
+        return data
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Game:
+        """Restore a game the store saved."""
+        values = dict(data)
+        for key in ("release_date", "console_date"):
+            values[key] = _parse_date(values.get(key))
+        values["passes"] = {
+            pid: PassDates(
+                entry=_parse_date(d.get("entry")),
+                exit=_parse_date(d.get("exit")),
+                entry_tba=bool(d.get("entry_tba")),
+            )
+            for pid, d in (values.get("passes") or {}).items()
+        }
+        known = set(cls.__dataclass_fields__)
+        return cls(**{k: v for k, v in values.items() if k in known})
+
+
+@dataclass(slots=True)
+class GameMedia:
+    """What a dashboard shows when a game is opened: full text, screenshots, trailers."""
+
+    description: str | None = None
+    screenshots: list[str] = field(default_factory=list)
+    trailers: list[dict[str, str | None]] = field(default_factory=list)
+
+
+def _https(url: Any) -> str | None:
+    if not isinstance(url, str) or not url:
+        return None
+    if url.startswith("//"):
+        url = f"https:{url}"
+    return url if url.startswith("https://") else None
+
+
+def parse_media(remote: dict[str, Any] | None) -> GameMedia:
+    """Description, screenshots and trailers from a RemoteHighSapphire0 product."""
+    remote = remote or {}
+    description = remote.get("ProductDescription") or remote.get("ProductDescriptionShort")
+    if isinstance(description, str):
+        description = description.replace("\r\n", "\n").strip() or None
+        if description and len(description) > FULL_DESCRIPTION_MAX:
+            description = description[: FULL_DESCRIPTION_MAX - 1].rstrip() + "…"
+    else:
+        description = None
+
+    screenshots: list[str] = []
+    for shot in remote.get("Screenshots") or []:
+        url = _https((shot or {}).get("URL") or (shot or {}).get("URI"))
+        if url and url not in screenshots:
+            screenshots.append(url)
+    trailers: list[dict[str, str | None]] = []
+    for trailer in remote.get("Trailers") or []:
+        if not isinstance(trailer, dict):
+            continue
+        formats = trailer.get("FormatURL") or {}
+        hls = _https(formats.get("Hls"))
+        if not hls:
+            continue
+        trailers.append(
+            {
+                "title": trailer.get("Caption") or trailer.get("Title") or None,
+                "hls": hls,
+                "preview": _https(trailer.get("PreviewImageURL")),
+            }
+        )
+    return GameMedia(
+        description=description,
+        screenshots=screenshots[:SCREENSHOTS_MAX],
+        trailers=trailers[:TRAILERS_MAX],
+    )
+
+
+def image_url(url: str | None, width: int) -> str | None:
+    """Full image URL, scaled down by Microsoft's image service."""
+    if not url:
+        return None
+    if url.startswith("//"):
+        url = f"https:{url}"
+    separator = "&" if "?" in url else "?"
+    return f"{url}{separator}w={width}"
+
+
+def _parse_date(value: Any) -> datetime | None:
+    if not value or not isinstance(value, str):
+        return None
+    parsed = dt_util.parse_datetime(value)
+    if parsed is None:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt_util.UTC)
+    return parsed
+
+
+def _parse_pass_date(value: Any) -> tuple[datetime | None, bool]:
+    """Parse a pass date; the second value is True for 'date not announced'."""
+    parsed = _parse_date(value)
+    if parsed is not None and parsed.year >= TBA_YEAR:
+        return None, True
+    return parsed, False
+
+
+def _image(remote: dict[str, Any], mobile: dict[str, Any], remote_key: str, mobile_key: str):
+    value = (remote.get(remote_key) or {}).get("URL") or (mobile.get(mobile_key) or {}).get("URI")
+    return value or None
+
+
+def _platforms(remote: dict[str, Any], mobile: dict[str, Any]) -> list[str]:
+    available = remote.get("AvailablePlatforms")
+    if available:
+        return [_PLATFORM_NAMES[p] for p in available if p in _PLATFORM_NAMES]
+    result: list[str] = []
+    generations = mobile.get("XboxConsoleGenCompatible") or []
+    allowed = mobile.get("AllowedPlatforms") or []
+    if "Windows.Xbox" in allowed:
+        if "ConsoleGen9" in generations:
+            result.append("xbox_series")
+        if "ConsoleGen8" in generations:
+            result.append("xbox_one")
+    if "Windows.Desktop" in allowed:
+        result.append("pc")
+    return result
+
+
+def parse_game(
+    store_id: str, remote: dict[str, Any] | None, mobile: dict[str, Any] | None
+) -> Game | None:
+    """Build a game from the two product responses; None if neither has a title."""
+    remote = remote or {}
+    mobile = mobile or {}
+    title = remote.get("ProductTitle") or mobile.get("ProductTitle")
+    if not title:
+        return None
+
+    passes: dict[str, PassDates] = {}
+    for pass_id, dates in (remote.get("PassMetadataByPassProductId") or {}).items():
+        if not isinstance(dates, dict):
+            continue
+        entry, tba = _parse_pass_date(dates.get("EntryDateUTC"))
+        exit_, _ = _parse_pass_date(dates.get("ExitDateUTC"))
+        passes[pass_id] = PassDates(entry=entry, exit=exit_, entry_tba=tba)
+
+    console_date, console_tba = _parse_pass_date(mobile.get("ConsoleComingSoonDate"))
+    price = (remote.get("AnonymousPrice") or {}).get("MSRP") or {}
+    sale = (remote.get("AnonymousPrice") or {}).get("SalePrice") or {}
+    review_count = mobile.get("ReviewCount")
+    rating = mobile.get("ReviewScore") if review_count else None
+    platforms = _platforms(remote, mobile)
+    content_rating = mobile.get("ContentRating") or {}
+    description = remote.get("ProductDescriptionShort") or None
+    if description and len(description) > DESCRIPTION_MAX:
+        description = description[: DESCRIPTION_MAX - 1].rstrip() + "…"
+
+    return Game(
+        id=store_id,
+        title=title,
+        description=description,
+        developer=remote.get("DeveloperName") or mobile.get("DeveloperName") or None,
+        publisher=remote.get("PublisherName") or mobile.get("PublisherName") or None,
+        genres=list(
+            remote.get("LocalizedCategories")
+            or remote.get("Categories")
+            or mobile.get("Categories")
+            or []
+        ),
+        release_date=_parse_pass_date(
+            remote.get("OriginalReleaseDate") or mobile.get("OriginalReleaseDate")
+        )[0],
+        tile=_image(remote, mobile, "Image_Tile", "ImageTile"),
+        poster=_image(remote, mobile, "Image_Poster", "ImagePoster"),
+        hero=_image(remote, mobile, "Image_Hero", "ImageHero"),
+        platforms=platforms,
+        cloud="cloud" in platforms or bool(remote.get("XCloudTitleId")),
+        product_type=mobile.get("ProductType") or None,
+        rating=float(rating) if isinstance(rating, (int, float)) else None,
+        rating_count=int(review_count) if isinstance(review_count, int) else None,
+        size_bytes=mobile.get("ApproximateSizeInBytes") or None,
+        price=price.get("value") if isinstance(price.get("value"), (int, float)) else None,
+        price_formatted=price.get("formattedValue") or None,
+        currency=price.get("currencyCode") or None,
+        sale_price=sale.get("value") if isinstance(sale.get("value"), (int, float)) else None,
+        ea_play=bool(mobile.get("IsEAPlay"))
+        or any(pid in passes for pid in PASS_IDS[PLATFORM_EA_PLAY]),
+        age_rating=content_rating.get("RatingValue") or None,
+        xbox_title_id=remote.get("XboxTitleId") or mobile.get("XboxTitleId") or None,
+        console_date=None if console_tba else console_date,
+        passes=passes,
+    )

@@ -1,0 +1,3362 @@
+{
+ "Products": {
+  "9MSVGC96BBHP": {
+   "ProductTitle": "Prey®: Mooncrash (Add-On)",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "Arkane Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.16187.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.a3e45cd7-0a30-477e-ba70-5f5eb20ce627",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57782.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.252c2f78-e749-46b8-b21f-0c648bcd406a",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.33918.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.4be663e7-9ec3-4efe-8269-3c82da608cc9",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2023-08-03T14:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9MSVGC96BBHP"
+  },
+  "9MVXMVT8ZKWC": {
+   "ProductTitle": "Minecraft",
+   "PublisherName": "Microsoft Studios",
+   "DeveloperName": "Mojang/Microsoft Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.46509.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.86bf6099-e11f-428b-a60a-1947131b7c26",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58378.13850085746326678.826cc014-d610-46af-bdb3-c5c96be4d22c.64287a91-c69e-4723-bb61-03fecd348c2a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.964.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.caac2a25-0ba1-480f-a6a3-87b84e4affcb",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure",
+    "Family & kids"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Kinder & Familie"
+   ],
+   "OriginalReleaseDate": "2017-09-20T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1828326430",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2022-06-08T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2024-08-12T14:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "9MVXMVT8ZKWC"
+  },
+  "9MWQ4NQ5WX37": {
+   "ProductTitle": "Doki Doki Literature Club Plus!",
+   "PublisherName": "Serenity Forge",
+   "DeveloperName": "Team Salvato",
+   "XCloudTitleId": "DOKIDOKILITERATURECLUBPLUS",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.65532.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.4c7584fd-f2b7-4e07-8d2b-0be7f5cc5d87",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.12718.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.1ae6041b-7258-4b4c-89e5-66fc134224d7",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.63633.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.f48a4745-8823-4c79-a728-37dcfea3209d",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.50484.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.2d3f9adc-0b4f-4b02-8ab6-74cdb11cbfd0",
+    "Caption": ""
+   },
+   "Categories": [
+    "Other",
+    "Word"
+   ],
+   "LocalizedCategories": [
+    "Sonstiges",
+    "Wort- & Sprachspiele"
+   ],
+   "OriginalReleaseDate": "2021-06-30T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1751733247",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-15T17:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-15T17:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-15T17:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9MWQ4NQ5WX37"
+  },
+  "9N40DK5N4LD4": {
+   "ProductTitle": "Persona 4 Revival",
+   "PublisherName": "SEGA",
+   "DeveloperName": "ATLUS",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57756.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.e674fcb6-6dd6-41d1-a789-39bf92298e47",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.3243.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.71b704d3-3f57-473e-974f-34360bd5656f",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55482.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.ddb8122a-2828-4c66-a484-a88b5d5305b0",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.64367.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.e1e96afc-7f2c-4256-bec1-a8e2c728cbff",
+    "Caption": ""
+   },
+   "Categories": [
+    "Role playing"
+   ],
+   "LocalizedCategories": [
+    "Rollenspiele"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1990620316",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-02-17T23:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-02-17T23:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "Handheld"
+   ],
+   "StoreId": "9N40DK5N4LD4"
+  },
+  "9N42SSSX2MTG": {
+   "ProductTitle": "Age of Empires II: Definitive Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge | Forgotten Empires | Tantalus | Wicked Witch",
+   "XCloudTitleId": "AGEOFEMPIRESIIDEFINITIVEEDITION",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.64988.13678235101671609.6ca6b3d7-f538-4bc0-aeb7-42f19e88b13b.ab42ecb3-c743-415d-ab25-89b6ed4d8060",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55056.13678235101671609.c350aa6a-23e2-407c-94fd-5050e9bedb6f.f8b5d931-11f6-46e3-859f-54981d5b9d1b",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.40318.13678235101671609.c350aa6a-23e2-407c-94fd-5050e9bedb6f.377c8a2b-4257-4414-b95a-7df4a2596cf1",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2023-01-17T17:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "32,99 €",
+     "value": 32.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "22,10 €",
+     "value": 22.1,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2024-11-14T18:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2023-01-17T17:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2024-11-14T18:00:00Z"
+    },
+    "CFQ7TTC10QFD": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "PC",
+    "XCloud"
+   ],
+   "StoreId": "9N42SSSX2MTG"
+  },
+  "9N431PX143P8": {
+   "ProductTitle": "Forza Horizon 6 Standard Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "Playground Games",
+   "XCloudTitleId": "FORZAHORIZON6",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47378.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.20388db7-92ed-4b88-adf3-ca080f100b7b",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.29856.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.64883cac-25a8-4715-a0dc-0dd42b0e5435",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.24935.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.40c11e20-8ff6-4db3-9365-faad9fa06d1a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.50642.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.5a985817-6d04-4bda-970d-b74bb963c0b8",
+    "Caption": ""
+   },
+   "Categories": [
+    "Racing & flying"
+   ],
+   "LocalizedCategories": [
+    "Renn- & Flugspiele"
+   ],
+   "OriginalReleaseDate": "2026-05-20T17:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "69,99 €",
+     "value": 69.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "52,49 €",
+     "value": 52.49,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-05-20T17:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-05-20T17:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9N431PX143P8"
+  },
+  "9N436FQM30HX": {
+   "ProductTitle": "EA SPORTS FC™ 25 Xbox One",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "EA Canada",
+   "XCloudTitleId": "EASPORTSFC25XBOXONE",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.19344.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.49a6b547-e510-4d0a-ab14-c745c618b052",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10380.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.4145696a-16ec-4c1d-bf05-e81bb5f9d30d",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32877.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.739707d5-1f0d-4602-8fe0-22a6479f7603",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11096.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.b61e5dfe-9105-4a9e-b33a-508f4025f889",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Sport",
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1882096658",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2025-06-12T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9N436FQM30HX"
+  },
+  "9N464X6CT772": {
+   "ProductTitle": "Teamfight Tactics",
+   "PublisherName": "Riot Games",
+   "DeveloperName": "Riot Games",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58287.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.93329614-1c11-4635-b658-b2e5dcb1bb39",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.2151.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.e8c8ed15-317e-4fa7-93f6-c0d9677c9c27",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.7255.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.c4ba50d5-fe64-4ef2-927d-61bd11c7ca7a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.28191.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.347127ac-5ddb-46c3-877a-4bc912c03629",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1640951673",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2022-12-12T19:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9N464X6CT772"
+  },
+  "9N5NPMGBPCCR": {
+   "ProductTitle": "Nubby's Number Factory",
+   "PublisherName": "PolyCrunch Games",
+   "DeveloperName": "MogDogBlog Productions",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.65209.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.7b1c5088-98ce-40c7-91f6-776ffc70aed3",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.13949.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.df2b0402-5fe5-448d-ab1f-b8fc88ddc565",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.40263.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.3faa6703-1981-4c6f-bff1-3a9a17623f03",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.46410.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.4cc2ab93-52df-48d7-94cf-4e9224474ce7",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy",
+    "Puzzle & trivia",
+    "Family & kids"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele",
+    "Puzzle- & Ratespiele",
+    "Kinder & Familie"
+   ],
+   "OriginalReleaseDate": "2027-01-14T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "4,99 €",
+     "value": 4.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1613151322",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-01-14T00:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-01-14T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2027-01-14T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "PC",
+    "Handheld"
+   ],
+   "StoreId": "9N5NPMGBPCCR"
+  },
+  "9N74KFV7253H": {
+   "ProductTitle": "MySims™",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Maxis",
+   "XCloudTitleId": "MYSIMS",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.9508.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.adb897c0-3174-41b6-ac31-7f25fe82465d",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.60612.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.e9ab6f16-67a2-4818-a235-000490801ab1",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55278.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.9a5a2122-88a6-4491-a662-a6eae25c0145",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.36763.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.4b9b8457-1225-488e-bc74-8ed5c166a78a",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation",
+    "Action & adventure",
+    "Family & kids",
+    "Other",
+    "Classics"
+   ],
+   "LocalizedCategories": [
+    "Simulation",
+    "Action & adventure",
+    "Kinder & Familie",
+    "Sonstiges",
+    "Klassiker"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1756205157",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-11-05T17:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9N74KFV7253H"
+  },
+  "9N77PDNB7CWZ": {
+   "ProductTitle": "Starfield: Shattered Space",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "Bethesda Game Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58318.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.05959b4e-1388-40d9-b0c4-feb0d76b0625",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.4818.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.671f16a7-fee8-49fc-b70c-69f7bdc03feb",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.2362.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.85fa53b6-25f9-4520-837d-82d24d3d3519",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.45340.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.3c5e1329-c2cd-423d-94b4-c40786ae41e3",
+    "Caption": ""
+   },
+   "Categories": [
+    "Role playing"
+   ],
+   "LocalizedCategories": [
+    "Rollenspiele"
+   ],
+   "OriginalReleaseDate": "2024-09-30T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T01:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-17T01:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T01:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX"
+   ],
+   "StoreId": "9N77PDNB7CWZ"
+  },
+  "9N8RS7CW8CGL": {
+   "ProductTitle": "MySims™ Kingdom",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Maxis",
+   "XCloudTitleId": "MYSIMSKINGDOM",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31654.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.57f44049-fc27-49dd-84bd-ce4d256be227",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.39038.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.d479a5d0-2b40-4cc5-9ed3-acfb4d37de04",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.23420.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.ba5c925e-5c61-4ad6-99b7-bbe113580665",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.17800.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.3073da4f-2e9f-4e2d-9144-d7cec0b5b35f",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation",
+    "Action & adventure",
+    "Family & kids",
+    "Other",
+    "Classics"
+   ],
+   "LocalizedCategories": [
+    "Simulation",
+    "Action & adventure",
+    "Kinder & Familie",
+    "Sonstiges",
+    "Klassiker"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1893545198",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-11-05T17:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9N8RS7CW8CGL"
+  },
+  "9N94NCGM1Q2N": {
+   "ProductTitle": "Age of Empires IV: Anniversary Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge, Relic Entertainment",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.20558.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.f4f5408e-cd13-44d7-80c1-830ab0019d3a",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.63959.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.f61be535-d1e6-46c7-a0b3-338fd9384f08",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31161.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.27f053eb-1224-45b5-aa37-0402b5789c7a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32153.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.75b0f9af-f0ea-4630-8f8e-a6815a419897",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2021-10-28T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "39,99 €",
+     "value": 39.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "13,99 €",
+     "value": 13.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "2098787950",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2021-10-28T15:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9N94NCGM1Q2N"
+  },
+  "9N9LXX68LKWF": {
+   "ProductTitle": "DOOM Eternal: The Ancient Gods, Part Two (PC)",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.7494.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.29ab0e4c-e9fc-4f64-b07b-79896f1958a6",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55245.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.c02ab960-3643-4f3d-86ba-0721993535c2",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.37270.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.cf597e85-bf9e-45f8-955c-b053cd9a810d",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2021-03-18T12:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9N9LXX68LKWF"
+  },
+  "9NB9DVK9HXVF": {
+   "ProductTitle": "A Game About Digging A Hole™ Together",
+   "PublisherName": "rokaplay",
+   "DeveloperName": "Mi'pu'mi Games",
+   "XCloudTitleId": "AGAMEABOUTDIGGINGAHOLETOGETHER",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10281.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.a11b9c19-f7b7-4100-b90f-5f9f8fecda2d",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.60211.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.3b09a287-df84-43ca-864e-d2a8b71a1d8c",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.26204.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.cc7d17d3-d746-48b1-b3c8-44c9292411de",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.35923.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.f8b8e82f-9b0d-426a-99b2-fd5a248f501d",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "2026-12-04T14:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "5,99 €",
+     "value": 5.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "2133156751",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-04T14:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-04T14:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9NB9DVK9HXVF"
+  },
+  "9NBFGKQLMV33": {
+   "ProductTitle": "House Flipper",
+   "PublisherName": "Frozen District",
+   "DeveloperName": "Frozen District",
+   "XCloudTitleId": "HOUSEFLIPPER",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.46741.13518543789452586.33e180bb-4f0b-4a39-b1c8-cde6206c1eb3.63c679bb-4c3c-42c4-81bf-e3b3666a61b6",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.37810.13518543789452586.33e180bb-4f0b-4a39-b1c8-cde6206c1eb3.10ce0025-264d-4dfc-bf77-75601b68ec7e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.24765.13518543789452586.d00503fa-1953-4be5-a205-5e65a56ab2f0.794e8686-f38a-4418-9fa5-d9047bf4d77b",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58037.13518543789452586.33e180bb-4f0b-4a39-b1c8-cde6206c1eb3.47a56d55-fa94-44dd-b77d-46d94e589cdd",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "2020-02-26T19:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "21,49 €",
+     "value": 21.49,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1711563707",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2022-06-30T00:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2022-06-30T00:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2024-08-12T14:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9NBFGKQLMV33"
+  },
+  "9NFZHXPSB473": {
+   "ProductTitle": "Arkheron (Game Preview)",
+   "PublisherName": "Bonfire Studios",
+   "DeveloperName": "Bonfire Studios",
+   "XCloudTitleId": "ARKHERON",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.46726.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.f58c144e-e5d9-448d-a22b-ed6d8d2788b1",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.26633.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.2fde4c71-985a-4bc8-abf0-feb15e7535f6",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.21168.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.167be877-9fc9-4eb7-abcc-67321ee8731c",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48283.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.34f27689-fc50-42ea-aa8e-15bf39bbf04c",
+    "Caption": ""
+   },
+   "Categories": [
+    "Multi-player Online Battle Arena"
+   ],
+   "LocalizedCategories": [
+    "Multiplayer-Onlinekampfarena"
+   ],
+   "OriginalReleaseDate": "2026-11-27T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "24,99 €",
+     "value": 24.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-11-27T15:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-11-27T15:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NFZHXPSB473"
+  },
+  "9NHMR19TS1M0": {
+   "ProductTitle": "TRIALS of MANA",
+   "PublisherName": "SQUARE ENIX",
+   "DeveloperName": "SQUARE ENIX",
+   "XCloudTitleId": "TRIALSOFMANA",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.34753.13622716626834505.51a4c546-2c71-4cf1-810d-52c49148a319.12cbfb9b-74d9-424e-88ad-52e9eaa29e24",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.21389.13622716626834505.51a4c546-2c71-4cf1-810d-52c49148a319.07dde7e0-8844-465f-97dc-aae2a3c5e235",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.52805.13622716626834505.ab757391-28a2-430c-9eef-0acea7eb4158.4548be89-3b23-4c46-a777-43a8baa7006a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.21184.13622716626834505.ab757391-28a2-430c-9eef-0acea7eb4158.62b3b632-db53-45fe-aaab-7c10c35930e9",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure",
+    "Role playing"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Rollenspiele"
+   ],
+   "OriginalReleaseDate": "2024-09-26T11:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "49,99 €",
+     "value": 49.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1910952414",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2024-09-26T11:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2024-09-26T11:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-07-02T00:00:00Z",
+     "ExitDateUTC": "2027-01-01T10:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9NHMR19TS1M0"
+  },
+  "9NJ383M4K6ZL": {
+   "ProductTitle": "Schedule I (Spielvorschau)",
+   "PublisherName": "TVGS",
+   "DeveloperName": "TVGS",
+   "XCloudTitleId": "SCHEDULEI",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.16013.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.5575ed59-1829-4bb9-af4e-d5b3c78cdb08",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11399.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.14eaeedb-d7e7-43c8-a945-b978f89953c3",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48538.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.e6d9a307-54f1-40a0-9de0-9e7ca625a295",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.863.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.c8df3d1a-24df-4890-921e-fadef38ae164",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure",
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "2026-12-10T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "20,99 €",
+     "value": 20.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "2096160122",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-10T00:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-10T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-10T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9NJ383M4K6ZL"
+  },
+  "9NJL0P4CT2NZ": {
+   "ProductTitle": "DOOM Eternal: The Ancient Gods, Part Two",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": "DOOMETERNAL",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.7494.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.29ab0e4c-e9fc-4f64-b07b-79896f1958a6",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55245.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.c02ab960-3643-4f3d-86ba-0721993535c2",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.37270.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.cf597e85-bf9e-45f8-955c-b053cd9a810d",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.16756.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.1c858be8-c27a-4e03-b89c-2b300c84aa9b",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2021-03-18T12:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NJL0P4CT2NZ"
+  },
+  "9NJWTJSVGVLJ": {
+   "ProductTitle": "Age of Empires Definitive Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge, Forgotten Empires",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.61945.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.edb3f732-9767-4571-8947-4bf839a08f2e",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.2072.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.b81c0b81-e80e-4500-bdc7-0939f60b77bc",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.28129.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.5eb8b4f3-3575-4d13-b0a4-b60d6c64f392",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2019-08-19T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "13,39 €",
+     "value": 13.39,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1755599316",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2019-08-19T15:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9NJWTJSVGVLJ"
+  },
+  "9NK13T4QFPQW": {
+   "ProductTitle": "EA SPORTS FC™ 26 Xbox One",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "EA CANADA",
+   "XCloudTitleId": "EASPORTSFC26XBOXONE",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.61743.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.fa1c3e4a-555a-4362-9636-e5319715eafb",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10782.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.31935413-8ff9-41fa-a5e8-b8a6eb8775c9",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.35717.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.41230812-1aae-45c0-8607-7f02130cd0dd",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.34231.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.75e31c17-6885-493b-b53d-ced36df0c46f",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Sport",
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1852068331",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-06-18T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NK13T4QFPQW"
+  },
+  "9NKCCHCFTHV2": {
+   "ProductTitle": "VALORANT PC",
+   "PublisherName": "Riot Games",
+   "DeveloperName": "Riot Games",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.30107.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.5a37cd3f-3d64-49fd-b6a1-14cc3855f770",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.43432.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.96ac9b34-3c66-40bf-a23c-7251edc524dc",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.1314.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.932ff771-0d8b-43fe-b418-86339609caf9",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.46961.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.9940c683-c952-4288-8a40-183dcd1c6b3f",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "2081620132",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2022-12-12T19:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9NKCCHCFTHV2"
+  },
+  "9NLKS78C4F3Z": {
+   "ProductTitle": "EA SPORTS™ College Football 26",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Tiburon",
+   "XCloudTitleId": "EASPORTSCOLLEGEFOOTBALL26",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47574.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.28f1b22d-ea5e-4eba-9c14-8dc0e249d48f",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.49451.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.f94917f6-e0c5-418e-820b-09061b7afe2b",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57251.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.a53b7fcc-891f-436f-9eff-3c22ca12e910",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.40983.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.7d909ede-a227-45d5-aef5-1e87496e093c",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "LocalizedCategories": [
+    "Sport"
+   ],
+   "OriginalReleaseDate": "2025-07-10T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "79,99 €",
+     "value": 79.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "2118102995",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-02-19T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NLKS78C4F3Z"
+  },
+  "9NNM7PKZN3JF": {
+   "ProductTitle": "9 Kings",
+   "PublisherName": "Hooded Horse",
+   "DeveloperName": "Sad Socket",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.3227.13735777332261166.ccc1adb2-25e3-4d4c-82ac-c5a7a8061a9f.acd12fc2-2318-40d7-b2fb-9e72c15ad955",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.59638.13735777332261166.ccc1adb2-25e3-4d4c-82ac-c5a7a8061a9f.ce3dc6c1-ae4a-4e2d-adfc-a1449dc8667f",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47011.13735777332261166.046c4476-2fdb-4636-af17-eba2edfec19a.50b0e73b-c5c2-4cdc-81bb-18db3c0dbe49",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56687.13735777332261166.ccc1adb2-25e3-4d4c-82ac-c5a7a8061a9f.33ba377a-4547-426f-8437-725f9a5b5ee2",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy",
+    "Role playing",
+    "Card & board"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele",
+    "Rollenspiele",
+    "Karten- & Brettspiele"
+   ],
+   "OriginalReleaseDate": "2026-11-12T13:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1779788068",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2025-08-14T13:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9NNM7PKZN3JF"
+  },
+  "9NPKGVXPFRSX": {
+   "ProductTitle": "Age of Mythology: Retold",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge | Forgotten Empires | Tantalus Media | Virtuos | CaptureAge",
+   "XCloudTitleId": "AGEOFMYTHOLOGYRETOLDSTANDARDEDITION",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.7616.13792255792507479.e5089564-b472-427d-a39f-9e97ae74bf23.d6372352-89ad-4eca-9f2d-3d5e30dc55cb",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11603.13792255792507479.e5089564-b472-427d-a39f-9e97ae74bf23.022933e1-6a30-4a52-8c02-0b9400857d8e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53.13792255792507479.50cfeea2-c5bd-47d9-a4a1-04e07fae9288.faa72e4f-cbe2-4fee-a3e9-fd9f14e4e4b9",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.868.13792255792507479.e5089564-b472-427d-a39f-9e97ae74bf23.529a032c-4d09-4ee9-aee9-c2b71fd0f4a9",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2024-09-04T17:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "29,99 €",
+     "value": 29.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1877522801",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2024-09-04T17:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2024-09-04T17:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NPKGVXPFRSX"
+  },
+  "9NQPJ4M6SMDF": {
+   "ProductTitle": "Armatus",
+   "PublisherName": "Fictions",
+   "DeveloperName": "Counterplay Games",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.38176.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.b14b0d74-d7cd-4de4-82dc-aed597682e68",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.62290.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.c7e5a862-cbe8-4a3f-9be4-b8263783607b",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.22864.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.5f48bc6d-4e6e-4dd4-b62b-b8fa3ec03e12",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.49185.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.5755bc1b-c7a3-4f78-8e9f-e5d9078a40fe",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2027-01-07T17:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "2052723094",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-01-07T17:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-01-07T17:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "Handheld"
+   ],
+   "StoreId": "9NQPJ4M6SMDF"
+  },
+  "9NQT9MRSFSZ5": {
+   "ProductTitle": "Wolfenstein II: The Freedom Chronicles Season Pass",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "Bethesda Softworks",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57308.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.65714041-6917-4535-aff8-3adf3421c8d0",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.26785.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.bf759e32-9021-421c-b88c-e0fdbc6fd3d9",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.60274.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.a49ef36a-1904-490f-b5d1-a6d8bfc88f20",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11876.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.0545d5a6-ef7e-46c8-8a30-eb65bee51c6a",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2019-06-09T07:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "24,99 €",
+     "value": 24.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9NQT9MRSFSZ5"
+  },
+  "9NR6NJ401NBS": {
+   "ProductTitle": "Absolum",
+   "PublisherName": "Dotemu",
+   "DeveloperName": "Dotemu",
+   "XCloudTitleId": "ABSOLUM",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32105.13759640125827051.772a39df-8493-4759-8166-939a750af786.d294702d-4ae5-49f5-859a-f13a5ef1da2e",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.25485.13759640125827051.772a39df-8493-4759-8166-939a750af786.6a42534b-ba6b-4310-982e-8afa78086bc7",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.17143.13759640125827051.772a39df-8493-4759-8166-939a750af786.999f0c20-fc31-43c1-8ad2-bd359ab8cd72",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.29751.13759640125827051.772a39df-8493-4759-8166-939a750af786.f61bbc06-1b96-4c01-8476-103031a64db4",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure",
+    "Fighting"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Kampfspiele"
+   ],
+   "OriginalReleaseDate": "2026-03-25T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "24,99 €",
+     "value": 24.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "2075317023",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-03-25T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-03-25T16:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-03-25T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "XCloud"
+   ],
+   "StoreId": "9NR6NJ401NBS"
+  },
+  "9NVD16NP4J8T": {
+   "ProductTitle": "EA SPORTS™ Madden NFL 26",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Tiburon",
+   "XCloudTitleId": "EASPORTSMADDENNFL26",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56628.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.bf35d963-6a5a-4c64-9f9b-ef86ec462b87",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.17041.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.b12dfe18-a64b-4faf-a7fe-0c50c900664f",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.19053.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.7ea07636-fe1e-4c72-849c-92f8ac8c8944",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53639.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.0f8f01cf-5f3c-4607-b249-afec24affb5e",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "LocalizedCategories": [
+    "Sport"
+   ],
+   "OriginalReleaseDate": "2025-08-14T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "79,99 €",
+     "value": 79.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1631143456",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-02-05T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NVD16NP4J8T"
+  },
+  "9NVSNWWJCJZV": {
+   "ProductTitle": "Tropico 7 (PC)",
+   "PublisherName": "Kalypso Media",
+   "DeveloperName": "Gaming Minds Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.5707.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.029bed65-2b25-4f97-bd26-a1ac77109616",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48110.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.df8eab3b-e53f-42a1-917a-6a8b3bfeeca9",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56898.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.61e74e4e-6579-4285-b4ac-df6b5127fe6a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.13121.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.5a7bf23e-ae91-4bf1-b433-81dadce7a015",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation",
+    "Strategy",
+    "Other"
+   ],
+   "LocalizedCategories": [
+    "Simulation",
+    "Strategiespiele",
+    "Sonstiges"
+   ],
+   "OriginalReleaseDate": "2027-01-28T14:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1919251372",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-01-28T14:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "Handheld"
+   ],
+   "StoreId": "9NVSNWWJCJZV"
+  },
+  "9NW6JK0ZC9J6": {
+   "ProductTitle": "Tropico 7",
+   "PublisherName": "Kalypso Media",
+   "DeveloperName": "Gaming Minds Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.5707.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.e66f9dd6-0907-492a-9861-23f7ad21567b",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48110.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.949dd08d-c35f-435a-9d49-e6ffb9dc015a",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56898.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.e6e1ddfa-7b93-40be-9681-5a4ea47f29a6",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.13121.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.8551d508-5df3-4390-8588-4a6f8f8308fa",
+    "Caption": ""
+   },
+   "Categories": [
+    "Simulation",
+    "Strategy",
+    "Other"
+   ],
+   "LocalizedCategories": [
+    "Simulation",
+    "Strategiespiele",
+    "Sonstiges"
+   ],
+   "OriginalReleaseDate": "2027-01-28T14:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1919251372",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-01-28T14:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX"
+   ],
+   "StoreId": "9NW6JK0ZC9J6"
+  },
+  "9NWPW7F19FS5": {
+   "ProductTitle": "F1® 25",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Codemasters",
+   "XCloudTitleId": "F125",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.14105.14440852722460694.8e2c0727-2c64-434e-9a33-2ef751fed0b8.ea8b043a-0a46-4d87-9bd2-d1cc59324c38",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.15088.14440852722460694.8e2c0727-2c64-434e-9a33-2ef751fed0b8.a5a86328-5160-4b43-b83a-1359de26c5f8",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.20223.14440852722460694.4c04a92e-1e93-445b-a9bf-f4ed25f7f604.65e5ec79-5636-4f18-8494-6163bc886652",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31591.14440852722460694.8e2c0727-2c64-434e-9a33-2ef751fed0b8.2d53bf30-71bd-4c4e-b65c-783e8570b5e9",
+    "Caption": ""
+   },
+   "Categories": [
+    "Racing & flying",
+    "Family & kids",
+    "Simulation",
+    "Sports"
+   ],
+   "LocalizedCategories": [
+    "Renn- & Flugspiele",
+    "Kinder & Familie",
+    "Simulation",
+    "Sport"
+   ],
+   "OriginalReleaseDate": "2025-05-30T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "79,99 €",
+     "value": 79.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1850827024",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-03-04T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9NWPW7F19FS5"
+  },
+  "9NXP44L49SHJ": {
+   "ProductTitle": "Minecraft: Java & Bedrock Edition for PC",
+   "PublisherName": "Microsoft Studios",
+   "DeveloperName": "Mojang/Microsoft Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.54465.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.5054cf02-8b0f-47e2-9d15-7ddc81f63638",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.808.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.c8274c53-105e-478b-9f4b-41b8088210a3",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58378.14492077886571533.338a563a-86e7-47b1-b9dc-41cf411f5dcd.dc840f22-6e8f-4a59-b7bc-57958a0740fd",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.12171.14492077886571533.da32bb0b-aeec-4028-a235-8a96c1292b6b.7c93ce73-8b7b-47f0-bfda-c7616b9f204f",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2022-06-06T22:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "29,99 €",
+     "value": 29.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "22,49 €",
+     "value": 22.49,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2022-06-07T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9NXP44L49SHJ"
+  },
+  "9P2FF14JZLL3": {
+   "ProductTitle": "Battlefield™ 6",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Battlefield Studios",
+   "XCloudTitleId": "BATTLEFIELD",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.8290.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.d19697e7-b1c1-4200-9327-5f3640f65b75",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.65490.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.c65ba007-7378-497e-b934-101230f24e82",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.19705.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.b82a3392-b045-405c-9153-6ce42c05865a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.34028.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.ef6f6f04-df57-4697-b90e-e1bf6d6168f0",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2025-10-10T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "79,99 €",
+     "value": 79.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-10-13T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9P2FF14JZLL3"
+  },
+  "9P4NV23Q6QC2": {
+   "ProductTitle": "Abiotic Factor",
+   "PublisherName": "Playstack Ltd",
+   "DeveloperName": "Deep Field Games",
+   "XCloudTitleId": "ABIOTICFACTOR",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53884.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.bbe40b6f-cf70-4277-a589-d6269843d9b5",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.19958.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.61a5398e-bac4-4f45-91d8-ef4de785728e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.16264.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.9b3e1c22-92c3-4216-9240-0606dad1edcc",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.2605.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.32ee771d-b158-4c66-b11c-0f72ea246931",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2025-07-22T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "33,99 €",
+     "value": 33.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "27,19 €",
+     "value": 27.19,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "2068332202",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2025-07-22T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2025-07-22T16:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9P4NV23Q6QC2"
+  },
+  "9P54Q8W3TF4W": {
+   "ProductTitle": "Witchbrook",
+   "PublisherName": "Chucklefish",
+   "DeveloperName": "Chucklefish, Robotality",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.45878.14576195458012072.94076868-8c06-4dc3-8ba8-3fa8de681ca5.a99ddf79-9587-48d3-b06d-71ded7515b16",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.42134.14576195458012072.94076868-8c06-4dc3-8ba8-3fa8de681ca5.b86f129e-fb8e-4c58-8c94-376e4461ad39",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.5120.14576195458012072.b85778c5-f1b5-40e0-b145-97031a538f8b.00bde7e6-01ad-40a9-935a-ce3ef6d86d94",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.60503.14576195458012072.94076868-8c06-4dc3-8ba8-3fa8de681ca5.606a8e46-b4c7-4d5f-964f-f1b503fe4acb",
+    "Caption": ""
+   },
+   "Categories": [
+    "Role playing",
+    "Action & adventure",
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Rollenspiele",
+    "Action & adventure",
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1851038971",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-01-28T12:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-01-28T12:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "Handheld"
+   ],
+   "StoreId": "9P54Q8W3TF4W"
+  },
+  "9P59J86GHDGL": {
+   "ProductTitle": "Aerial_Knights DropShot",
+   "PublisherName": "Aerial_Knight Games",
+   "DeveloperName": "Aerial_Knight",
+   "XCloudTitleId": "AERIAL_KNIGHTSDROPSHOT",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48839.14572770853787241.31b8f648-fd0c-4c5c-9410-bd777ff4646e.5c363d56-c7a6-4010-9185-c1a6fb87738e",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10156.14572770853787241.e8f60c1b-bd5c-4119-9516-47ceec4ed732.3889d2b0-7775-476a-93c6-db47c5cc1eb1",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.19945.14572770853787241.e8f60c1b-bd5c-4119-9516-47ceec4ed732.e51f52b9-10c9-4f67-abef-3967dd16b6f0",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.41534.14572770853787241.e8f60c1b-bd5c-4119-9516-47ceec4ed732.3f6861e7-6675-40f4-b511-aec4cbd17a0c",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure",
+    "Racing & flying"
+   ],
+   "LocalizedCategories": [
+    "Shooter",
+    "Action & adventure",
+    "Renn- & Flugspiele"
+   ],
+   "OriginalReleaseDate": "2026-02-17T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1763444345",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-02-17T00:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-02-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-08-25T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9P59J86GHDGL"
+  },
+  "9P66MC9GR6F0": {
+   "ProductTitle": "DOOM Eternal: The Ancient Gods - Part One",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": "DOOMETERNAL",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56964.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.d060b799-2ad7-4825-a6df-c64cfd02783a",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.50300.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.6ab14504-e8a8-4e08-8d06-4d3acd6adbcf",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.18642.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.b3f4b247-a1e6-41c6-a339-db0c07c4fe15",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.37840.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.d3c0b949-c398-481f-a136-583da9007104",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2020-10-20T12:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9P66MC9GR6F0"
+  },
+  "9P8LR42PTRGJ": {
+   "ProductTitle": "33 Immortals",
+   "PublisherName": "Thunder Lotus",
+   "DeveloperName": "Thunder Lotus",
+   "XCloudTitleId": "33IMMORTALSGAMEPREVIEW",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.2377.14090162823233215.5f027b60-c9ed-4eea-ad07-8091580faccc.a49b63e1-962f-4afc-ba9a-6385aba2159d",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.51551.14090162823233215.5f027b60-c9ed-4eea-ad07-8091580faccc.1129aa1a-4841-4079-b300-e9051e479ea3",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.3461.14090162823233215.2d39e9bd-f341-4d5f-9638-b1a6c75a4e3a.72ec0057-de44-41e8-8f55-3697194006ad",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31149.14090162823233215.5f027b60-c9ed-4eea-ad07-8091580faccc.8396a274-309e-44e1-9824-48f7246bf3f0",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2026-06-11T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "14,99 €",
+     "value": 14.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "2141212892",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2025-03-18T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2025-03-18T16:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-12-04T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9P8LR42PTRGJ"
+  },
+  "9P8NKVVB0XQJ": {
+   "ProductTitle": "Abyssus",
+   "PublisherName": "Dotemu",
+   "DeveloperName": "DoubleMoose Games",
+   "XCloudTitleId": "ABYSSUS",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.49588.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.76778083-bc72-4905-b80b-2ce6d225862e",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10742.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.16443eb9-e5fd-40aa-afc5-8f8c418bbc5f",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.21322.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.64c8a01d-35d5-464c-ba64-b52ca709d2a8",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.40637.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.159ead29-ed92-4ce8-bd29-62e335e4da03",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2026-06-25T15:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "24,99 €",
+     "value": 24.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "12,49 €",
+     "value": 12.49,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1901146690",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-06-25T15:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-06-25T15:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-06-25T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9P8NKVVB0XQJ"
+  },
+  "9P8XK6X57GBF": {
+   "ProductTitle": "STRANGER THAN HEAVEN",
+   "PublisherName": "SEGA",
+   "DeveloperName": "Ryu Ga Gotoku Studio",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.49069.14079022428011502.e067f712-d657-4566-b910-743112de5a54.f0636c52-2568-43da-92aa-f46314bb32ae",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.18571.14079022428011502.e067f712-d657-4566-b910-743112de5a54.c13a4ae4-f23d-49f1-9965-c08a918ad608",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53849.14079022428011502.e067f712-d657-4566-b910-743112de5a54.92ce3a54-e538-4523-aa7a-b7b96f845b1b",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.33334.14079022428011502.e067f712-d657-4566-b910-743112de5a54.8cb1b409-796f-4dfe-afec-6eff94678cb8",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "2083038530",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2027-01-14T23:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2027-01-14T23:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX"
+   ],
+   "StoreId": "9P8XK6X57GBF"
+  },
+  "9P91FNMH1GG0": {
+   "ProductTitle": "Age of Empires III: Definitive Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge | Tantalus Media | Forgotten Empires",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.20857.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.e868cf0c-c4bc-4354-ae51-d5af90ee7f3d",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.44836.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.b1e8360d-b298-42d9-a83b-8d6fe15ae82b",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.20714.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.e4baaecf-b239-4ef8-b204-fef8f0c984f0",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2026-08-13T17:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "34,99 €",
+     "value": 34.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "27,99 €",
+     "value": 27.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2020-10-15T13:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2020-10-15T13:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9P91FNMH1GG0"
+  },
+  "9P9FTXPKQ35P": {
+   "ProductTitle": "EA SPORTS FC™ 26 Xbox Series X|S",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "EA CANADA",
+   "XCloudTitleId": "EASPORTSFC26XBOXSERIESXS",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.61743.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.88681c0c-1bb4-4ea7-9c95-56273826d126",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.10782.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.12c48214-554d-4f98-a995-c19b9101d1aa",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.35717.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.a2f0289a-bfc2-427b-a171-7326ed42c9f2",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.34231.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.c04a42c5-e288-4226-83e5-ac9ed122d010",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "LocalizedCategories": [
+    "Sport",
+    "Simulation"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1909324253",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-06-18T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9P9FTXPKQ35P"
+  },
+  "9PB301R051CQ": {
+   "ProductTitle": "League of Legends",
+   "PublisherName": "Riot Games",
+   "DeveloperName": "Riot Games",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.53961.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.61c79c7e-a183-4700-a48a-376d4f014a05",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.18996.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.caf661a7-e0b3-492d-b91b-63627e47283e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.36727.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.3a295a7f-8111-4af1-a656-6e38b7195edc",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.43307.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.95d8df9f-f7b0-4991-9448-5d486eb7961d",
+    "Caption": ""
+   },
+   "Categories": [
+    "Multi-player Online Battle Arena"
+   ],
+   "LocalizedCategories": [
+    "Multiplayer-Onlinekampfarena"
+   ],
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "1637433541",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2022-12-12T19:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9PB301R051CQ"
+  },
+  "9PC1KTWW5PB5": {
+   "ProductTitle": "NHL 26 Xbox Series X|S",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "EA Vancouver",
+   "XCloudTitleId": "NHL26XBOXSERIESXS",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47666.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.2e5cff35-2afe-44d2-8bdf-82f6cae0ed4d",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.9361.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.de85085f-a073-4a9a-90e8-922637d60c41",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.18358.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.0c54a02f-d994-4684-b780-293edf6b2acf",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.3391.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.25185fb7-ce54-4176-9732-89a0e8476c1f",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "LocalizedCategories": [
+    "Sport"
+   ],
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": "2119939858",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-04-16T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9PC1KTWW5PB5"
+  },
+  "9PDC9X7BKZR3": {
+   "ProductTitle": "Albion Online",
+   "PublisherName": "Sandbox Interactive GmbH",
+   "DeveloperName": "Sandbox Interactive GmbH",
+   "XCloudTitleId": "ALBIONONLINE",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.17046.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.fb7e22fb-84c1-4dec-9c97-6f51f780c2de",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31519.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.88d920a5-f57b-43aa-9dcc-cd4a8ddcb5ef",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.15644.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.7b883105-19f6-4548-b4fd-a5597be55ca9",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.4438.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.7af33e05-7819-4134-bb08-e0cf3014824c",
+    "Caption": ""
+   },
+   "Categories": [
+    "Role playing",
+    "Other"
+   ],
+   "LocalizedCategories": [
+    "Rollenspiele",
+    "Sonstiges"
+   ],
+   "OriginalReleaseDate": "2026-04-22T13:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "0,00 €",
+     "value": 0.0,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "1641858093",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2025-10-30T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2025-10-30T16:00:00Z"
+    },
+    "CFQ7TTC0KHS0": {
+     "EntryDateUTC": "2026-04-21T13:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-30T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "9PDC9X7BKZR3"
+  },
+  "9PGSDFM3JD85": {
+   "ProductTitle": "Plants vs. Zombies™: Replanted",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "PopCap Games",
+   "XCloudTitleId": "PLANTSVSZOMBIESREPLANTED",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.55682.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.ebf432b1-68de-40d9-81b1-3ad79b49cc82",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.44024.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.e9d9cbb7-341e-49bc-9f14-09919dbaae4e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.34519.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.607b384c-c19c-4b01-9b5a-c6267c9e1868",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.1758.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.5e3591a3-19cd-4167-b554-4e7fff9fc12e",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy",
+    "Family & kids"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele",
+    "Kinder & Familie"
+   ],
+   "OriginalReleaseDate": "2025-10-23T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "1728022534",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2026-10-29T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9PGSDFM3JD85"
+  },
+  "9PHH1ZWRSZ41": {
+   "ProductTitle": "Age of Empires IV: Anniversary Edition",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "World's Edge, Relic Entertainment",
+   "XCloudTitleId": "AGEOFEMPIRESIVANNIVERSARYEDITION",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.20558.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.f4f5408e-cd13-44d7-80c1-830ab0019d3a",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.63959.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.f61be535-d1e6-46c7-a0b3-338fd9384f08",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.31161.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.27f053eb-1224-45b5-aa37-0402b5789c7a",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32153.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.75b0f9af-f0ea-4630-8f8e-a6815a419897",
+    "Caption": ""
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "LocalizedCategories": [
+    "Strategiespiele"
+   ],
+   "OriginalReleaseDate": "2023-08-22T20:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "39,99 €",
+     "value": 39.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "13,99 €",
+     "value": 13.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "2098787950",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2023-08-22T20:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2024-09-04T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "9PHH1ZWRSZ41"
+  },
+  "9PLHDCMXH1TL": {
+   "ProductTitle": "DOOM Eternal: The Ancient Gods - Part One (PC)",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56964.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.d060b799-2ad7-4825-a6df-c64cfd02783a",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.50300.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.6ab14504-e8a8-4e08-8d06-4d3acd6adbcf",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.18642.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.b3f4b247-a1e6-41c6-a339-db0c07c4fe15",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2020-12-01T16:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9PLHDCMXH1TL"
+  },
+  "9WZDNCRFHWD2": {
+   "ProductTitle": "Microsoft Solitaire Collection",
+   "PublisherName": "Xbox Game Studios",
+   "DeveloperName": "",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.5160.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.3a5af240-77d2-49fc-bc85-1b5e2dafe298",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.9885.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.88dae3b5-ab2a-4ca9-a0a7-762a9b93b548",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.62598.9007199266246761.059c6a08-ac5a-490b-8ee5-17f3a1f20d47.d19960b2-d78e-4cd7-9a5f-f1282dd4a793",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.38773.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.af30b913-522a-4c46-a969-0b119479bc74",
+    "Caption": ""
+   },
+   "Categories": [
+    "Card & board",
+    "Classics",
+    "Puzzle & trivia"
+   ],
+   "LocalizedCategories": [
+    "Karten- & Brettspiele",
+    "Klassiker",
+    "Puzzle- & Ratespiele"
+   ],
+   "OriginalReleaseDate": "2012-07-28T01:27:59Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "0,00 €",
+     "value": 0.0,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "85494077",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DJ": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2021-08-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2025-10-01T16:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC"
+   ],
+   "StoreId": "9WZDNCRFHWD2"
+  },
+  "BNCBCS5RJWH7": {
+   "ProductTitle": "BioShock: Legacy Edition",
+   "PublisherName": "2K",
+   "DeveloperName": "Blind Squirrel Games",
+   "XCloudTitleId": "BIOSHOCKLEGACYEDITION",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.56733.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.07910a58-54fb-42c4-996f-d096d4cadb48",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57022.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.03aeab90-713c-4cdb-9afe-dc853742e849",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.12812.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.806ddcad-7f29-4fc5-a9af-629bd4d5166b",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.22309.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.8dfe249a-a6d0-4556-b96c-b209d9a585c7",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2016-09-16T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "6,99 €",
+     "value": 6.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "367004125",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "BNCBCS5RJWH7"
+  },
+  "BP8T903FZL2X": {
+   "ProductTitle": "BioShock 2: Legacy Edition",
+   "PublisherName": "2K",
+   "DeveloperName": "2K Boston, 2K Australia, Blind Squirrel",
+   "XCloudTitleId": "BIOSHOCK2LEGACYEDITION",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.41324.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.ef5a129c-7a50-4f44-86ba-693f0a65e5f8",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.6142.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.e413d8b5-c95c-4c3a-9272-c59b61e788be",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.52747.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.4ded54b3-144a-4f3d-8118-1c0bac126f43",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.54745.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.2d15dfb9-0aec-475d-b125-5df08535aac4",
+    "Caption": ""
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2016-09-16T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "3,99 €",
+     "value": 3.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "996030243",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    },
+    "CFQ7TTC0KGQ8": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-10T18:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX",
+    "PC",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "BP8T903FZL2X"
+  },
+  "BRTZ2V76K66M": {
+   "ProductTitle": "Wolfenstein® II: Die Freiheitschroniken-Season Pass",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "MachineGames",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57308.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.f4c95e6a-9a51-4624-bbcf-f34ffeeb1911",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.26785.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.b368f569-62cd-420e-a905-e94a38a9d77e",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.60274.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.e182e137-9d8e-4e83-ab51-ed84d7d0f851",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2017-10-27T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "24,99 €",
+     "value": 24.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BRTZ2V76K66M"
+  },
+  "BSDX4FNNC0DK": {
+   "ProductTitle": "Dragon Age™: The Veilguard",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "BioWare",
+   "XCloudTitleId": "DRAGONAGETHEVEILGUARD",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.65115.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.9a5182f9-8e34-41d3-b95c-795b6cd251a8",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.38833.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.5c6739b8-ef9e-4816-8508-0b72704957f5",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.5338.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.f1e68136-8396-4558-9660-2a01c9730493",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.15628.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.2863148e-9fcb-4e82-8b93-45d2ab14ee7e",
+    "Caption": ""
+   },
+   "Categories": [
+    "Role playing",
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Rollenspiele",
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2024-10-31T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "79,99 €",
+     "value": 79.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "143716413",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2025-08-28T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxSeriesX",
+    "XCloud"
+   ],
+   "StoreId": "BSDX4FNNC0DK"
+  },
+  "BSNZHRCKC13J": {
+   "ProductTitle": "Alice: Madness Returns",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Spicy Horse",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.12204.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.0e289cc1-ee53-4935-9dd8-18e8f0087112",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.8749.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.dfdac4ef-2796-4aa5-b35a-68cd8165bea5",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32166.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.000532e5-07dd-40e7-a83c-fc8c8f62b5ff",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32166.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.000532e5-07dd-40e7-a83c-fc8c8f62b5ff",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2011-12-13T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "19,99 €",
+     "value": 19.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "35799044",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2020-11-06T09:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BSNZHRCKC13J"
+  },
+  "BSP93M3CQ01C": {
+   "ProductTitle": "The Scorchers",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11825.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.1e85361d-d2ff-4f4a-be20-63c04e2a0955",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47797.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.f9de0452-9b3f-4df6-838a-d663fbb976bc",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.43824.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.e177ecb7-e1a9-425d-9604-46cdb57032f5",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2012-12-18T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "4,79 €",
+     "value": 4.79,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BSP93M3CQ01C"
+  },
+  "BT5P2X999VH2": {
+   "ProductTitle": "Fortnite",
+   "PublisherName": "Epic Games Inc.",
+   "DeveloperName": "Epic Games Inc.",
+   "XCloudTitleId": "FORTNITE",
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.4012.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.cdab4a63-2394-4960-928b-857a4133a654",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.64230.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.492e58e0-d00f-4db8-9172-edd7823b5742",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.32313.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.c3569b5c-e9d9-4761-9e69-ff8c71e9c975",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.63981.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.e8e938ed-965a-42f1-9bf5-92eaa2bff57d",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure",
+    "Other",
+    "Shooter",
+    "Simulation",
+    "Strategy",
+    "Music",
+    "Tools"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Sonstiges",
+    "Shooter",
+    "Simulation",
+    "Strategiespiele",
+    "Musik",
+    "Tools"
+   ],
+   "OriginalReleaseDate": "2017-07-25T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "0,00 €",
+     "value": 0.0,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "267695549",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KHS0": {
+     "EntryDateUTC": "2025-11-18T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "PC",
+    "XboxOne",
+    "XboxSeriesX",
+    "XCloud",
+    "Handheld"
+   ],
+   "StoreId": "BT5P2X999VH2"
+  },
+  "BWVBNCMF22ZK": {
+   "ProductTitle": "A Way Out",
+   "PublisherName": "Electronic Arts",
+   "DeveloperName": "Hazelight",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.64301.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.99b24b6e-51c0-4188-b0b4-819d89c0ed73",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57565.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.88890908-dcdf-4b03-8e73-4a10af21f949",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.58618.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.9ce0ff98-b4a2-44b1-afc5-99b1a0757050",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.23043.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.a96604ea-f5e2-493b-8c3f-a47e6f283ddf",
+    "Caption": ""
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2018-03-23T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "29,99 €",
+     "value": 29.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "2,99 €",
+     "value": 2.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": "869175187",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K5DH": {
+     "EntryDateUTC": "2020-11-06T09:00:30Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BWVBNCMF22ZK"
+  },
+  "BXPMMFDPQF0G": {
+   "ProductTitle": "Ödland-Kanalisation-Missionen",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "id Software",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.11825.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.e2068009-5634-4be7-8622-bfb68c84ddad",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.47797.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.5fb5948e-59e5-401e-a817-8913f9bf9b71",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.43824.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.79f0867c-ccff-4eb1-a3d7-93842e24dfd6",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "OriginalReleaseDate": "2013-02-19T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "1,89 €",
+     "value": 1.89,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BXPMMFDPQF0G"
+  },
+  "BZMZ7NTDW331": {
+   "ProductTitle": "Prey®: Mooncrash (Add-On)",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "Arkane Studios",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.16187.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.a3e45cd7-0a30-477e-ba70-5f5eb20ce627",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57782.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.252c2f78-e749-46b8-b21f-0c648bcd406a",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.33918.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.4be663e7-9ec3-4efe-8269-3c82da608cc9",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2018-06-11T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": null,
+    "SalePrice": null
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "BZMZ7NTDW331"
+  },
+  "C125W9BG2K0V": {
+   "ProductTitle": "Rocket League®",
+   "PublisherName": "PSYONIX LLC",
+   "DeveloperName": "PSYONIX LLC",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.48259.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.2f9b38b8-cbe1-40a9-ae56-14c332a278c2",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57917.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.b7e566c6-e6c9-473e-bb7b-4f00cbbd00bc",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.57696.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.385e3222-fe63-4716-9b31-9b6e0628f980",
+    "Caption": ""
+   },
+   "Image_TitledHero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.28938.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.59c2aca9-8be9-4889-b4d5-927dee5deaa8",
+    "Caption": ""
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "LocalizedCategories": [
+    "Sport"
+   ],
+   "OriginalReleaseDate": "2016-02-17T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "0,00 €",
+     "value": 0.0,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": null
+   },
+   "XboxTitleId": "558797228",
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0KHS0": {
+     "EntryDateUTC": "2025-11-18T15:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "C125W9BG2K0V"
+  },
+  "C1C88LBLFLPM": {
+   "ProductTitle": "The Evil Within Season Pass",
+   "PublisherName": "Bethesda Softworks",
+   "DeveloperName": "Tango Gameworks",
+   "XCloudTitleId": null,
+   "Image_Tile": {
+    "URL": "//store-images.s-microsoft.com/image/apps.36312.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.ceb2fb70-82d1-46b6-8810-422168aa0056",
+    "Caption": ""
+   },
+   "Image_Poster": {
+    "URL": "//store-images.s-microsoft.com/image/apps.44240.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.a6f7194b-2e6e-43b4-b8bc-4340faaa93e8",
+    "Caption": ""
+   },
+   "Image_Hero": {
+    "URL": "//store-images.s-microsoft.com/image/apps.62569.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.6fe38f2c-e6a7-4f34-b005-43bbb21e5cf1",
+    "Caption": ""
+   },
+   "Image_TitledHero": null,
+   "Categories": [
+    "Action & adventure"
+   ],
+   "LocalizedCategories": [
+    "Action & adventure"
+   ],
+   "OriginalReleaseDate": "2014-10-01T00:00:00Z",
+   "AnonymousPrice": {
+    "MSRP": {
+     "formattedValue": "9,99 €",
+     "value": 9.99,
+     "currencyCode": "EUR"
+    },
+    "SalePrice": {
+     "formattedValue": "3,99 €",
+     "value": 3.99,
+     "currencyCode": "EUR"
+    }
+   },
+   "XboxTitleId": null,
+   "PassMetadataByPassProductId": {
+    "CFQ7TTC0K6L8": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    },
+    "CFQ7TTC0P85B": {
+     "EntryDateUTC": "2026-12-17T00:00:00Z"
+    }
+   },
+   "AvailablePlatforms": [
+    "XboxOne",
+    "XboxSeriesX"
+   ],
+   "StoreId": "C1C88LBLFLPM"
+  }
+ }
+}

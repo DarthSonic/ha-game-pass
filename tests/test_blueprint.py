@@ -1,0 +1,216 @@
+"""The notification blueprint, run by Home Assistant's automation integration."""
+
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
+from homeassistant.setup import async_setup_component
+from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
+
+from custom_components.xbox_game_pass.const import SIGL_IDS
+
+from .conftest import FakeCatalog
+from .test_init import entity_id, refresh, setup
+
+BLUEPRINT = (
+    Path(__file__).parent.parent
+    / "blueprints"
+    / "automation"
+    / "xbox_game_pass"
+    / "game_pass_news.yaml"
+)
+
+
+def install_blueprint(hass: HomeAssistant) -> None:
+    """Put the blueprint where Home Assistant looks for it."""
+    target = Path(hass.config.path("blueprints", "automation", "xbox_game_pass"))
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copy(BLUEPRINT, target / BLUEPRINT.name)
+
+
+async def test_blueprint_sends_to_every_target(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """A new console game reaches phone, TV, speaker, TTS and custom actions."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+
+    phone_entry = MockConfigEntry(domain="mobile_app", title="Test Phone")
+    phone_entry.add_to_hass(hass)
+    phone = dr.async_get(hass).async_get_or_create(
+        config_entry_id=phone_entry.entry_id,
+        identifiers={("mobile_app", "phone-1")},
+        name="Test Phone",
+    )
+    phone_calls = async_mock_service(hass, "notify", "mobile_app_test_phone")
+    tv_calls = async_mock_service(hass, "notify", "lg_webos_tv_living_room")
+    speaker_calls = async_mock_service(hass, "notify", "alexa_media_kitchen")
+    entity_calls = async_mock_service(hass, "notify", "send_message")
+    tts_calls = async_mock_service(hass, "tts", "speak")
+    custom_calls = async_mock_service(hass, "test", "custom")
+
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": {
+                "id": "game_pass_news",
+                "use_blueprint": {
+                    "path": "xbox_game_pass/game_pass_news.yaml",
+                    "input": {
+                        "event_entities": [console_news],
+                        "event_types": ["added", "leaving"],
+                        "language": "de",
+                        "notify_entities": ["notify.wall_panel"],
+                        "mobile_devices": [phone.id],
+                        "notify_services": ["lg_webos_tv_living_room"],
+                        "speak_services": ["notify.alexa_media_kitchen"],
+                        "tts_entity": "tts.speech",
+                        "tts_media_players": ["media_player.kitchen"],
+                        "extra_actions": [
+                            {"action": "test.custom", "data": {"text": "{{ message_short }}"}}
+                        ],
+                    },
+                },
+            }
+        },
+    )
+    await hass.async_block_till_done()
+
+    catalog.add_product(
+        "9TESTGAME001",
+        like="9NJL0P4CT2NZ",
+        ProductTitle="Test Adventure",
+        mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
+    )
+    new_list = SIGL_IDS["console"]["new"]
+    catalog.set_ids(new_list, ["9TESTGAME001", *catalog.ids(new_list)])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+
+    assert len(phone_calls) == 1
+    phone_data = phone_calls[0].data
+    assert phone_data["title"] == "Neu im Game Pass (Konsole)"
+    assert phone_data["message"] == "Test Adventure"
+    assert phone_data["data"]["url"].startswith("https://www.xbox.com/de-de/games/store/")
+    assert phone_data["data"]["clickAction"] == phone_data["data"]["url"]
+    assert phone_data["data"]["image"].startswith("https://store-images.s-microsoft.com/")
+    assert phone_data["data"]["channel"] == "Game Pass"
+
+    assert tv_calls[0].data == {"title": "Neu im Game Pass (Konsole)", "message": "Test Adventure"}
+    assert speaker_calls[0].data == {
+        "message": "Neu im Game Pass (Konsole): Test Adventure.",
+        "data": {"type": "tts"},
+    }
+    assert entity_calls[0].data["entity_id"] == ["notify.wall_panel"]
+    assert tts_calls[0].data["media_player_entity_id"] == ["media_player.kitchen"]
+    assert tts_calls[0].data["message"] == "Neu im Game Pass (Konsole): Test Adventure."
+    assert custom_calls[0].data == {"text": "Neu im Game Pass (Konsole): Test Adventure."}
+
+
+async def test_blueprint_run_by_hand_sends_a_test(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """The Run action of the editor sends a test message to every chosen target."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    tv_calls = async_mock_service(hass, "notify", "tv")
+    speaker_calls = async_mock_service(hass, "notify", "speaker")
+    persistent_calls = async_mock_service(hass, "persistent_notification", "create")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": {
+                "alias": "Game Pass news",
+                "use_blueprint": {
+                    "path": "xbox_game_pass/game_pass_news.yaml",
+                    "input": {
+                        "event_entities": [console_news],
+                        "language": "de",
+                        "notify_services": ["tv"],
+                        "speak_services": ["speaker"],
+                        "persistent": True,
+                    },
+                },
+            }
+        },
+    )
+    await hass.async_block_till_done()
+    for skip_condition in (True, False):
+        tv_calls.clear()
+        await hass.services.async_call(
+            "automation",
+            "trigger",
+            {"entity_id": "automation.game_pass_news", "skip_condition": skip_condition},
+            blocking=True,
+        )
+        await hass.async_block_till_done()
+        assert tv_calls[0].data == {
+            "title": "Test der Game-Pass-Benachrichtigung",
+            "message": "Hier kommen die Meldungen zu Game-Pass-Spielen an.",
+        }
+    assert speaker_calls[0].data["message"] == (
+        "Test der Game-Pass-Benachrichtigung. Hier kommen die Meldungen zu Game-Pass-Spielen an."
+    )
+    assert persistent_calls[0].data["message"] == (
+        "Hier kommen die Meldungen zu Game-Pass-Spielen an."
+    )
+
+
+async def test_blueprint_ignores_unselected_news(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """Only the chosen kinds of news are sent; nothing else needs to be set."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    calls = async_mock_service(hass, "notify", "tv")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": {
+                "use_blueprint": {
+                    "path": "xbox_game_pass/game_pass_news.yaml",
+                    "input": {"event_entities": [console_news], "notify_services": ["tv"]},
+                }
+            }
+        },
+    )
+    await hass.async_block_till_done()
+
+    catalog.add_product(
+        "9TESTGAME003",
+        like="9NQPJ4M6SMDF",
+        ProductTitle="Future Game",
+        mobile={"ConsoleComingSoonDate": "2027-02-01T17:00:00Z"},
+    )
+    coming = SIGL_IDS["console"]["coming"]
+    catalog.set_ids(coming, [*catalog.ids(coming), "9TESTGAME003"])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+    assert calls == []
+
+    # Many new games at once: the message lists the first five and counts the rest.
+    new_list = SIGL_IDS["console"]["new"]
+    added = []
+    for number in range(7):
+        product = f"9TESTMANY{number:03}"
+        catalog.add_product(
+            product,
+            like="9NJL0P4CT2NZ",
+            ProductTitle=f"Game {number}",
+            mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
+        )
+        added.append(product)
+    catalog.set_ids(new_list, [*added, *catalog.ids(new_list)])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+    assert calls[0].data["title"] == "New on Game Pass (Console)"
+    assert calls[0].data["message"] == "Game 0, Game 1, Game 2, Game 3, Game 4 and 2 more"

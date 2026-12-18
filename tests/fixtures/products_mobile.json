@@ -1,0 +1,3251 @@
+{
+ "Products": {
+  "9MSVGC96BBHP": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Prey®: Mooncrash (Add-On)",
+   "ProductType": "Durable",
+   "ReviewScore": 4.2,
+   "ReviewCount": 5,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.16187.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.a3e45cd7-0a30-477e-ba70-5f5eb20ce627",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.33918.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.4be663e7-9ec3-4efe-8269-3c82da608cc9",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57782.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.252c2f78-e749-46b8-b21f-0c648bcd406a",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2023-08-03T14:00:00Z",
+   "StoreId": "9MSVGC96BBHP"
+  },
+  "9MVXMVT8ZKWC": {
+   "ApproximateSizeInBytes": 2308452352,
+   "ConsoleComingSoonDate": "2022-06-08T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Minecraft",
+   "ProductType": "Game",
+   "ReviewScore": 4.8,
+   "ReviewCount": 4188121,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.46509.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.86bf6099-e11f-428b-a60a-1947131b7c26",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.58378.13850085746326678.826cc014-d610-46af-bdb3-c5c96be4d22c.64287a91-c69e-4723-bb61-03fecd348c2a",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure",
+    "Family & kids"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [
+     "Comicgewalt (Comic Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2017-09-20T00:00:00Z",
+   "StoreId": "9MVXMVT8ZKWC"
+  },
+  "9MWQ4NQ5WX37": {
+   "ApproximateSizeInBytes": 1781919744,
+   "ConsoleComingSoonDate": "2026-12-15T17:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Doki Doki Literature Club Plus!",
+   "ProductType": "Game",
+   "ReviewScore": 4.9,
+   "ReviewCount": 4875,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.65532.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.4c7584fd-f2b7-4e07-8d2b-0be7f5cc5d87",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.63633.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.f48a4745-8823-4c79-a728-37dcfea3209d",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.12718.13839137676655214.0b01fff9-297b-4f4c-a938-ca189d72cc5b.1ae6041b-7258-4b4c-89e5-66fc134224d7",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Other",
+    "Word"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [
+     "Drastische Gewalt (Explicit Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2021-06-30T16:00:00Z",
+   "StoreId": "9MWQ4NQ5WX37"
+  },
+  "9N40DK5N4LD4": {
+   "ApproximateSizeInBytes": 343339008,
+   "ConsoleComingSoonDate": "2027-02-17T23:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Persona 4 Revival",
+   "ProductType": "Game",
+   "ReviewScore": 4.7,
+   "ReviewCount": 396,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57756.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.e674fcb6-6dd6-41d1-a789-39bf92298e47",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55482.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.ddb8122a-2828-4c66-a484-a88b5d5305b0",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.3243.13997265158724115.da7e9054-83e4-4e3b-a886-38b4e41a4a71.71b704d3-3f57-473e-974f-34360bd5656f",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Role playing"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Belastende Themen (Burdensome Themes)",
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9N40DK5N4LD4"
+  },
+  "9N42SSSX2MTG": {
+   "ApproximateSizeInBytes": 68267442176,
+   "ConsoleComingSoonDate": "2024-11-14T18:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Age of Empires II: Definitive Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 1304,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.64988.13678235101671609.6ca6b3d7-f538-4bc0-aeb7-42f19e88b13b.ab42ecb3-c743-415d-ab25-89b6ed4d8060",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.40318.13678235101671609.c350aa6a-23e2-407c-94fd-5050e9bedb6f.377c8a2b-4257-4414-b95a-7df4a2596cf1",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55056.13678235101671609.c350aa6a-23e2-407c-94fd-5050e9bedb6f.f8b5d931-11f6-46e3-859f-54981d5b9d1b",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Gewalt (Violence)",
+     "Kriegsthematik"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2023-01-17T17:00:00Z",
+   "StoreId": "9N42SSSX2MTG"
+  },
+  "9N431PX143P8": {
+   "ApproximateSizeInBytes": 159687700480,
+   "ConsoleComingSoonDate": "2026-05-20T17:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Forza Horizon 6 Standard Edition",
+   "ProductType": "Game",
+   "ReviewScore": 3.7,
+   "ReviewCount": 6446,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47378.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.20388db7-92ed-4b88-adf3-ca080f100b7b",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.24935.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.40c11e20-8ff6-4db3-9365-faad9fa06d1a",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.29856.14202278764680089.8e4c786a-0a1c-4737-a244-0bdfa34aab7b.64883cac-25a8-4715-a0dc-0dd42b0e5435",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Racing & flying"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [
+     "Handlungsdruck (Pressure to Act)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-05-20T17:00:00Z",
+   "StoreId": "9N431PX143P8"
+  },
+  "9N436FQM30HX": {
+   "ApproximateSizeInBytes": 69420732416,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "EA SPORTS FC™ 25 Xbox One",
+   "ProductType": "Game",
+   "ReviewScore": 2.9,
+   "ReviewCount": 4038,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.19344.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.49a6b547-e510-4d0a-ab14-c745c618b052",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.32877.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.739707d5-1f0d-4602-8fe0-22a6479f7603",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10380.13990860711580305.7d016ca5-2501-4843-b9f8-be6dad355631.4145696a-16ec-4c1d-bf05-e81bb5f9d30d",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Handlungsdruck (Pressure to Act)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel (enthält Zufallsartikel)",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9N436FQM30HX"
+  },
+  "9N464X6CT772": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Teamfight Tactics",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 19,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.58287.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.93329614-1c11-4635-b658-b2e5dcb1bb39",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.7255.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.c4ba50d5-fe64-4ef2-927d-61bd11c7ca7a",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.2151.13993220746278015.3cfa64ba-d9fb-4f85-821e-1ed66f33225c.e8c8ed15-317e-4fa7-93f6-c0d9677c9c27",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Erhöhte Kaufanreize",
+     "Druck zum Vielspielen"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel (enthält Zufallsartikel)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "StoreId": "9N464X6CT772"
+  },
+  "9N5NPMGBPCCR": {
+   "ApproximateSizeInBytes": 1145339904,
+   "ConsoleComingSoonDate": "2027-01-14T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Nubby's Number Factory",
+   "ProductType": "Game",
+   "ReviewScore": 0.0,
+   "ReviewCount": 0,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.65209.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.7b1c5088-98ce-40c7-91f6-776ffc70aed3",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.40263.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.3faa6703-1981-4c6f-bff1-3a9a17623f03",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.13949.14030266842823522.e5da8c18-e284-4327-a678-f462f616ccbd.df2b0402-5fe5-448d-ab1f-b8fc88ddc565",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Strategy",
+    "Puzzle & trivia",
+    "Family & kids"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2027-01-14T00:00:00Z",
+   "StoreId": "9N5NPMGBPCCR"
+  },
+  "9N74KFV7253H": {
+   "ApproximateSizeInBytes": 3907219456,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "MySims™",
+   "ProductType": "Game",
+   "ReviewScore": 3.3,
+   "ReviewCount": 106,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.9508.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.adb897c0-3174-41b6-ac31-7f25fe82465d",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55278.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.9a5a2122-88a6-4491-a662-a6eae25c0145",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.60612.14005579857467322.9c4802f5-cf2d-4d79-93bf-b33cd7d45331.e9ab6f16-67a2-4818-a235-000490801ab1",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation",
+    "Action & adventure",
+    "Family & kids",
+    "Other",
+    "Classics"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9N74KFV7253H"
+  },
+  "9N77PDNB7CWZ": {
+   "ApproximateSizeInBytes": 16119312384,
+   "ConsoleComingSoonDate": "2026-12-17T01:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Starfield: Shattered Space",
+   "ProductType": "Durable",
+   "ReviewScore": 3.3,
+   "ReviewCount": 2117,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.58318.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.05959b4e-1388-40d9-b0c4-feb0d76b0625",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.2362.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.85fa53b6-25f9-4520-837d-82d24d3d3519",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.4818.14069770394742460.24ecbf87-d7cc-4aa3-b208-d1bb12cb1681.671f16a7-fee8-49fc-b70c-69f7bdc03feb",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Role playing"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Belastende Themen (Burdensome Themes)",
+     "Gewalt (Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2024-09-30T15:00:00Z",
+   "StoreId": "9N77PDNB7CWZ"
+  },
+  "9N8RS7CW8CGL": {
+   "ApproximateSizeInBytes": 3723485184,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "MySims™ Kingdom",
+   "ProductType": "Game",
+   "ReviewScore": 3.4,
+   "ReviewCount": 64,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.31654.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.57f44049-fc27-49dd-84bd-ce4d256be227",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.23420.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.ba5c925e-5c61-4ad6-99b7-bbe113580665",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.39038.14039526998713941.72b547b4-f64a-4bb8-95bd-1caa549f1df5.d479a5d0-2b40-4cc5-9ed3-acfb4d37de04",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation",
+    "Action & adventure",
+    "Family & kids",
+    "Other",
+    "Classics"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9N8RS7CW8CGL"
+  },
+  "9N94NCGM1Q2N": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Age of Empires IV: Anniversary Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 12343,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.20558.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.f4f5408e-cd13-44d7-80c1-830ab0019d3a",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.31161.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.27f053eb-1224-45b5-aa37-0402b5789c7a",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.63959.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.f61be535-d1e6-46c7-a0b3-338fd9384f08",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2021-10-28T00:00:00Z",
+   "StoreId": "9N94NCGM1Q2N"
+  },
+  "9N9LXX68LKWF": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "DOOM Eternal: The Ancient Gods, Part Two (PC)",
+   "ProductType": "Game",
+   "ReviewScore": 4.1,
+   "ReviewCount": 9,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.7494.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.29ab0e4c-e9fc-4f64-b07b-79896f1958a6",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.37270.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.cf597e85-bf9e-45f8-955c-b053cd9a810d",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55245.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.c02ab960-3643-4f3d-86ba-0721993535c2",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2021-03-18T12:00:00Z",
+   "StoreId": "9N9LXX68LKWF"
+  },
+  "9NB9DVK9HXVF": {
+   "ApproximateSizeInBytes": 1266163712,
+   "ConsoleComingSoonDate": "2026-12-04T14:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "A Game About Digging A Hole™ Together",
+   "ProductType": "Game",
+   "ReviewScore": 2.3,
+   "ReviewCount": 835,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10281.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.a11b9c19-f7b7-4100-b90f-5f9f8fecda2d",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.26204.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.cc7d17d3-d746-48b1-b3c8-44c9292411de",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.60211.13517117757993190.63caa139-fd3a-4c85-bfa9-3a782d16fd6a.3b09a287-df84-43ca-864e-d2a8b71a1d8c",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [
+     "Angedeutete Gewalt (abstract violence)",
+     "Düstere Atmosphäre"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-12-04T14:00:00Z",
+   "StoreId": "9NB9DVK9HXVF"
+  },
+  "9NBFGKQLMV33": {
+   "ApproximateSizeInBytes": 10679533568,
+   "ConsoleComingSoonDate": "2022-06-30T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "House Flipper",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 6772,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.46741.13518543789452586.33e180bb-4f0b-4a39-b1c8-cde6206c1eb3.63c679bb-4c3c-42c4-81bf-e3b3666a61b6",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.24765.13518543789452586.d00503fa-1953-4be5-a205-5e65a56ab2f0.794e8686-f38a-4418-9fa5-d9047bf4d77b",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.37810.13518543789452586.33e180bb-4f0b-4a39-b1c8-cde6206c1eb3.10ce0025-264d-4dfc-bf77-75601b68ec7e",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2020-02-26T19:00:00Z",
+   "StoreId": "9NBFGKQLMV33"
+  },
+  "9NFZHXPSB473": {
+   "ApproximateSizeInBytes": 24834441216,
+   "ConsoleComingSoonDate": "2026-11-27T15:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Arkheron (Game Preview)",
+   "ProductType": "Game",
+   "ReviewScore": 2.7,
+   "ReviewCount": 298,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.46726.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.f58c144e-e5d9-448d-a22b-ed6d8d2788b1",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.21168.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.167be877-9fc9-4eb7-abcc-67321ee8731c",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.26633.13589912066336146.960b6af0-616b-4327-891e-43879004fc77.2fde4c71-985a-4bc8-abf0-feb15e7535f6",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Multi-player Online Battle Arena"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)",
+     "Düstere Atmosphäre"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-11-27T15:00:00Z",
+   "StoreId": "9NFZHXPSB473"
+  },
+  "9NHMR19TS1M0": {
+   "ApproximateSizeInBytes": 14959599616,
+   "ConsoleComingSoonDate": "2024-09-26T11:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "TRIALS of MANA",
+   "ProductType": "Game",
+   "ReviewScore": 4.2,
+   "ReviewCount": 1385,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.34753.13622716626834505.51a4c546-2c71-4cf1-810d-52c49148a319.12cbfb9b-74d9-424e-88ad-52e9eaa29e24",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.52805.13622716626834505.ab757391-28a2-430c-9eef-0acea7eb4158.4548be89-3b23-4c46-a777-43a8baa7006a",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.21389.13622716626834505.51a4c546-2c71-4cf1-810d-52c49148a319.07dde7e0-8844-465f-97dc-aae2a3c5e235",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure",
+    "Role playing"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Gewalt (Violence)",
+     "Unheimlicher Inhalt"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2024-09-26T11:00:00Z",
+   "StoreId": "9NHMR19TS1M0"
+  },
+  "9NJ383M4K6ZL": {
+   "ApproximateSizeInBytes": 7318843392,
+   "ConsoleComingSoonDate": "2026-12-10T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Schedule I (Spielvorschau)",
+   "ProductType": "Game",
+   "ReviewScore": 4.3,
+   "ReviewCount": 1981,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.16013.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.5575ed59-1829-4bb9-af4e-d5b3c78cdb08",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.48538.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.e6d9a307-54f1-40a0-9de0-9e7ca625a295",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.11399.13684501202546767.ce050213-3a58-445d-abb8-2fc2d6a80480.14eaeedb-d7e7-43c8-a945-b978f89953c3",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure",
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [
+     "Gewalt (Violence)",
+     "Drogen",
+     "Simuliertes Glückspiel"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-12-10T00:00:00Z",
+   "StoreId": "9NJ383M4K6ZL"
+  },
+  "9NJL0P4CT2NZ": {
+   "ApproximateSizeInBytes": 96977100800,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "DOOM Eternal: The Ancient Gods, Part Two",
+   "ProductType": "Game",
+   "ReviewScore": 4.2,
+   "ReviewCount": 154,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.7494.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.29ab0e4c-e9fc-4f64-b07b-79896f1958a6",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.37270.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.cf597e85-bf9e-45f8-955c-b053cd9a810d",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55245.14243883824176739.cbcfff65-214f-42eb-bf4d-f8e2d55d6f9e.c02ab960-3643-4f3d-86ba-0721993535c2",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2021-03-18T12:00:00Z",
+   "StoreId": "9NJL0P4CT2NZ"
+  },
+  "9NJWTJSVGVLJ": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Age of Empires Definitive Edition",
+   "ProductType": "Game",
+   "ReviewScore": 3.7,
+   "ReviewCount": 4025,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.61945.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.edb3f732-9767-4571-8947-4bf839a08f2e",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.28129.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.5eb8b4f3-3575-4d13-b0a4-b60d6c64f392",
+    "Width": 2400,
+    "Height": 1200
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.2072.13672427983916579.274b1ffd-9cde-4bef-9a3e-6f37073d5ed0.b81c0b81-e80e-4500-bdc7-0939f60b77bc",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2019-08-19T15:00:00Z",
+   "StoreId": "9NJWTJSVGVLJ"
+  },
+  "9NK13T4QFPQW": {
+   "ApproximateSizeInBytes": 74479992832,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "EA SPORTS FC™ 26 Xbox One",
+   "ProductType": "Game",
+   "ReviewScore": 3.0,
+   "ReviewCount": 2144,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.61743.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.fa1c3e4a-555a-4362-9636-e5319715eafb",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.35717.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.41230812-1aae-45c0-8607-7f02130cd0dd",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10782.13665948255535452.c62f2600-0a85-4be2-b5a3-4453b231bb70.31935413-8ff9-41fa-a5e8-b8a6eb8775c9",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Erhöhte Kaufanreize",
+     "Druck zum Vielspielen"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel (enthält Zufallsartikel)",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9NK13T4QFPQW"
+  },
+  "9NKCCHCFTHV2": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "VALORANT PC",
+   "ProductType": "Game",
+   "ReviewScore": 3.7,
+   "ReviewCount": 183,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.30107.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.5a37cd3f-3d64-49fd-b6a1-14cc3855f770",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.1314.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.932ff771-0d8b-43fe-b418-86339609caf9",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.43432.13663857844271189.005b5800-25c5-439e-8a6e-fdb02b928900.96ac9b34-3c66-40bf-a23c-7251edc524dc",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "StoreId": "9NKCCHCFTHV2"
+  },
+  "9NLKS78C4F3Z": {
+   "ApproximateSizeInBytes": 49634156544,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "EA SPORTS™ College Football 26",
+   "ProductType": "Game",
+   "ReviewScore": 2.4,
+   "ReviewCount": 5637,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47574.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.28f1b22d-ea5e-4eba-9c14-8dc0e249d48f",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57251.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.a53b7fcc-891f-436f-9eff-3c22ca12e910",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.49451.13705897253211932.09e217c5-7820-4d7b-957c-a160cdfce255.f94917f6-e0c5-418e-820b-09061b7afe2b",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel (enthält Zufallsartikel)",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2025-07-10T16:00:00Z",
+   "StoreId": "9NLKS78C4F3Z"
+  },
+  "9NNM7PKZN3JF": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "9 Kings",
+   "ProductType": "Game",
+   "ReviewScore": 4.4,
+   "ReviewCount": 808,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.3227.13735777332261166.ccc1adb2-25e3-4d4c-82ac-c5a7a8061a9f.acd12fc2-2318-40d7-b2fb-9e72c15ad955",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47011.13735777332261166.046c4476-2fdb-4636-af17-eba2edfec19a.50b0e73b-c5c2-4cdc-81bb-18db3c0dbe49",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.59638.13735777332261166.ccc1adb2-25e3-4d4c-82ac-c5a7a8061a9f.ce3dc6c1-ae4a-4e2d-adfc-a1449dc8667f",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy",
+    "Role playing",
+    "Card & board"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-11-12T13:00:00Z",
+   "StoreId": "9NNM7PKZN3JF"
+  },
+  "9NPKGVXPFRSX": {
+   "ApproximateSizeInBytes": 38065049600,
+   "ConsoleComingSoonDate": "2024-09-04T17:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Age of Mythology: Retold",
+   "ProductType": "Game",
+   "ReviewScore": 3.6,
+   "ReviewCount": 3751,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.7616.13792255792507479.e5089564-b472-427d-a39f-9e97ae74bf23.d6372352-89ad-4eca-9f2d-3d5e30dc55cb",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.53.13792255792507479.50cfeea2-c5bd-47d9-a4a1-04e07fae9288.faa72e4f-cbe2-4fee-a3e9-fd9f14e4e4b9",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.11603.13792255792507479.e5089564-b472-427d-a39f-9e97ae74bf23.022933e1-6a30-4a52-8c02-0b9400857d8e",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2024-09-04T17:00:00Z",
+   "StoreId": "9NPKGVXPFRSX"
+  },
+  "9NQPJ4M6SMDF": {
+   "ApproximateSizeInBytes": 30333140992,
+   "ConsoleComingSoonDate": "2027-01-07T17:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Armatus",
+   "ProductType": "Game",
+   "ReviewScore": 0.0,
+   "ReviewCount": 0,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.38176.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.b14b0d74-d7cd-4de4-82dc-aed597682e68",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.22864.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.5f48bc6d-4e6e-4dd4-b62b-b8fa3ec03e12",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.62290.13769921059881190.e5d31f81-4180-4e28-8f45-8e4ea469adc6.c7e5a862-cbe8-4a3f-9be4-b8263783607b",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Gewalt (Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2027-01-07T17:00:00Z",
+   "StoreId": "9NQPJ4M6SMDF"
+  },
+  "9NQT9MRSFSZ5": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Wolfenstein II: The Freedom Chronicles Season Pass",
+   "ProductType": "Durable",
+   "ReviewScore": 4.7,
+   "ReviewCount": 3,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57308.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.65714041-6917-4535-aff8-3adf3421c8d0",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.60274.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.a49ef36a-1904-490f-b5d1-a6d8bfc88f20",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.26785.13763040652954020.d38ab74b-e18c-4964-9f46-0a5071953fab.bf759e32-9021-421c-b88c-e0fdbc6fd3d9",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [
+     "Drastische Gewalt (Explicit Violence)",
+     "Derbe Sprache (Explicit Language)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2019-06-09T07:00:00Z",
+   "StoreId": "9NQT9MRSFSZ5"
+  },
+  "9NR6NJ401NBS": {
+   "ApproximateSizeInBytes": 4495159296,
+   "ConsoleComingSoonDate": "2026-03-25T16:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Absolum",
+   "ProductType": "Game",
+   "ReviewScore": 4.4,
+   "ReviewCount": 1673,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.32105.13759640125827051.772a39df-8493-4759-8166-939a750af786.d294702d-4ae5-49f5-859a-f13a5ef1da2e",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.17143.13759640125827051.772a39df-8493-4759-8166-939a750af786.999f0c20-fc31-43c1-8ad2-bd359ab8cd72",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.25485.13759640125827051.772a39df-8493-4759-8166-939a750af786.6a42534b-ba6b-4310-982e-8afa78086bc7",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure",
+    "Fighting"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-03-25T16:00:00Z",
+   "StoreId": "9NR6NJ401NBS"
+  },
+  "9NVD16NP4J8T": {
+   "ApproximateSizeInBytes": 72819068928,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "EA SPORTS™ Madden NFL 26",
+   "ProductType": "Game",
+   "ReviewScore": 2.5,
+   "ReviewCount": 6183,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56628.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.bf35d963-6a5a-4c64-9f9b-ef86ec462b87",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.19053.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.7ea07636-fe1e-4c72-849c-92f8ac8c8944",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.17041.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.b12dfe18-a64b-4faf-a7fe-0c50c900664f",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel (enthält Zufallsartikel)",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2025-08-14T16:00:00Z",
+   "StoreId": "9NVD16NP4J8T"
+  },
+  "9NVSNWWJCJZV": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Tropico 7 (PC)",
+   "ProductType": "Game",
+   "ReviewScore": 0.0,
+   "ReviewCount": 0,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.5707.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.029bed65-2b25-4f97-bd26-a1ac77109616",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56898.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.61e74e4e-6579-4285-b4ac-df6b5127fe6a",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.48110.14392770344682799.8aedc749-f22e-458a-bd6f-90d2c31120f1.df8eab3b-e53f-42a1-917a-6a8b3bfeeca9",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation",
+    "Strategy",
+    "Other"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Problematische Rollenbilder"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2027-01-28T14:00:00Z",
+   "StoreId": "9NVSNWWJCJZV"
+  },
+  "9NW6JK0ZC9J6": {
+   "ApproximateSizeInBytes": 12342329344,
+   "ConsoleComingSoonDate": "2027-01-28T14:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Tropico 7",
+   "ProductType": "Game",
+   "ReviewScore": 3.8,
+   "ReviewCount": 33,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.5707.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.e66f9dd6-0907-492a-9861-23f7ad21567b",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56898.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.e6e1ddfa-7b93-40be-9681-5a4ea47f29a6",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.48110.14455119713035941.84e0350f-81fd-4391-bcff-5b99fe504c0c.949dd08d-c35f-435a-9d49-e6ffb9dc015a",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Simulation",
+    "Strategy",
+    "Other"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Problematische Rollenbilder"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2027-01-28T14:00:00Z",
+   "StoreId": "9NW6JK0ZC9J6"
+  },
+  "9NWPW7F19FS5": {
+   "ApproximateSizeInBytes": 96391925760,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "F1® 25",
+   "ProductType": "Game",
+   "ReviewScore": 3.9,
+   "ReviewCount": 1677,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.14105.14440852722460694.8e2c0727-2c64-434e-9a33-2ef751fed0b8.ea8b043a-0a46-4d87-9bd2-d1cc59324c38",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.20223.14440852722460694.4c04a92e-1e93-445b-a9bf-f4ed25f7f604.65e5ec79-5636-4f18-8494-6163bc886652",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.15088.14440852722460694.8e2c0727-2c64-434e-9a33-2ef751fed0b8.a5a86328-5160-4b43-b83a-1359de26c5f8",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Racing & flying",
+    "Family & kids",
+    "Simulation",
+    "Sports"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2025-05-30T15:00:00Z",
+   "StoreId": "9NWPW7F19FS5"
+  },
+  "9NXP44L49SHJ": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Minecraft: Java & Bedrock Edition for PC",
+   "ProductType": "Game",
+   "ReviewScore": 4.6,
+   "ReviewCount": 62881,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.54465.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.5054cf02-8b0f-47e2-9d15-7ddc81f63638",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.58378.14492077886571533.338a563a-86e7-47b1-b9dc-41cf411f5dcd.dc840f22-6e8f-4a59-b7bc-57958a0740fd",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.808.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.c8274c53-105e-478b-9f4b-41b8088210a3",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Gewalt (Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2022-06-06T22:00:00Z",
+   "StoreId": "9NXP44L49SHJ"
+  },
+  "9P2FF14JZLL3": {
+   "ApproximateSizeInBytes": 199599042560,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Battlefield™ 6",
+   "ProductType": "Game",
+   "ReviewScore": 3.2,
+   "ReviewCount": 4818,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.8290.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.d19697e7-b1c1-4200-9327-5f3640f65b75",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.19705.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.b82a3392-b045-405c-9153-6ce42c05865a",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.65490.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.c65ba007-7378-497e-b934-101230f24e82",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [
+     "Kriegsthematik",
+     "Drastische Gewalt (Explicit Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2025-10-10T15:00:00Z",
+   "StoreId": "9P2FF14JZLL3"
+  },
+  "9P4NV23Q6QC2": {
+   "ApproximateSizeInBytes": 5865734144,
+   "ConsoleComingSoonDate": "2025-07-22T16:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Abiotic Factor",
+   "ProductType": "Game",
+   "ReviewScore": 4.5,
+   "ReviewCount": 3827,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.53884.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.bbe40b6f-cf70-4277-a589-d6269843d9b5",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.16264.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.9b3e1c22-92c3-4216-9240-0606dad1edcc",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.19958.14585229772819603.06d592a4-a006-4f6e-901f-b18fb39d663a.61a5398e-bac4-4f45-91d8-ef4de785728e",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Drastische Gewalt (Explicit Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2025-07-22T16:00:00Z",
+   "StoreId": "9P4NV23Q6QC2"
+  },
+  "9P54Q8W3TF4W": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": "2027-01-28T12:00:00Z",
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Witchbrook",
+   "ProductType": "Game",
+   "ReviewScore": 5.0,
+   "ReviewCount": 2,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.45878.14576195458012072.94076868-8c06-4dc3-8ba8-3fa8de681ca5.a99ddf79-9587-48d3-b06d-71ded7515b16",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.5120.14576195458012072.b85778c5-f1b5-40e0-b145-97031a538f8b.00bde7e6-01ad-40a9-935a-ce3ef6d86d94",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.42134.14576195458012072.94076868-8c06-4dc3-8ba8-3fa8de681ca5.b86f129e-fb8e-4c58-8c94-376e4461ad39",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Role playing",
+    "Action & adventure",
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Sexual Innuendo"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9P54Q8W3TF4W"
+  },
+  "9P59J86GHDGL": {
+   "ApproximateSizeInBytes": 9199673344,
+   "ConsoleComingSoonDate": "2026-02-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Aerial_Knights DropShot",
+   "ProductType": "Game",
+   "ReviewScore": 2.2,
+   "ReviewCount": 696,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.48839.14572770853787241.31b8f648-fd0c-4c5c-9410-bd777ff4646e.5c363d56-c7a6-4010-9185-c1a6fb87738e",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.19945.14572770853787241.e8f60c1b-bd5c-4119-9516-47ceec4ed732.e51f52b9-10c9-4f67-abef-3967dd16b6f0",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10156.14572770853787241.e8f60c1b-bd5c-4119-9516-47ceec4ed732.3889d2b0-7775-476a-93c6-db47c5cc1eb1",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter",
+    "Action & adventure",
+    "Racing & flying"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-02-17T00:00:00Z",
+   "StoreId": "9P59J86GHDGL"
+  },
+  "9P66MC9GR6F0": {
+   "ApproximateSizeInBytes": 96977100800,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "DOOM Eternal: The Ancient Gods - Part One",
+   "ProductType": "Game",
+   "ReviewScore": 4.3,
+   "ReviewCount": 178,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56964.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.d060b799-2ad7-4825-a6df-c64cfd02783a",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.18642.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.b3f4b247-a1e6-41c6-a339-db0c07c4fe15",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.50300.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.6ab14504-e8a8-4e08-8d06-4d3acd6adbcf",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2020-10-20T12:00:00Z",
+   "StoreId": "9P66MC9GR6F0"
+  },
+  "9P8LR42PTRGJ": {
+   "ApproximateSizeInBytes": 3793186816,
+   "ConsoleComingSoonDate": "2025-03-18T16:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "33 Immortals",
+   "ProductType": "Game",
+   "ReviewScore": 3.9,
+   "ReviewCount": 2940,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.2377.14090162823233215.5f027b60-c9ed-4eea-ad07-8091580faccc.a49b63e1-962f-4afc-ba9a-6385aba2159d",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.3461.14090162823233215.2d39e9bd-f341-4d5f-9638-b1a6c75a4e3a.72ec0057-de44-41e8-8f55-3697194006ad",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.51551.14090162823233215.5f027b60-c9ed-4eea-ad07-8091580faccc.1129aa1a-4841-4079-b300-e9051e479ea3",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-06-11T15:00:00Z",
+   "StoreId": "9P8LR42PTRGJ"
+  },
+  "9P8NKVVB0XQJ": {
+   "ApproximateSizeInBytes": 6209667072,
+   "ConsoleComingSoonDate": "2026-06-25T15:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Abyssus",
+   "ProductType": "Game",
+   "ReviewScore": 3.8,
+   "ReviewCount": 1943,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.49588.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.76778083-bc72-4905-b80b-2ce6d225862e",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.21322.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.64c8a01d-35d5-464c-ba64-b52ca709d2a8",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10742.14084222450778387.acfee501-4801-4255-b7de-e5a0ffccea4c.16443eb9-e5fd-40aa-afc5-8f8c418bbc5f",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Gewalt (Violence)",
+     "Düstere Atmosphäre"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-06-25T15:00:00Z",
+   "StoreId": "9P8NKVVB0XQJ"
+  },
+  "9P8XK6X57GBF": {
+   "ApproximateSizeInBytes": 52642910208,
+   "ConsoleComingSoonDate": "2027-01-14T23:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "STRANGER THAN HEAVEN",
+   "ProductType": "Game",
+   "ReviewScore": 4.6,
+   "ReviewCount": 269,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.49069.14079022428011502.e067f712-d657-4566-b910-743112de5a54.f0636c52-2568-43da-92aa-f46314bb32ae",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.53849.14079022428011502.e067f712-d657-4566-b910-743112de5a54.92ce3a54-e538-4523-aa7a-b7b96f845b1b",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.18571.14079022428011502.e067f712-d657-4566-b910-743112de5a54.c13a4ae4-f23d-49f1-9965-c08a918ad608",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [
+     "Drastische Gewalt (Explicit Violence)",
+     "Simuliertes Glückspiel",
+     "Problematische Rollenbilder"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9P8XK6X57GBF"
+  },
+  "9P91FNMH1GG0": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Age of Empires III: Definitive Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.7,
+   "ReviewCount": 6,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.20857.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.e868cf0c-c4bc-4354-ae51-d5af90ee7f3d",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.20714.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.e4baaecf-b239-4ef8-b204-fef8f0c984f0",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.44836.14081462193625859.994d9972-d3a0-4111-83ed-b0dd9fc78edd.b1e8360d-b298-42d9-a83b-8d6fe15ae82b",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-08-13T17:00:00Z",
+   "StoreId": "9P91FNMH1GG0"
+  },
+  "9P9FTXPKQ35P": {
+   "ApproximateSizeInBytes": 82503020544,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "EA SPORTS FC™ 26 Xbox Series X|S",
+   "ProductType": "Game",
+   "ReviewScore": 2.5,
+   "ReviewCount": 11511,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.61743.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.88681c0c-1bb4-4ea7-9c95-56273826d126",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.35717.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.a2f0289a-bfc2-427b-a171-7326ed42c9f2",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.10782.14143997528953872.6dedfcb1-25c9-4700-a587-b5e8d2190c68.12c48214-554d-4f98-a995-c19b9101d1aa",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports",
+    "Simulation"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Erhöhte Kaufanreize",
+     "Druck zum Vielspielen"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel (enthält Zufallsartikel)",
+     "Nutzerinteraktion (User Interaction)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9P9FTXPKQ35P"
+  },
+  "9PB301R051CQ": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "League of Legends",
+   "ProductType": "Game",
+   "ReviewScore": 3.6,
+   "ReviewCount": 111,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.53961.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.61c79c7e-a183-4700-a48a-376d4f014a05",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.36727.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.3a295a7f-8111-4af1-a656-6e38b7195edc",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.18996.14127010465288187.f9de4a96-0ee4-4da3-bf66-d4132b38c599.caf661a7-e0b3-492d-b91b-63627e47283e",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Multi-player Online Battle Arena"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Erhöhte Kaufanreize",
+     "Fantasygewalt (Fantasy Violence)",
+     "Sexual Innuendo"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel (enthält Zufallsartikel)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2022-12-12T00:00:00Z",
+   "StoreId": "9PB301R051CQ"
+  },
+  "9PC1KTWW5PB5": {
+   "ApproximateSizeInBytes": 54056157184,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "NHL 26 Xbox Series X|S",
+   "ProductType": "Game",
+   "ReviewScore": 1.9,
+   "ReviewCount": 1993,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47666.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.2e5cff35-2afe-44d2-8bdf-82f6cae0ed4d",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.18358.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.0c54a02f-d994-4684-b780-293edf6b2acf",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.9361.14112647412832778.84c189e6-f1da-44ed-9b30-6d4c0a1a991a.de85085f-a073-4a9a-90e8-922637d60c41",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Erhöhte Kaufanreize",
+     "Handlungsdruck (Pressure to Act)",
+     "Gewalt (Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel (enthält Zufallsartikel)"
+    ]
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "9998-12-30T00:00:00Z",
+   "StoreId": "9PC1KTWW5PB5"
+  },
+  "9PDC9X7BKZR3": {
+   "ApproximateSizeInBytes": 8977002496,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Albion Online",
+   "ProductType": "Game",
+   "ReviewScore": 3.4,
+   "ReviewCount": 1837,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.17046.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.fb7e22fb-84c1-4dec-9c97-6f51f780c2de",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.15644.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.7b883105-19f6-4548-b4fd-a5597be55ca9",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.31519.14157015172806022.a55b35f1-6078-4896-8521-0d5455682f95.88d920a5-f57b-43aa-9dcc-cd4a8ddcb5ef",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Role playing",
+    "Other"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [
+     "Angedeutete Gewalt (abstract violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2026-04-22T13:00:00Z",
+   "StoreId": "9PDC9X7BKZR3"
+  },
+  "9PGSDFM3JD85": {
+   "ApproximateSizeInBytes": 2257387520,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Plants vs. Zombies™: Replanted",
+   "ProductType": "Game",
+   "ReviewScore": 3.3,
+   "ReviewCount": 1051,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.55682.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.ebf432b1-68de-40d9-81b1-3ad79b49cc82",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.34519.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.607b384c-c19c-4b01-9b5a-c6267c9e1868",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.44024.14249493036313298.22c0dae5-4fa6-41f8-a5bd-bfdfcb3e98a0.e9d9cbb7-341e-49bc-9f14-09919dbaae4e",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy",
+    "Family & kids"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [
+     "Comicgewalt (Comic Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2025-10-23T16:00:00Z",
+   "StoreId": "9PGSDFM3JD85"
+  },
+  "9PHH1ZWRSZ41": {
+   "ApproximateSizeInBytes": 77142941696,
+   "ConsoleComingSoonDate": "2023-08-22T20:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Age of Empires IV: Anniversary Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.2,
+   "ReviewCount": 3758,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.20558.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.f4f5408e-cd13-44d7-80c1-830ab0019d3a",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.31161.14235977975261210.592375c9-78a4-4653-8c7f-a8e510e6c26a.27f053eb-1224-45b5-aa37-0402b5789c7a",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.63959.14235977975261210.106699ff-5046-4540-ac72-e248ae2c3818.f61be535-d1e6-46c7-a0b3-338fd9384f08",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Strategy"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2023-08-22T20:00:00Z",
+   "StoreId": "9PHH1ZWRSZ41"
+  },
+  "9PLHDCMXH1TL": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "DOOM Eternal: The Ancient Gods - Part One (PC)",
+   "ProductType": "Game",
+   "ReviewScore": 4.4,
+   "ReviewCount": 24,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56964.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.d060b799-2ad7-4825-a6df-c64cfd02783a",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.18642.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.b3f4b247-a1e6-41c6-a339-db0c07c4fe15",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.50300.14450105286512512.cab7ef72-07af-4401-aca5-e8636b61cce0.6ab14504-e8a8-4e08-8d06-4d3acd6adbcf",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2020-12-01T16:00:00Z",
+   "StoreId": "9PLHDCMXH1TL"
+  },
+  "9WZDNCRFHWD2": {
+   "ApproximateSizeInBytes": null,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": null,
+   "ProductTitle": "Microsoft Solitaire Collection",
+   "ProductType": "Game",
+   "ReviewScore": 4.7,
+   "ReviewCount": 2264702,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.5160.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.3a5af240-77d2-49fc-bc85-1b5e2dafe298",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.62598.9007199266246761.059c6a08-ac5a-490b-8ee5-17f3a1f20d47.d19960b2-d78e-4cd7-9a5f-f1282dd4a793",
+    "Width": 2400,
+    "Height": 1200
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.9885.9007199266246761.b535414e-52ea-483a-af68-de38ef6ba67a.88dae3b5-ab2a-4ca9-a0a7-762a9b93b548",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Card & board",
+    "Classics",
+    "Puzzle & trivia"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:Everyone",
+    "RatingValue": "USK ab 0 Jahren",
+    "Description": "USK ab 0 Jahren",
+    "RatingAge": 1,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.32341.image.5365db67-b037-41b4-98c5-9e602341c78e.2997e224-6fb6-46f0-9d79-5dbbf98ab8f2",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Käufe im Spiel"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2012-07-28T01:27:59Z",
+   "StoreId": "9WZDNCRFHWD2"
+  },
+  "BNCBCS5RJWH7": {
+   "ApproximateSizeInBytes": 19020288000,
+   "ConsoleComingSoonDate": "2026-12-10T18:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "BioShock: Legacy Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 3844,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.56733.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.07910a58-54fb-42c4-996f-d096d4cadb48",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.12812.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.806ddcad-7f29-4fc5-a9af-629bd4d5166b",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57022.67843716406394594.40c7cbec-b1dd-49d3-b179-44128c970fe2.03aeab90-713c-4cdb-9afe-dc853742e849",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2016-09-16T00:00:00Z",
+   "StoreId": "BNCBCS5RJWH7"
+  },
+  "BP8T903FZL2X": {
+   "ApproximateSizeInBytes": 19401265152,
+   "ConsoleComingSoonDate": "2026-12-10T18:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "BioShock 2: Legacy Edition",
+   "ProductType": "Game",
+   "ReviewScore": 4.3,
+   "ReviewCount": 1953,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.41324.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.ef5a129c-7a50-4f44-86ba-693f0a65e5f8",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.52747.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.4ded54b3-144a-4f3d-8118-1c0bac126f43",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.6142.68428394162202703.0dbea067-d60e-461d-93c4-1d77dea1cd2a.e413d8b5-c95c-4c3a-9272-c59b61e788be",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2016-09-16T00:00:00Z",
+   "StoreId": "BP8T903FZL2X"
+  },
+  "BRTZ2V76K66M": {
+   "ApproximateSizeInBytes": 10977554432,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Wolfenstein® II: Die Freiheitschroniken-Season Pass",
+   "ProductType": "Durable",
+   "ReviewScore": 3.9,
+   "ReviewCount": 161,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57308.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.f4c95e6a-9a51-4624-bbcf-f34ffeeb1911",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.60274.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.e182e137-9d8e-4e83-ab51-ed84d7d0f851",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.26785.69373219787994544.20c5dcb0-d2f8-41e6-9cff-2b9800d5eb13.b368f569-62cd-420e-a905-e94a38a9d77e",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2017-10-27T00:00:00Z",
+   "StoreId": "BRTZ2V76K66M"
+  },
+  "BSDX4FNNC0DK": {
+   "ApproximateSizeInBytes": 100019470336,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Dragon Age™: The Veilguard",
+   "ProductType": "Game",
+   "ReviewScore": 3.3,
+   "ReviewCount": 12137,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.65115.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.9a5182f9-8e34-41d3-b95c-795b6cd251a8",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.5338.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.f1e68136-8396-4558-9660-2a01c9730493",
+    "Width": 3840,
+    "Height": 2160
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.38833.70235499116980422.afa790bc-d40d-4662-8558-79a66a5c76b9.5c6739b8-ef9e-4816-8508-0b72704957f5",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Role playing",
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [
+     "Fantasygewalt (Fantasy Violence)",
+     "Düstere Atmosphäre"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2024-10-31T00:00:00Z",
+   "StoreId": "BSDX4FNNC0DK"
+  },
+  "BSNZHRCKC13J": {
+   "ApproximateSizeInBytes": 6740566016,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Alice: Madness Returns",
+   "ProductType": "Game",
+   "ReviewScore": 4.7,
+   "ReviewCount": 4466,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.12204.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.0e289cc1-ee53-4935-9dd8-18e8f0087112",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.32166.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.000532e5-07dd-40e7-a83c-fc8c8f62b5ff",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.8749.69866126975118433.0c8a5df6-972a-47b6-b4f0-58fcd7df8087.dfdac4ef-2796-4aa5-b35a-68cd8165bea5",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2011-12-13T00:00:00Z",
+   "StoreId": "BSNZHRCKC13J"
+  },
+  "BSP93M3CQ01C": {
+   "ApproximateSizeInBytes": 2408534016,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "The Scorchers",
+   "ProductType": "Durable",
+   "ReviewScore": 4.7,
+   "ReviewCount": 37,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.11825.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.1e85361d-d2ff-4f4a-be20-63c04e2a0955",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.43824.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.e177ecb7-e1a9-425d-9604-46cdb57032f5",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47797.69855364956487790.3cc0b052-77c0-4c87-8382-ca94da389a3e.f9de0452-9b3f-4df6-838a-d663fbb976bc",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2012-12-18T00:00:00Z",
+   "StoreId": "BSP93M3CQ01C"
+  },
+  "BT5P2X999VH2": {
+   "ApproximateSizeInBytes": 97241628672,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Fortnite",
+   "ProductType": "Game",
+   "ReviewScore": 3.4,
+   "ReviewCount": 460881,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.4012.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.cdab4a63-2394-4960-928b-857a4133a654",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.32313.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.c3569b5c-e9d9-4761-9e69-ff8c71e9c975",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.64230.70702278257994163.d090ab68-ae28-4297-8757-a73a0626a1c2.492e58e0-d00f-4db8-9172-edd7823b5742",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure",
+    "Other",
+    "Shooter",
+    "Simulation",
+    "Strategy",
+    "Music",
+    "Tools"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Desktop",
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:12",
+    "RatingValue": "USK ab 12 Jahren",
+    "Description": "USK ab 12 Jahren",
+    "RatingAge": 12,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.16689.image.b3bcbac6-7c91-40db-8f8c-ca035e54ac53.c1c203c6-2355-4376-abcd-bee1440d4330",
+    "RatingDescriptors": [
+     "Inhalte für verschiedene Altersgruppen (contents for different age groups)",
+     "Fantasygewalt (Fantasy Violence)"
+    ],
+    "RatingDisclaimers": [],
+    "InteractiveElements": [
+     "Nutzerinteraktion (User Interaction)",
+     "Käufe im Spiel (enthält Zufallsartikel)"
+    ]
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2017-07-25T00:00:00Z",
+   "StoreId": "BT5P2X999VH2"
+  },
+  "BWVBNCMF22ZK": {
+   "ApproximateSizeInBytes": 18723897344,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "A Way Out",
+   "ProductType": "Game",
+   "ReviewScore": 4.6,
+   "ReviewCount": 27543,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.64301.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.99b24b6e-51c0-4188-b0b4-819d89c0ed73",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.58618.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.9ce0ff98-b4a2-44b1-afc5-99b1a0757050",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57565.71718434425658872.697ca9fd-3b48-4708-b6bf-b97acc67c244.88890908-dcdf-4b03-8e73-4a10af21f949",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": true,
+   "OriginalReleaseDate": "2018-03-23T00:00:00Z",
+   "StoreId": "BWVBNCMF22ZK"
+  },
+  "BXPMMFDPQF0G": {
+   "ApproximateSizeInBytes": 418271232,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Ödland-Kanalisation-Missionen",
+   "ProductType": "Durable",
+   "ReviewScore": 4.9,
+   "ReviewCount": 29,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.11825.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.e2068009-5634-4be7-8622-bfb68c84ddad",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.43824.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.79f0867c-ccff-4eb1-a3d7-93842e24dfd6",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.47797.63198746382729669.e7ab89c6-c9b5-4369-a4d5-aa8b59fdbc1d.5fb5948e-59e5-401e-a817-8913f9bf9b71",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure",
+    "Shooter"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2013-02-19T00:00:00Z",
+   "StoreId": "BXPMMFDPQF0G"
+  },
+  "BZMZ7NTDW331": {
+   "ApproximateSizeInBytes": 16431558656,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Prey®: Mooncrash (Add-On)",
+   "ProductType": "Durable",
+   "ReviewScore": 4.2,
+   "ReviewCount": 110,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.16187.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.a3e45cd7-0a30-477e-ba70-5f5eb20ce627",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.33918.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.4be663e7-9ec3-4efe-8269-3c82da608cc9",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57782.63767185039999944.b6dc0b4f-adad-40d8-acee-1b89ad960d0a.252c2f78-e749-46b8-b21f-0c648bcd406a",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:16",
+    "RatingValue": "USK ab 16 Jahren",
+    "Description": "USK ab 16 Jahren",
+    "RatingAge": 16,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.39449.image.950a05eb-b2fb-4780-9276-3b4d0e07ff02.209ac58b-5b65-4bd6-9145-ed90d55b96f8",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2018-06-11T00:00:00Z",
+   "StoreId": "BZMZ7NTDW331"
+  },
+  "C125W9BG2K0V": {
+   "ApproximateSizeInBytes": 54369992704,
+   "ConsoleComingSoonDate": null,
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "Rocket League®",
+   "ProductType": "Game",
+   "ReviewScore": 4.0,
+   "ReviewCount": 153494,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.48259.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.2f9b38b8-cbe1-40a9-ae56-14c332a278c2",
+    "Width": 2160,
+    "Height": 2160
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57696.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.385e3222-fe63-4716-9b31-9b6e0628f980",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.57917.65187692735347017.cfcf06d0-506a-450c-833b-93f1ec288265.b7e566c6-e6c9-473e-bb7b-4f00cbbd00bc",
+    "Width": 1440,
+    "Height": 2160
+   },
+   "Categories": [
+    "Sports"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:6",
+    "RatingValue": "USK ab 6 Jahren",
+    "Description": "USK ab 6 Jahren",
+    "RatingAge": 6,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.23301.image.93cff75d-3613-4859-86fc-ecb1215a7acb.3df106b5-022d-4ece-8399-2d44f564ab1d",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2016-02-17T00:00:00Z",
+   "StoreId": "C125W9BG2K0V"
+  },
+  "C1C88LBLFLPM": {
+   "ApproximateSizeInBytes": 9965568,
+   "ConsoleComingSoonDate": "2026-12-17T00:00:00Z",
+   "XboxConsoleGenCompatible": [
+    "ConsoleGen8",
+    "ConsoleGen9"
+   ],
+   "ProductTitle": "The Evil Within Season Pass",
+   "ProductType": "Durable",
+   "ReviewScore": 4.6,
+   "ReviewCount": 875,
+   "ImageTile": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.36312.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.ceb2fb70-82d1-46b6-8810-422168aa0056",
+    "Width": 1080,
+    "Height": 1080
+   },
+   "ImageHero": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.62569.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.6fe38f2c-e6a7-4f34-b005-43bbb21e5cf1",
+    "Width": 1920,
+    "Height": 1080
+   },
+   "ImagePoster": {
+    "URI": "https://store-images.s-microsoft.com/image/apps.44240.64793413389423150.8107c816-22d0-4a72-b18e-a2ad421f4277.a6f7194b-2e6e-43b4-b8bc-4340faaa93e8",
+    "Width": 720,
+    "Height": 1080
+   },
+   "Categories": [
+    "Action & adventure"
+   ],
+   "AllowedPlatforms": [
+    "Windows.Xbox"
+   ],
+   "ContentRating": {
+    "RatingSystem": "USK",
+    "RatingSystemLongName": "Unterhaltungssoftware Selbstkontrolle",
+    "RatingSystemUrl": "https://usk.de/",
+    "RatingId": "USK:18",
+    "RatingValue": "USK ab 18 Jahren",
+    "Description": "USK ab 18 Jahren",
+    "RatingAge": 18,
+    "RatingValueLogoUrl": "https://store-images.s-microsoft.com/image/global.47870.image.176d8e40-6acb-4258-aeff-9c3ab90756de.8fa378c9-2ad8-4112-9218-e52572662295",
+    "RatingDescriptors": [],
+    "RatingDisclaimers": [],
+    "InteractiveElements": []
+   },
+   "IsEAPlay": false,
+   "OriginalReleaseDate": "2014-10-01T00:00:00Z",
+   "StoreId": "C1C88LBLFLPM"
+  }
+ }
+}

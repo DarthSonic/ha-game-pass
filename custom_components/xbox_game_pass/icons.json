@@ -1,0 +1,39 @@
+{
+  "entity": {
+    "calendar": {
+      "calendar": { "default": "mdi:calendar-star" }
+    },
+    "event": {
+      "game_news": {
+        "default": "mdi:bullhorn-outline",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "added": "mdi:new-box",
+              "announced": "mdi:calendar-arrow-right",
+              "leaving": "mdi:calendar-arrow-left"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "min_rating": { "default": "mdi:star-half-full" }
+    },
+    "select": {
+      "genre_filter": { "default": "mdi:tag-multiple-outline" },
+      "platform_filter": { "default": "mdi:devices" }
+    },
+    "sensor": {
+      "new_games": { "default": "mdi:new-box" },
+      "coming_soon": { "default": "mdi:calendar-arrow-right" },
+      "leaving_soon": { "default": "mdi:calendar-arrow-left" },
+      "next_arrival": { "default": "mdi:calendar-star" },
+      "next_departure": { "default": "mdi:timer-sand" },
+      "popular": { "default": "mdi:fire" },
+      "catalog_size": { "default": "mdi:bookshelf" },
+      "new_games_value": { "default": "mdi:cash-multiple" },
+      "recommendations": { "default": "mdi:thumb-up-outline" }
+    }
+  }
+}
