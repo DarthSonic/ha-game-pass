@@ -15,9 +15,9 @@ integration of Home Assistant, your own Xbox.
 
 > [!TIP]
 > **Free and open source.** If the integration tells you in time what comes to Game Pass and what
-> leaves, you can support its development:
+> leaves, you can support its development, on GitHub or, without an account, on Ko-fi:
 >
-> [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DarthSonic)
+> [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DarthSonic) [![Support on Ko-fi](https://img.shields.io/badge/Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/darthsonic)
 
 - **No account, no API key.** The integration reads the public Game Pass catalog that xbox.com and the
   Xbox apps use, for your store region and language.
@@ -269,7 +269,9 @@ Found a bug or have an idea? [Open an issue](https://github.com/DarthSonic/ha-ga
 for a bug, attach the diagnostics (*Settings → Devices & services → Xbox Game Pass → ⋮ → Download
 diagnostics*).
 
-If the integration is useful to you, you can [sponsor its development](https://github.com/sponsors/DarthSonic).
+If the integration is useful to you, you can support its development through
+[GitHub Sponsors](https://github.com/sponsors/DarthSonic) or, without a GitHub account, on
+[Ko-fi](https://ko-fi.com/darthsonic).
 
 <!-- ha-marketplace:exclude-start -->
 ## Development
