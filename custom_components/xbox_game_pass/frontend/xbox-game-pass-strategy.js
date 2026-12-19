@@ -19,9 +19,10 @@
  *   layout: list | grid           list rows (default) or a grid of covers
  *   limit: 10                     show at most this many games
  *   show_platforms: true          which Game Pass platforms each game is on
- *   kind: new | coming | leaving | popular | recommendations   (found from the entity)
+ *   kind: new | coming | leaving | popular | recommendations | reminders   (found from the entity)
  *   title: My games               a card title
- * A click on a game opens its details: screenshots, trailers, description and facts.
+ * A click on a game opens its details: screenshots, trailers, description and facts. For an
+ * announced game the details also set a reminder per platform; a bell marks reminded games.
  */
 
 const DOMAIN = "xbox_game_pass";
@@ -52,7 +53,16 @@ const KIND_BY_KEY = {
   leaving_soon: "leaving",
   popular: "popular",
   recommendations: "recommendations",
+  reminders: "reminders",
 };
+
+// Where the notification blueprint is imported from, and the repairs page.
+const BLUEPRINT_IMPORT =
+  "https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=" +
+  encodeURIComponent(
+    "https://github.com/DarthSonic/ha-game-pass/blob/main/blueprints/automation/xbox_game_pass/game_pass_news.yaml",
+  );
+const REPAIRS_PATH = "/config/repairs";
 
 const TEXT = {
   en: {
@@ -71,12 +81,31 @@ const TEXT = {
     nextArrival: "Next",
     nextDeparture: "Leaving",
     newBadge: "New",
+    reminders: "My reminders",
     emptyList: {
       new: "No new games in the last {weeks} weeks.",
       coming: "Nothing announced right now.",
       leaving: "No game is leaving soon.",
       popular: "No list right now.",
       recommendations: "No game matches these filters.",
+      reminders: "No reminders yet. Open an announced game and pick a platform under “Remind me”.",
+    },
+    notComing: "no longer announced",
+    remind: {
+      label: "Remind me when it arrives:",
+      failed: "The reminder could not be saved.",
+      notComing: "This game is no longer announced for {platform}.",
+      missing:
+        "Reminders are sent by an automation made from the blueprint “Xbox Game Pass – news " +
+        "notification”, to the same places as the other news. None of them listens to {platforms} yet.",
+      missingAll:
+        "Reminders are sent by an automation made from the blueprint “Xbox Game Pass – news " +
+        "notification”, to the same places as the other news. There is no such automation yet.",
+      setup: "Import the blueprint and create one",
+      outdated:
+        "Your Game Pass notification uses an older blueprint that sends no reminders. " +
+        "A repair updates it.",
+      repairs: "Open Repairs",
     },
     unavailable: "The game list is not available right now.",
     tba: "date to be announced",
@@ -152,12 +181,33 @@ const TEXT = {
     nextArrival: "Nächstes",
     nextDeparture: "Abgang",
     newBadge: "Neu",
+    reminders: "Meine Erinnerungen",
     emptyList: {
       new: "Keine neuen Spiele in den letzten {weeks} Wochen.",
       coming: "Gerade ist nichts angekündigt.",
       leaving: "Kein Spiel verlässt bald den Game Pass.",
       popular: "Gerade keine Liste.",
       recommendations: "Kein Spiel passt zu diesen Filtern.",
+      reminders:
+        "Noch keine Erinnerungen. Öffne ein angekündigtes Spiel und wähle unter „Erinnern“ eine Plattform.",
+    },
+    notComing: "nicht mehr angekündigt",
+    remind: {
+      label: "Erinnern, sobald es da ist:",
+      failed: "Die Erinnerung konnte nicht gespeichert werden.",
+      notComing: "Dieses Spiel ist für {platform} nicht mehr angekündigt.",
+      missing:
+        "Erinnerungen verschickt eine Automation aus dem Blueprint „Xbox Game Pass – news " +
+        "notification“, an dieselben Ziele wie die anderen Meldungen. Für {platforms} hört noch " +
+        "keine zu.",
+      missingAll:
+        "Erinnerungen verschickt eine Automation aus dem Blueprint „Xbox Game Pass – news " +
+        "notification“, an dieselben Ziele wie die anderen Meldungen. Noch gibt es keine.",
+      setup: "Blueprint importieren und eine anlegen",
+      outdated:
+        "Deine Game-Pass-Benachrichtigung nutzt ein älteres Blueprint, das keine Erinnerungen " +
+        "verschickt. Eine Reparatur aktualisiert es.",
+      repairs: "Reparaturen öffnen",
     },
     unavailable: "Die Spieleliste ist gerade nicht verfügbar.",
     tba: "Termin offen",
@@ -375,6 +425,16 @@ function upcomingView(gp, T, platforms, options) {
           { type: "entity", entity: all.coming_soon, show_state: true, show_icon: false },
         ]),
         gamesCard(all.coming_soon, "coming", { showPlatforms, layout: options.layout }),
+      ]),
+    );
+  }
+  if (all.reminders) {
+    sections.push(
+      section([
+        heading(T.reminders, "mdi:bell-outline", [
+          { type: "entity", entity: all.reminders, show_state: true, show_icon: false },
+        ]),
+        gamesCard(all.reminders, "reminders", { showPlatforms: true, layout: options.layout }),
       ]),
     );
   }
@@ -643,14 +703,29 @@ function daysText(game, T) {
   return game.days_left <= 0 ? T.lastDay : fill(T.daysLeft, { n: game.days_left });
 }
 
-function detailParts(game, kind, T, hass, showPlatforms) {
+function platformNames(platforms, T) {
+  return platforms.map((p) => T.platform[p] || p).join(" + ");
+}
+
+function detailParts(game, kind, T, hass, showPlatforms, reminded = {}) {
   // The short line under a title; strings are HTML, already escaped.
   const parts = [];
   const date = (value) => esc(formatDate(value, hass));
+  // In other lists only the reminders for the platforms the list shows the game on: a
+  // console list does not mark a game that is reminded for PC.
+  const bells = kind === "reminders"
+    ? game.reminders || []
+    : (reminded[game.id] || []).filter((p) => !game.game_pass || game.game_pass.includes(p));
+  if (bells.length) {
+    // In the list of reminders and wherever several platforms show, name the platforms.
+    const names = kind === "reminders" || showPlatforms ? ` ${esc(platformNames(bells, T))}` : "";
+    parts.push(`<b>🔔${names}</b>`);
+  }
   if (kind === "new" && game.date) {
     parts.push(date(game.date));
-  } else if (kind === "coming") {
-    if (game.date) parts.push(date(game.date));
+  } else if (kind === "coming" || kind === "reminders") {
+    if (game.not_coming) parts.push(esc(T.notComing));
+    else if (game.date) parts.push(date(game.date));
     else if (game.date_tba) parts.push(esc(T.tba));
     if (game.day_one) parts.push(`<b>${esc(T.dayOne)}</b>`);
   } else if (kind === "leaving") {
@@ -661,19 +736,19 @@ function detailParts(game, kind, T, hass, showPlatforms) {
   const genres = (game.genres || []).slice(0, 2).join(", ");
   if (genres) parts.push(esc(genres));
   if (game.rating) parts.push(`★ ${esc(formatNumber(game.rating, hass))}`);
-  if (showPlatforms && game.game_pass?.length) {
-    parts.push(esc(game.game_pass.map((p) => T.platform[p] || p).join(" + ")));
+  if (showPlatforms && kind !== "reminders" && game.game_pass?.length) {
+    parts.push(esc(platformNames(game.game_pass, T)));
   }
   if (game.cloud) parts.push(`☁️ ${esc(T.cloud)}`);
   return parts;
 }
 
-function listHtml(games, kind, T, hass, { showPlatforms = false } = {}) {
+function listHtml(games, kind, T, hass, { showPlatforms = false, reminded = {} } = {}) {
   return games
     .map((game, index) => {
       const cover = safeUrl(game.image);
       const rank = kind === "popular" ? `${index + 1}. ` : "";
-      const details = detailParts(game, kind, T, hass, showPlatforms).join(" · ");
+      const details = detailParts(game, kind, T, hass, showPlatforms, reminded).join(" · ");
       const image = cover
         ? `<img class="cover" src="${esc(cover)}" alt="" loading="lazy" width="64" height="64">`
         : `<span class="cover none"><ha-icon icon="mdi:gamepad-variant"></ha-icon></span>`;
@@ -691,7 +766,8 @@ function listHtml(games, kind, T, hass, { showPlatforms = false } = {}) {
 function statusText(game, kind, T, hass) {
   const D = T.details;
   const date = (value) => formatDate(value, hass);
-  if (kind === "coming") {
+  if (kind === "coming" || kind === "reminders") {
+    if (game.not_coming) return T.notComing.charAt(0).toUpperCase() + T.notComing.slice(1);
     if (game.date) return fill(D.comes, { date: date(game.date) });
     return game.date_tba ? D.comesTba : "";
   }
@@ -736,6 +812,55 @@ function slidesHtml(game, details, T, trailers) {
     if (hero) slides.push(`<figure class="slide"><img src="${esc(hero)}" alt=""></figure>`);
   }
   return slides;
+}
+
+function remindPlatforms(game, kind, reminded = {}) {
+  // Platforms with a reminder button: where the game is announced, and where one is set.
+  const set = reminded[game.id] || [];
+  const offered = kind === "coming" || kind === "reminders" ? game.game_pass || [] : [];
+  return SOURCE_PLATFORMS.filter((p) => set.includes(p) || offered.includes(p));
+}
+
+function remindHtml(game, kind, T, remind = {}) {
+  // The reminder buttons and, when nobody would send the reminder, a hint. HTML, escaped.
+  // remind.reminded is { game id: [platforms] } of the reminders sensor.
+  const { reminded = {}, status = null, pending = [], error = "" } = remind;
+  const R = T.remind;
+  const platforms = remindPlatforms(game, kind, reminded);
+  if (!platforms.length) return "";
+  const set = reminded[game.id] || [];
+  const buttons = platforms.map((platform) => {
+    const on = set.includes(platform);
+    const busy = pending.includes(platform);
+    return (
+      `<button class="toggle" type="button" data-action="remind" data-platform="${esc(platform)}" ` +
+      `aria-pressed="${on}"${busy ? " disabled" : ""}>` +
+      `<ha-icon icon="${on ? "mdi:bell-ring" : "mdi:bell-outline"}"></ha-icon>` +
+      `${esc(T.platform[platform] || platform)}</button>`
+    );
+  });
+  let hint = "";
+  const listening = status?.listening;
+  if (listening) {
+    const silent = platforms.filter((p) => p in listening && !listening[p]);
+    if (silent.length && status.outdated) {
+      hint =
+        `${esc(R.outdated)} <a href="${REPAIRS_PATH}" data-action="navigate">` +
+        `${esc(R.repairs)}</a>`;
+    } else if (silent.length) {
+      // No automation for any platform, or only for some: then name the others.
+      const none = Object.values(listening).every((value) => !value);
+      const text = none ? R.missingAll : fill(R.missing, { platforms: platformNames(silent, T) });
+      hint =
+        `${esc(text)} <a href="${esc(BLUEPRINT_IMPORT)}" target="_blank" rel="noreferrer noopener">` +
+        `${esc(R.setup)}</a>`;
+    }
+  }
+  return (
+    `<div class="remind-row"><span class="remind-label">${esc(R.label)}</span>${buttons.join("")}</div>` +
+    (error ? `<p class="note warn" role="alert">${esc(error)}</p>` : "") +
+    (hint ? `<p class="note hint">${hint}</p>` : "")
+  );
 }
 
 function dialogHtml(game, details, state, ctx) {
@@ -800,10 +925,12 @@ function dialogHtml(game, details, state, ctx) {
   }
 
   const url = safeUrl(details?.url) || safeUrl(game.url);
+  const remind = remindHtml(game, kind, T, ctx.remind);
   return (
     `<div class="scroll">${media}<div class="body">` +
     `<h2 id="xgp-title">${esc(game.title)}</h2>` +
     (chips.length ? `<div class="chips">${chips.join("")}</div>` : "") +
+    (remind ? `<div class="remind">${remind}</div>` : "") +
     (facts.length ? `<dl class="facts">${facts.join("")}</dl>` : "") +
     text +
     `</div></div>` +
@@ -903,6 +1030,26 @@ const CARD_STYLE = `
     background: var(--secondary-background-color);
   }
   .chip.strong { background: var(--primary-color); color: var(--text-primary-color, #fff); }
+  .remind { margin: 0 0 14px; }
+  .remind-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .remind-label { color: var(--secondary-text-color); font-size: 0.92em; margin-right: 2px; }
+  button.toggle {
+    all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex;
+    align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--divider-color); color: var(--primary-text-color); font-size: 0.92em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.toggle:hover { background: var(--secondary-background-color); }
+  button.toggle[aria-pressed="true"] {
+    background: var(--primary-color); border-color: var(--primary-color);
+    color: var(--text-primary-color, #fff);
+  }
+  button.toggle[disabled] { opacity: 0.6; cursor: progress; }
+  button.toggle:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  button.toggle ha-icon { --mdc-icon-size: 18px; }
+  .note.hint { font-style: normal; margin: 10px 0 0; line-height: 1.45; }
+  .note.hint a { color: var(--primary-color); font-weight: 500; }
+  .note.warn { font-style: normal; color: var(--error-color, #db4437); }
   .facts {
     display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px;
     margin: 0 0 14px; font-size: 0.92em;
@@ -1008,6 +1155,9 @@ function loadHls() {
 // Details already fetched in this browser tab, by game id.
 const detailsCache = new Map();
 const DETAILS_CACHE_SIZE = 60;
+// Which platforms have an automation that sends reminders; asked again after a while.
+const statusCache = new Map();
+const STATUS_MAX_AGE = 30000;
 
 class XboxGamePassGamesCard extends HTMLElement {
   constructor() {
@@ -1015,12 +1165,15 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._config = undefined;
     this._hass = undefined;
     this._stateObj = undefined;
+    this._reminderObj = undefined;
+    this._reminderLookup = { entities: undefined, entryId: undefined, entityId: null };
     this._games = [];
     this._current = null;
     this._slide = 0;
     this._target = null;
     this._frame = 0;
     this._players = new Set();
+    this._remind = { status: null, pending: [], error: "", override: null };
   }
 
   disconnectedCallback() {
@@ -1061,9 +1214,12 @@ class XboxGamePassGamesCard extends HTMLElement {
     const previous = this._hass;
     this._hass = hass;
     const stateObj = hass.states[this._config?.entity];
-    if (previous && stateObj === this._stateObj &&
-        languageOf(previous) === languageOf(hass)) return;
+    const reminderObj = this._config ? hass.states[this._reminderEntity()] : undefined;
+    const sameLanguage = previous && languageOf(previous) === languageOf(hass);
+    if (sameLanguage && stateObj === this._stateObj && reminderObj === this._reminderObj) return;
+    if (reminderObj !== this._reminderObj) this._remind.override = null;
     this._render();
+    this._renderRemind();
   }
 
   get hass() {
@@ -1090,11 +1246,97 @@ class XboxGamePassGamesCard extends HTMLElement {
     return info?.platform === "all";
   }
 
+  _entryId() {
+    return this._hass ? gamePassInfo(this._hass, this._config.entity)?.entryId : undefined;
+  }
+
+  _reminderEntity() {
+    // The reminders sensor of the card's entry; looked up again when the registry changes.
+    const lookup = this._reminderLookup;
+    const entryId = this._entryId();
+    if (lookup.entities !== this._hass?.entities || lookup.entryId !== entryId) {
+      lookup.entities = this._hass?.entities;
+      lookup.entryId = entryId;
+      lookup.entityId = this._hass ? gamePassEntities(this._hass, entryId)?.all?.reminders || null : null;
+    }
+    return lookup.entityId;
+  }
+
+  _reminded() {
+    // { game id: [platforms] } of the reminders sensor, with the answer of the last change.
+    const games = this._hass?.states[this._reminderEntity()]?.attributes?.games;
+    const reminded = {};
+    for (const game of Array.isArray(games) ? games : []) reminded[game.id] = game.reminders || [];
+    const override = this._remind.override;
+    if (override) reminded[override.id] = override.platforms;
+    return reminded;
+  }
+
+  _remindContext() {
+    const { status, pending, error } = this._remind;
+    return { reminded: this._reminded(), status, pending, error };
+  }
+
+  _renderRemind() {
+    // Only the reminder part of an open dialog: the carousel and trailers stay as they are.
+    if (!this._current || !this._dialog?.open) return;
+    const block = this._dialog.querySelector(".remind");
+    if (!block) return;
+    const focused = this.shadowRoot.activeElement?.dataset?.platform;
+    const { game, kind } = this._current;
+    block.innerHTML = remindHtml(game, kind, texts(this._hass), this._remindContext());
+    if (focused) block.querySelector(`[data-platform="${focused}"]`)?.focus({ preventScroll: true });
+  }
+
+  async _loadRemindStatus() {
+    const entryId = this._entryId() || "";
+    const cached = statusCache.get(entryId);
+    if (cached && Date.now() - cached.at < STATUS_MAX_AGE) {
+      this._remind.status = cached.value;
+      return;
+    }
+    const message = { type: `${DOMAIN}/reminder_status` };
+    if (entryId) message.entry_id = entryId;
+    try {
+      const value = await this._hass.callWS(message);
+      statusCache.set(entryId, { at: Date.now(), value });
+      this._remind.status = value;
+    } catch (err) {
+      this._remind.status = null;
+    }
+  }
+
+  async _toggleReminder(platform) {
+    const game = this._current?.game;
+    if (!game || this._remind.pending.includes(platform)) return;
+    const enabled = !(this._reminded()[game.id] || []).includes(platform);
+    const T = texts(this._hass);
+    this._remind.pending = [...this._remind.pending, platform];
+    this._remind.error = "";
+    this._renderRemind();
+    const message = { type: `${DOMAIN}/set_reminder`, game_id: game.id, platform, enabled };
+    const entryId = this._entryId();
+    if (entryId) message.entry_id = entryId;
+    try {
+      const result = await this._hass.callWS(message);
+      this._remind.override = { id: game.id, platforms: result.reminders || [] };
+    } catch (err) {
+      this._remind.error = err?.code === "not_coming"
+        ? fill(T.remind.notComing, { platform: T.platform[platform] || platform })
+        : T.remind.failed;
+    }
+    this._remind.pending = this._remind.pending.filter((p) => p !== platform);
+    if (this._current?.game !== game) return;
+    this._render();
+    this._renderRemind();
+  }
+
   _render() {
     if (!this.shadowRoot || !this._config || !this._hass) return;
     const T = texts(this._hass);
     const stateObj = this._hass.states[this._config.entity];
     this._stateObj = stateObj;
+    this._reminderObj = this._hass.states[this._reminderEntity()];
     this._card.header = this._config.title || "";
     const layout = this._config.layout === "grid" ? "grid" : "list";
     this._list.className = `games ${layout}`;
@@ -1114,6 +1356,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     }
     this._list.innerHTML = listHtml(this._games, kind, T, this._hass, {
       showPlatforms: this._showPlatforms(),
+      reminded: this._reminded(),
     });
   }
 
@@ -1121,9 +1364,13 @@ class XboxGamePassGamesCard extends HTMLElement {
     const game = this._games[index];
     if (!game || !this._hass) return;
     this._current = { game, kind: this._kind(), showPlatforms: this._showPlatforms() };
+    this._remind = { status: null, pending: [], error: "", override: null };
     const cached = detailsCache.get(game.id);
     this._renderDialog(cached || null, cached ? "done" : "loading");
     if (!this._dialog.open) this._dialog.showModal();
+    if (remindPlatforms(game, this._current.kind, this._reminded()).length) {
+      this._loadRemindStatus().then(() => this._renderRemind());
+    }
     if (cached) return;
     const message = { type: `${DOMAIN}/game_details`, game_id: game.id };
     const info = gamePassInfo(this._hass, this._config.entity);
@@ -1155,6 +1402,7 @@ class XboxGamePassGamesCard extends HTMLElement {
       hass: this._hass,
       showPlatforms,
       trailers: trailerPlayback(),
+      remind: this._remindContext(),
     });
     this._attachTrailers();
     this._slide = 0;
@@ -1225,7 +1473,14 @@ class XboxGamePassGamesCard extends HTMLElement {
     if (!button) return;
     const action = button.dataset.action;
     if (action === "close") this._dialog.close();
-    else if (action === "prev") this._step(-1);
+    else if (action === "remind") this._toggleReminder(button.dataset.platform);
+    else if (action === "navigate") {
+      // A page of Home Assistant itself: navigate inside the app, without a reload.
+      ev.preventDefault();
+      this._dialog.close();
+      window.history.pushState(null, "", button.getAttribute("href"));
+      window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+    } else if (action === "prev") this._step(-1);
     else if (action === "next") this._step(1);
     else if (action === "more") {
       const text = this._dialog.querySelector(".description");
@@ -1351,7 +1606,7 @@ class XboxGamePassGamesCard extends HTMLElement {
 
 // Building blocks, for the tests of this file.
 XboxGamePassGamesCard.render = {
-  listHtml, dialogHtml, detailParts, statusText, sized, esc, texts,
+  listHtml, dialogHtml, detailParts, statusText, remindHtml, remindPlatforms, sized, esc, texts,
 };
 
 /* --- registration ---------------------------------------------------------------- */

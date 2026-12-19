@@ -73,13 +73,16 @@
             "state": {
               "added": "Neu dazugekommen",
               "announced": "Angekündigt",
-              "leaving": "Verlässt bald den Game Pass"
+              "leaving": "Verlässt bald den Game Pass",
+              "reminder": "Erinnerung"
             }
           },
           "platform": { "name": "Plattform" },
           "count": { "name": "Anzahl" },
           "titles": { "name": "Titel" },
-          "games": { "name": "Spiele" }
+          "games": { "name": "Spiele" },
+          "reminder_platform": { "name": "Plattform der Erinnerung" },
+          "platform_entity_id": { "name": "Entität der Plattform" }
         }
       }
     },
@@ -110,12 +113,29 @@
       "popular": { "name": "Am beliebtesten" },
       "catalog_size": { "name": "Katalogumfang", "unit_of_measurement": "Spiele" },
       "new_games_value": { "name": "Wert der neuen Spiele" },
-      "recommendations": { "name": "Empfehlungen", "unit_of_measurement": "Spiele" }
+      "recommendations": { "name": "Empfehlungen", "unit_of_measurement": "Spiele" },
+      "reminders": { "name": "Erinnerungen", "unit_of_measurement": "Erinnerungen" }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "Der Game-Pass-Katalog konnte nicht gelesen werden: {error}"
+    }
+  },
+  "issues": {
+    "blueprint_outdated": {
+      "title": "Game-Pass-Benachrichtigung: Blueprint aktualisieren",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Blueprint der Game-Pass-Benachrichtigung aktualisieren",
+            "description": "Deine Automation nutzt eine ältere Fassung des Blueprints **Xbox Game Pass – news notification**. Sie verschickt deshalb keine Erinnerungen an einzelne Spiele.\n\nDiese Reparatur ersetzt die Blueprint-Datei ({paths}) durch die Fassung, die mit der Integration kommt, und lädt die Automationen neu. Deine Einstellungen in den Automationen bleiben erhalten; Erinnerungen sind danach eingeschaltet."
+          }
+        },
+        "abort": {
+          "update_failed": "Das Blueprint konnte nicht ersetzt werden: {error}"
+        }
+      }
     }
   }
 }

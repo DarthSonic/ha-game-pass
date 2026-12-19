@@ -44,6 +44,7 @@ from .const import (
     EVENT_ADDED,
     EVENT_ANNOUNCED,
     EVENT_LEAVING,
+    EVENT_REMINDER,
     FILTER_ALL,
     LIST_CATALOG,
     LIST_COMING,
@@ -71,7 +72,52 @@ RECOMMENDATIONS_LIMIT = 25
 # Details of opened games kept in memory (full description, screenshots, trailers).
 MEDIA_CACHE_SIZE = 100
 
-type EventListener = Callable[[str, list[dict[str, Any]]], None]
+type EventListener = Callable[[str, list[dict[str, Any]], dict[str, Any]], None]
+
+
+class ReminderError(Exception):
+    """A reminder cannot be set; the code says why."""
+
+    def __init__(self, code: str) -> None:
+        """Remember the code."""
+        super().__init__(code)
+        self.code = code
+
+
+@dataclass(slots=True)
+class Reminder:
+    """Someone wants to know when a game arrives on one platform."""
+
+    game_id: str
+    platform: str
+    title: str
+    image: str | None
+    url: str
+    created: datetime
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize for the store."""
+        return {
+            "game_id": self.game_id,
+            "platform": self.platform,
+            "title": self.title,
+            "image": self.image,
+            "url": self.url,
+            "created": self.created.isoformat(),
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Reminder:
+        """Read from the store."""
+        created = dt_util.parse_datetime(str(data.get("created") or "")) or dt_util.utcnow()
+        return cls(
+            game_id=str(data["game_id"]),
+            platform=str(data["platform"]),
+            title=str(data.get("title") or data["game_id"]),
+            image=data.get("image"),
+            url=str(data.get("url") or ""),
+            created=created,
+        )
 
 
 @dataclass(slots=True)
@@ -170,7 +216,10 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         self._lists: dict[str, dict[str, list[str]]] = {}
         self._known: dict[str, dict[str, list[str]]] = {}
         self._listeners_by_platform: dict[str, EventListener] = {}
-        self._pending: dict[str, list[tuple[str, list[dict[str, Any]]]]] = defaultdict(list)
+        self._pending: dict[str, list[tuple[str, list[dict[str, Any]], dict[str, Any]]]] = (
+            defaultdict(list)
+        )
+        self._reminders: dict[tuple[str, str], Reminder] = {}
         self._unsub_precise: CALLBACK_TYPE | None = None
         self._catalog_task: asyncio.Task[None] | None = None
         self._media: dict[str, tuple[datetime, GameMedia]] = {}
@@ -196,6 +245,12 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
                 self._fetched[game_id] = parsed
         self._lists = stored.get("lists") or {}
         self._known = stored.get("known") or {}
+        for raw in stored.get("reminders") or []:
+            try:
+                reminder = Reminder.from_dict(raw)
+            except (TypeError, ValueError, KeyError):
+                continue
+            self._reminders[(reminder.game_id, reminder.platform)] = reminder
         if stored.get("signature") != self._signature():
             # Other platforms, window or DLC setting: what is "known" changed meaning.
             # Learn the lists again without announcing them.
@@ -206,7 +261,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
 
     @callback
     def _data_to_save(self) -> dict[str, Any]:
-        referenced: set[str] = set()
+        # Reminded games keep their details, also when no list has them anymore.
+        referenced: set[str] = {gid for gid, _ in self._reminders}
         for lists in self._lists.values():
             for ids in lists.values():
                 referenced.update(ids)
@@ -214,6 +270,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             "signature": self._signature(),
             "lists": self._lists,
             "known": self._known,
+            "reminders": [reminder.to_dict() for reminder in self._reminders.values()],
             "games": {gid: g.to_dict() for gid, g in self._games.items() if gid in referenced},
             "fetched": {
                 gid: ts.isoformat() for gid, ts in self._fetched.items() if gid in referenced
@@ -230,8 +287,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
     def async_add_event_listener(self, platform: str, listener: EventListener) -> CALLBACK_TYPE:
         """Register the event entity of a platform; sends events that waited for it."""
         self._listeners_by_platform[platform] = listener
-        for event_type, games in self._pending.pop(platform, []):
-            listener(event_type, games)
+        for event_type, games, extra in self._pending.pop(platform, []):
+            listener(event_type, games, extra)
 
         @callback
         def remove() -> None:
@@ -241,13 +298,19 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         return remove
 
     @callback
-    def _emit(self, platform: str, event_type: str, entries: list[Entry]) -> None:
+    def _emit(
+        self,
+        platform: str,
+        event_type: str,
+        entries: list[Entry],
+        extra: dict[str, Any] | None = None,
+    ) -> None:
         games = [entry.as_attribute(self.locale) for entry in entries]
         listener = self._listeners_by_platform.get(platform)
         if listener is None:
-            self._pending[platform].append((event_type, games))
+            self._pending[platform].append((event_type, games, extra or {}))
         else:
-            listener(event_type, games)
+            listener(event_type, games, extra or {})
 
     # --- update ---------------------------------------------------------------
 
@@ -270,6 +333,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
 
         data = self._build()
         self._process_events(data, fresh)
+        if self._process_reminders():
+            await self.async_save()
         self._store.async_delay_save(self._data_to_save, 15)
         self._schedule_precise_refresh(data)
         if self.catalog_details:
@@ -571,6 +636,104 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
                 if changed:
                     self._emit(platform, event_type, changed)
 
+    # --- reminders ------------------------------------------------------------
+
+    @property
+    def reminders(self) -> list[Reminder]:
+        """The reminders that have not fired yet, oldest first."""
+        return list(self._reminders.values())
+
+    def reminded_platforms(self, game_id: str) -> list[str]:
+        """The platforms with a reminder for a game, in display order."""
+        return [p for p in SOURCE_PLATFORMS if (game_id, p) in self._reminders]
+
+    def is_coming(self, game_id: str, platform: str) -> bool:
+        """True when the game is announced for the platform and not there yet."""
+        if self.data is None or platform not in self.platforms:
+            return False
+        view = self.data.views.get(platform)
+        return view is not None and any(e.game.id == game_id for e in view.coming)
+
+    async def async_set_reminder(self, game_id: str, platform: str, enabled: bool) -> list[str]:
+        """Add or remove the reminder of a game on one platform.
+
+        A reminder fires once, when the game arrives on that platform, and is then
+        gone. It can only be set for a game that is announced for the platform.
+        """
+        key = (game_id, platform)
+        if enabled:
+            if key in self._reminders:
+                return self.reminded_platforms(game_id)
+            if platform not in self.platforms:
+                raise ReminderError("unknown_platform")
+            game = self._games.get(game_id)
+            if game is None:
+                raise ReminderError("unknown_game")
+            if not self.is_coming(game_id, platform):
+                raise ReminderError("not_coming")
+            self._reminders[key] = Reminder(
+                game_id=game_id,
+                platform=platform,
+                title=game.title,
+                image=image_url(game.tile, 300),
+                url=game.store_url(self.locale),
+                created=dt_util.utcnow(),
+            )
+        elif self._reminders.pop(key, None) is None:
+            return self.reminded_platforms(game_id)
+        await self.async_save()
+        self.async_update_listeners()
+        return self.reminded_platforms(game_id)
+
+    def _has_arrived(self, game_id: str, platform: str, now: datetime) -> bool:
+        """True when a game is playable with the pass of a platform.
+
+        On console and PC a game in the "recently added" list has arrived. One in the
+        catalog has arrived unless its date is still ahead: Microsoft lists announced
+        games separately, but a game listed early must not be reported early. EA Play
+        has only its catalog, which also holds announced games; there the date decides.
+        """
+        game = self._games.get(game_id)
+        if game is None:
+            return False
+        date = game.entry_date(platform)
+        if platform == PLATFORM_EA_PLAY:
+            if game_id not in self._ids(platform, LIST_CATALOG):
+                return False
+            if date is not None:
+                return date <= now
+            return not game.entry_tba(platform)
+        if game_id in self._ids(platform, LIST_NEW):
+            return True
+        return game_id in self._ids(platform, LIST_CATALOG) and (date is None or date <= now)
+
+    @callback
+    def _process_reminders(self) -> bool:
+        """Fire the reminders of games that arrived; True when any fired."""
+        now = dt_util.utcnow()
+        due: dict[str, list[Reminder]] = defaultdict(list)
+        for reminder in self._reminders.values():
+            if reminder.platform not in self.platforms:
+                continue
+            if reminder.game_id not in self._games:
+                continue  # details come with the next check
+            if self._has_arrived(reminder.game_id, reminder.platform, now):
+                due[reminder.platform].append(reminder)
+        for platform, reminders in due.items():
+            entries = []
+            for reminder in reminders:
+                game = self._games[reminder.game_id]
+                entries.append(
+                    Entry(game, date=game.entry_date(platform) or now, game_pass=[platform])
+                )
+                del self._reminders[(reminder.game_id, platform)]
+            # On the platform's entity and on the one of all platforms, like other
+            # news: an automation may listen to either of them.
+            extra = {"reminder_platform": platform}
+            self._emit(platform, EVENT_REMINDER, entries, extra)
+            self._emit(PLATFORM_ALL, EVENT_REMINDER, entries, extra)
+        return bool(due)
+
     # --- recommendations ------------------------------------------------------
 
     def recommendations(self) -> tuple[int, list[Entry]]:
@@ -659,6 +822,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             "lists": {p: {k: len(v) for k, v in lists.items()} for p, lists in self._lists.items()},
             "games_with_details": len(self._games),
             "known": {p: {k: len(v) for k, v in kinds.items()} for p, kinds in self._known.items()},
+            "reminders": len(self._reminders),
             "filters": self.filters,
         }
 

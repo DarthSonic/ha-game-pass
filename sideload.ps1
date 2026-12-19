@@ -6,12 +6,15 @@
 #
 # Needs: the "Advanced SSH & Web Terminal" app (or any SSH access to the config folder).
 # Usage: pwsh -File .\sideload.ps1 -HaHost homeassistant.local -HaUser root [-KeyFile <path>]
+# -SkipBlueprint copies only the integration and leaves the blueprint there as it is, for example
+# to try the repair that updates an old blueprint.
 
 param(
     [string]$HaHost = "homeassistant.local",
     [string]$HaUser = "root",
     [string]$ConfigRoot = "/config",
-    [string]$KeyFile = (Join-Path $env:USERPROFILE ".ssh\id_ed25519")
+    [string]$KeyFile = (Join-Path $env:USERPROFILE ".ssh\id_ed25519"),
+    [switch]$SkipBlueprint
 )
 
 $ErrorActionPreference = "Stop"
@@ -27,12 +30,13 @@ if (Test-Path $KeyFile) {
 
 $component = "custom_components/xbox_game_pass"
 $blueprint = "blueprints/automation/xbox_game_pass/game_pass_news.yaml"
-foreach ($path in @($component, $blueprint)) {
+[string[]]$paths = if ($SkipBlueprint) { $component } else { $component, $blueprint }
+foreach ($path in $paths) {
     if (-not (Test-Path (Join-Path $PSScriptRoot $path))) { throw "Not found: $path" }
 }
 
 $archive = Join-Path $env:TEMP "xbox_game_pass_sideload.tgz"
-tar --exclude="*__pycache__*" -czf $archive -C $PSScriptRoot $component $blueprint
+tar --exclude="*__pycache__*" -czf $archive -C $PSScriptRoot @paths
 if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 
 $target = "${HaUser}@${HaHost}"

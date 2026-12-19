@@ -73,13 +73,16 @@
             "state": {
               "added": "Added",
               "announced": "Announced",
-              "leaving": "Leaving soon"
+              "leaving": "Leaving soon",
+              "reminder": "Reminder"
             }
           },
           "platform": { "name": "Platform" },
           "count": { "name": "Count" },
           "titles": { "name": "Titles" },
-          "games": { "name": "Games" }
+          "games": { "name": "Games" },
+          "reminder_platform": { "name": "Platform of the reminder" },
+          "platform_entity_id": { "name": "Entity of the platform" }
         }
       }
     },
@@ -110,12 +113,29 @@
       "popular": { "name": "Most popular" },
       "catalog_size": { "name": "Catalog size", "unit_of_measurement": "games" },
       "new_games_value": { "name": "Value of new games" },
-      "recommendations": { "name": "Recommendations", "unit_of_measurement": "games" }
+      "recommendations": { "name": "Recommendations", "unit_of_measurement": "games" },
+      "reminders": { "name": "Reminders", "unit_of_measurement": "reminders" }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "The Game Pass catalog could not be read: {error}"
+    }
+  },
+  "issues": {
+    "blueprint_outdated": {
+      "title": "Game Pass notification: update the blueprint",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Update the Game Pass notification blueprint",
+            "description": "Your automation uses an older version of the blueprint **Xbox Game Pass – news notification**, so it sends no reminders for single games.\n\nThis repair replaces the blueprint file ({paths}) with the version that comes with the integration and reloads the automations. The settings of your automations stay as they are; reminders are switched on afterwards."
+          }
+        },
+        "abort": {
+          "update_failed": "The blueprint could not be replaced: {error}"
+        }
+      }
     }
   }
 }

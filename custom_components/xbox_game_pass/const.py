@@ -85,7 +85,20 @@ TBA_YEAR: Final = 9000
 EVENT_ADDED: Final = "added"
 EVENT_ANNOUNCED: Final = "announced"
 EVENT_LEAVING: Final = "leaving"
-EVENT_TYPES: Final = [EVENT_ADDED, EVENT_ANNOUNCED, EVENT_LEAVING]
+# A game someone asked to be reminded of arrived on the platform of the reminder.
+EVENT_REMINDER: Final = "reminder"
+EVENT_TYPES: Final = [EVENT_ADDED, EVENT_ANNOUNCED, EVENT_LEAVING, EVENT_REMINDER]
+
+# The notification blueprint. A copy ships with the integration, so that a repair can
+# replace an older imported copy; tests keep it equal to the one in blueprints/.
+BLUEPRINT_FILE: Final = "game_pass_news.yaml"
+BLUEPRINT_SOURCE_URL: Final = (
+    "https://github.com/DarthSonic/ha-game-pass/blob/main/"
+    "blueprints/automation/xbox_game_pass/game_pass_news.yaml"
+)
+# Inputs a copy of the blueprint needs to handle everything the integration sends.
+BLUEPRINT_REQUIRED_INPUTS: Final = ("reminders",)
+ISSUE_BLUEPRINT_OUTDATED: Final = "blueprint_outdated"
 
 FILTER_ALL: Final = "all"
 

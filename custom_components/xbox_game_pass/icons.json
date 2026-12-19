@@ -11,7 +11,8 @@
             "state": {
               "added": "mdi:new-box",
               "announced": "mdi:calendar-arrow-right",
-              "leaving": "mdi:calendar-arrow-left"
+              "leaving": "mdi:calendar-arrow-left",
+              "reminder": "mdi:bell-ring"
             }
           }
         }
@@ -33,7 +34,8 @@
       "popular": { "default": "mdi:fire" },
       "catalog_size": { "default": "mdi:bookshelf" },
       "new_games_value": { "default": "mdi:cash-multiple" },
-      "recommendations": { "default": "mdi:thumb-up-outline" }
+      "recommendations": { "default": "mdi:thumb-up-outline" },
+      "reminders": { "default": "mdi:bell-outline" }
     }
   }
 }

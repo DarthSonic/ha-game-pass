@@ -1,0 +1,378 @@
+blueprint:
+  name: Xbox Game Pass – news notification
+  description: >-
+    Sends a notification when games are added to Game Pass, announced, or about to leave,
+    and when a game you set a reminder for in the dashboard arrives. It listens to the
+    event entities of the **Xbox Game Pass** integration: one per platform (console, PC,
+    EA Play) and one for all platforms together. Pick the ones you want; use either the
+    platform entities or the "all platforms" one, otherwise a game that comes to console
+    and PC is reported twice.
+
+
+    Choose any mix of targets: notify entities, Companion app devices (with cover image and
+    link), notify actions by name (for example Alexa Media, LG webOS TV, Fire TV),
+    text-to-speech on media players, a persistent notification, or your own actions. Every
+    target is optional.
+  domain: automation
+  author: DarthSonic
+  source_url: https://github.com/DarthSonic/ha-game-pass/blob/main/blueprints/automation/xbox_game_pass/game_pass_news.yaml
+  homeassistant:
+    min_version: "2026.11.0"
+  input:
+    source:
+      name: What to report
+      icon: mdi:gamepad-variant
+      input:
+        event_entities:
+          name: Game Pass news entities
+          description: The "News" event entities of the platforms you care about.
+          selector:
+            entity:
+              filter:
+                - integration: xbox_game_pass
+                  domain: event
+              multiple: true
+        event_types:
+          name: Kinds of news
+          default:
+            - added
+          selector:
+            select:
+              multiple: true
+              options:
+                - label: Added to Game Pass
+                  value: added
+                - label: Announced (coming soon)
+                  value: announced
+                - label: Leaving soon
+                  value: leaving
+        reminders:
+          name: Reminders for single games
+          description: >-
+            Set in the details of an announced game in the Game Pass dashboard. One message
+            per game and platform, once the game is there.
+          default: true
+          selector:
+            boolean: {}
+        language:
+          name: Language of the notification
+          default: en
+          selector:
+            select:
+              options:
+                - label: English
+                  value: en
+                - label: Deutsch
+                  value: de
+        max_titles:
+          name: Most game titles in one notification
+          default: 5
+          selector:
+            number:
+              min: 1
+              max: 20
+              mode: box
+    targets:
+      name: Where to send it
+      icon: mdi:bell-ring-outline
+      input:
+        notify_entities:
+          name: Notify entities
+          description: Newer integrations offer notify entities (notify.* in the entity list).
+          default: []
+          selector:
+            entity:
+              filter:
+                - domain: notify
+              multiple: true
+        mobile_devices:
+          name: Companion app devices
+          description: Phones and tablets with the Home Assistant app; with cover image and link.
+          default: []
+          selector:
+            device:
+              filter:
+                - integration: mobile_app
+              multiple: true
+        notify_services:
+          name: Notify actions by name
+          description: >-
+            Names of notify actions without "notify.", for example
+            lg_webos_tv_living_room or alexa_media_kitchen_echo. They get the full text.
+          default: []
+          selector:
+            select:
+              options: []
+              multiple: true
+              custom_value: true
+        speak_services:
+          name: Notify actions that read aloud
+          description: >-
+            Notify actions of speakers, for example alexa_media_kitchen_echo. They get a short
+            text made for listening.
+          default: []
+          selector:
+            select:
+              options: []
+              multiple: true
+              custom_value: true
+        speak_data:
+          name: Extra data for the read-aloud actions
+          description: >-
+            Sent as "data" with each read-aloud action. Alexa Media needs type tts or announce;
+            empty it for services that take no extra data.
+          default:
+            type: tts
+          selector:
+            object: {}
+        tts_entity:
+          name: Text-to-speech engine
+          description: Leave empty for no speech.
+          default: ""
+          selector:
+            entity:
+              filter:
+                - domain: tts
+        tts_media_players:
+          name: Speakers for text-to-speech
+          default: []
+          selector:
+            entity:
+              filter:
+                - domain: media_player
+              multiple: true
+        persistent:
+          name: Persistent notification in Home Assistant
+          default: false
+          selector:
+            boolean: {}
+    advanced:
+      name: More options
+      icon: mdi:cog-outline
+      collapsed: true
+      input:
+        with_image:
+          name: Cover image in Companion app notifications
+          default: true
+          selector:
+            boolean: {}
+        mobile_channel:
+          name: Android notification channel
+          default: Game Pass
+          selector:
+            text: {}
+        extra_conditions:
+          name: Only when
+          description: For example only when someone is home, or not at night.
+          default: []
+          selector:
+            condition: {}
+        extra_actions:
+          name: Your own actions
+          description: >-
+            Run after the notifications. Variables: title, message, message_short, games
+            (list of dicts with title, url, image, hero, date, exit, genres, rating),
+            image, url, platform, event_type (added, announced, leaving or reminder).
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: !input event_entities
+    options:
+      event_type: !input event_types
+  - trigger: event.received
+    enabled: !input reminders
+    target:
+      entity_id: !input event_entities
+    options:
+      event_type: reminder
+
+variables:
+  event_entities: !input event_entities
+  language: !input language
+  max_titles: !input max_titles
+  notify_entities: !input notify_entities
+  mobile_devices: !input mobile_devices
+  notify_services: !input notify_services
+  speak_services: !input speak_services
+  speak_data: !input speak_data
+  tts_entity: !input tts_entity
+  tts_media_players: !input tts_media_players
+  persistent: !input persistent
+  with_image: !input with_image
+  mobile_channel: !input mobile_channel
+  # Run by hand (Run action in the automation editor): send a test message instead.
+  is_test: "{{ trigger is not defined or trigger.to_state is not defined or trigger.to_state is none }}"
+  event_type: "{{ 'test' if is_test else trigger.to_state.attributes.event_type }}"
+  # A reminder names its platform, also on the entity of all platforms.
+  platform: >-
+    {{ 'all' if is_test else trigger.to_state.attributes.reminder_platform
+       | default(trigger.to_state.attributes.platform, true) | default('all', true) }}
+  games: "{{ [] if is_test else trigger.to_state.attributes.games | default([], true) }}"
+  # A reminder arrives on the platform's entity and on the one of all platforms. When this
+  # automation listens to both, the one of all platforms is left out.
+  duplicate: >-
+    {{ not is_test and event_type == 'reminder'
+       and trigger.to_state.attributes.platform == 'all'
+       and trigger.to_state.attributes.platform_entity_id | default('', true) != ''
+       and trigger.to_state.attributes.platform_entity_id in event_entities }}
+  texts: >-
+    {%- set all = {
+      'en': {
+        'added': 'New on Game Pass', 'announced': 'Coming to Game Pass',
+        'leaving': 'Leaving Game Pass soon', 'reminder': 'Reminder: now on Game Pass',
+        'test': 'Game Pass notification test',
+        'test_message': 'News about Game Pass games will arrive here.',
+        'console': 'Console', 'pc': 'PC', 'ea_play': 'EA Play', 'all': '',
+        'tba': 'date to be announced', 'until': 'until', 'and': 'and',
+        'more': 'and {n} more', 'date': '%b %d'
+      },
+      'de': {
+        'added': 'Neu im Game Pass', 'announced': 'Bald im Game Pass',
+        'leaving': 'Verlässt bald den Game Pass', 'reminder': 'Erinnerung: jetzt im Game Pass',
+        'test': 'Test der Game-Pass-Benachrichtigung',
+        'test_message': 'Hier kommen die Meldungen zu Game-Pass-Spielen an.',
+        'console': 'Konsole', 'pc': 'PC', 'ea_play': 'EA Play', 'all': '',
+        'tba': 'Termin offen', 'until': 'bis', 'and': 'und',
+        'more': 'und {n} weitere', 'date': '%d.%m.'
+      }
+    } -%}
+    {{ all[language] if language in all else all['en'] }}
+  title: >-
+    {{ texts[event_type] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}
+  message: >-
+    {%- set ns = namespace(lines=[]) -%}
+    {%- for g in games[:max_titles | int] -%}
+      {%- if event_type == 'announced' -%}
+        {%- set when = (as_timestamp(g.date) | timestamp_custom(texts.date)) if g.date else texts.tba -%}
+        {%- set ns.lines = ns.lines + [g.title ~ ' (' ~ when ~ ')'] -%}
+      {%- elif event_type == 'leaving' and g.exit -%}
+        {%- set ns.lines = ns.lines + [g.title ~ ' (' ~ texts.until ~ ' '
+            ~ (as_timestamp(g.exit) | timestamp_custom(texts.date)) ~ ')'] -%}
+      {%- else -%}
+        {%- set ns.lines = ns.lines + [g.title] -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- set rest = games | count - max_titles | int -%}
+    {%- if is_test -%}
+    {{ texts.test_message }}
+    {%- else -%}
+    {{ ns.lines | join(', ') }}{{ ' ' ~ texts.more | replace('{n}', rest | string) if rest > 0 else '' }}
+    {%- endif %}
+  message_short: >-
+    {%- set names = games[:max_titles | int] | map(attribute='title') | list -%}
+    {%- set spoken = names[:-1] | join(', ') ~ ' ' ~ texts['and'] ~ ' ' ~ names[-1]
+        if names | count > 1 else names | join('') -%}
+    {%- if is_test -%}
+    {{ texts.test }}. {{ texts.test_message }}
+    {%- else -%}
+    {{ texts[event_type] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}: {{ spoken }}.
+    {%- endif %}
+  image: >-
+    {{ (games[0].hero or games[0].image) if games | count > 0 else '' }}
+  url: >-
+    {{ games[0].url if games | count == 1 else 'https://www.xbox.com/xbox-game-pass' }}
+  # One notification per kind and platform; each reminded game gets its own.
+  tag: >-
+    xbox_game_pass_{{ platform }}_{{ event_type }}{{ '_' ~ games[0].id
+    if event_type == 'reminder' and games | count > 0 else '' }}
+
+conditions:
+  - condition: template
+    value_template: "{{ (is_test or games | count > 0) and not duplicate }}"
+  - condition: and
+    conditions: !input extra_conditions
+
+actions:
+  - alias: Notify entities
+    if:
+      - condition: template
+        value_template: "{{ notify_entities | count > 0 }}"
+    then:
+      - action: notify.send_message
+        target:
+          entity_id: "{{ notify_entities }}"
+        data:
+          title: "{{ title }}"
+          message: "{{ message }}"
+        continue_on_error: true
+
+  - alias: Companion app devices
+    repeat:
+      for_each: "{{ mobile_devices }}"
+      sequence:
+        - action: "notify.mobile_app_{{ device_attr(repeat.item, 'name') | slugify }}"
+          data:
+            title: "{{ title }}"
+            message: "{{ message }}"
+            data: >-
+              {%- set extra = {
+                'url': url, 'clickAction': url, 'channel': mobile_channel,
+                'importance': 'high', 'group': 'xbox_game_pass', 'tag': tag
+              } -%}
+              {%- if with_image and image -%}
+                {%- set extra = dict(extra, image=image) -%}
+              {%- endif -%}
+              {{ extra }}
+          continue_on_error: true
+
+  - alias: Notify actions by name
+    repeat:
+      for_each: "{{ notify_services }}"
+      sequence:
+        - action: "notify.{{ repeat.item | replace('notify.', '') }}"
+          data:
+            title: "{{ title }}"
+            message: "{{ message }}"
+          continue_on_error: true
+
+  - alias: Notify actions that read aloud
+    repeat:
+      for_each: "{{ speak_services }}"
+      sequence:
+        - action: "notify.{{ repeat.item | replace('notify.', '') }}"
+          data:
+            message: "{{ message_short }}"
+            data: "{{ speak_data }}"
+          continue_on_error: true
+
+  - alias: Text-to-speech
+    if:
+      - condition: template
+        value_template: "{{ tts_entity not in ['', none] and tts_media_players | count > 0 }}"
+    then:
+      - action: tts.speak
+        target:
+          entity_id: "{{ tts_entity }}"
+        data:
+          media_player_entity_id: "{{ tts_media_players }}"
+          message: "{{ message_short }}"
+        continue_on_error: true
+
+  - alias: Persistent notification
+    if:
+      - condition: template
+        value_template: "{{ persistent }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          title: "{{ title }}"
+          message: >-
+            {%- if is_test -%}
+            {{ message }}
+            {%- else -%}
+            {%- for g in games %}
+            - [{{ g.title }}]({{ g.url }})
+            {%- endfor %}
+            {%- endif %}
+          notification_id: "{{ tag }}"
+
+  - alias: Your own actions
+    choose: []
+    default: !input extra_actions

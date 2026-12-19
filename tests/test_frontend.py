@@ -19,6 +19,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from .conftest import FakeCatalog
 from .test_init import setup
+from .test_reminders import ARMATUS
 
 ROOT = Path(__file__).parent.parent
 STRATEGY = ROOT / "custom_components" / "xbox_game_pass" / "frontend" / "xbox-game-pass-strategy.js"
@@ -205,7 +206,14 @@ async def test_dashboard_renders(
             rendered.append(output)
         if card["type"] == "custom:xbox-game-pass-games":
             game_cards += 1
-            assert card["kind"] in {"new", "coming", "leaving", "popular", "recommendations"}
+            assert card["kind"] in {
+                "new",
+                "coming",
+                "leaving",
+                "popular",
+                "recommendations",
+                "reminders",
+            }
     assert game_cards == len(result["lists"]) >= 6
     rendered.extend(item["html"] for item in result["lists"])
 
@@ -264,6 +272,44 @@ async def test_game_dialog(
     assert "konnten gerade nicht geladen werden" in failed
     assert "<video" not in failed and "counter" not in failed
     assert '<figure class="slide"><img src="https://store-images.s-microsoft.com/' in failed
+
+
+async def test_reminders_in_the_dashboard(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """Bells in the lists, a list of reminders, and buttons with hints in the dialog."""
+    await setup(hass, entry)
+    await entry.runtime_data.async_set_reminder(ARMATUS, "pc", True)
+    await hass.async_block_till_done()
+    result = generate(hass, tmp_path)
+
+    upcoming = next(v for v in result["dashboard"]["views"] if v["path"] == "upcoming")
+    headings = [c["heading"] for c in cards({"views": [upcoming]}) if c["type"] == "heading"]
+    assert headings[:3] == ["Kommt demnächst", "Meine Erinnerungen", "Verlässt bald den Game Pass"]
+    by_kind = {item["kind"]: item for item in result["lists"]}
+    assert by_kind["reminders"]["count"] == 1
+    assert "Armatus" in by_kind["reminders"]["html"]
+    assert "<b>🔔 PC</b> · 07.01.2027" in by_kind["reminders"]["html"]
+    assert "<b>🔔 PC</b>" in by_kind["coming"]["html"]
+
+    remind = result["remind"]
+    assert "🔔" not in remind["console"]  # the reminder is for PC
+    assert "<b>🔔</b>" in remind["pc"]
+    assert remind["game"] == "Armatus"
+    assert remind["platforms"] == ["console", "pc"]
+    loading = remind["loading"]
+    assert 'data-platform="console" aria-pressed="false"' in loading
+    assert 'data-platform="pc" aria-pressed="true"' in loading
+    assert "Erinnern, sobald es da ist" in loading
+    assert "note hint" not in loading  # no hint before the status is known
+    assert "Noch gibt es keine" in remind["none"]
+    assert "redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com" in remind["none"]
+    assert "Für PC hört noch keine zu" in remind["some"]
+    assert 'href="/config/repairs" data-action="navigate"' in remind["outdated"]
+    assert "note hint" not in remind["all"]
+    assert 'data-platform="pc" aria-pressed="true" disabled' in remind["busy"]
+    assert "Fehler &lt;b&gt;" in remind["busy"]
+    assert '<div class="remind"><div class="remind-row">' in remind["dialog"]
 
 
 async def test_dashboard_in_english_without_xbox(

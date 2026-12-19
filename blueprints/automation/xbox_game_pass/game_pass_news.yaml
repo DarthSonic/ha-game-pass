@@ -1,11 +1,12 @@
 blueprint:
   name: Xbox Game Pass – news notification
   description: >-
-    Sends a notification when games are added to Game Pass, announced, or about to leave.
-    It listens to the event entities of the **Xbox Game Pass** integration: one per platform
-    (console, PC, EA Play) and one for all platforms together. Pick the ones you want; use
-    either the platform entities or the "all platforms" one, otherwise a game that comes to
-    console and PC is reported twice.
+    Sends a notification when games are added to Game Pass, announced, or about to leave,
+    and when a game you set a reminder for in the dashboard arrives. It listens to the
+    event entities of the **Xbox Game Pass** integration: one per platform (console, PC,
+    EA Play) and one for all platforms together. Pick the ones you want; use either the
+    platform entities or the "all platforms" one, otherwise a game that comes to console
+    and PC is reported twice.
 
 
     Choose any mix of targets: notify entities, Companion app devices (with cover image and
@@ -45,6 +46,14 @@ blueprint:
                   value: announced
                 - label: Leaving soon
                   value: leaving
+        reminders:
+          name: Reminders for single games
+          description: >-
+            Set in the details of an announced game in the Game Pass dashboard. One message
+            per game and platform, once the game is there.
+          default: true
+          selector:
+            boolean: {}
         language:
           name: Language of the notification
           default: en
@@ -163,7 +172,7 @@ blueprint:
           description: >-
             Run after the notifications. Variables: title, message, message_short, games
             (list of dicts with title, url, image, hero, date, exit, genres, rating),
-            image, url, platform, event_type.
+            image, url, platform, event_type (added, announced, leaving or reminder).
           default: []
           selector:
             action: {}
@@ -177,8 +186,15 @@ triggers:
       entity_id: !input event_entities
     options:
       event_type: !input event_types
+  - trigger: event.received
+    enabled: !input reminders
+    target:
+      entity_id: !input event_entities
+    options:
+      event_type: reminder
 
 variables:
+  event_entities: !input event_entities
   language: !input language
   max_titles: !input max_titles
   notify_entities: !input notify_entities
@@ -194,13 +210,23 @@ variables:
   # Run by hand (Run action in the automation editor): send a test message instead.
   is_test: "{{ trigger is not defined or trigger.to_state is not defined or trigger.to_state is none }}"
   event_type: "{{ 'test' if is_test else trigger.to_state.attributes.event_type }}"
-  platform: "{{ 'all' if is_test else trigger.to_state.attributes.platform | default('all', true) }}"
+  # A reminder names its platform, also on the entity of all platforms.
+  platform: >-
+    {{ 'all' if is_test else trigger.to_state.attributes.reminder_platform
+       | default(trigger.to_state.attributes.platform, true) | default('all', true) }}
   games: "{{ [] if is_test else trigger.to_state.attributes.games | default([], true) }}"
+  # A reminder arrives on the platform's entity and on the one of all platforms. When this
+  # automation listens to both, the one of all platforms is left out.
+  duplicate: >-
+    {{ not is_test and event_type == 'reminder'
+       and trigger.to_state.attributes.platform == 'all'
+       and trigger.to_state.attributes.platform_entity_id | default('', true) != ''
+       and trigger.to_state.attributes.platform_entity_id in event_entities }}
   texts: >-
     {%- set all = {
       'en': {
         'added': 'New on Game Pass', 'announced': 'Coming to Game Pass',
-        'leaving': 'Leaving Game Pass soon',
+        'leaving': 'Leaving Game Pass soon', 'reminder': 'Reminder: now on Game Pass',
         'test': 'Game Pass notification test',
         'test_message': 'News about Game Pass games will arrive here.',
         'console': 'Console', 'pc': 'PC', 'ea_play': 'EA Play', 'all': '',
@@ -209,7 +235,7 @@ variables:
       },
       'de': {
         'added': 'Neu im Game Pass', 'announced': 'Bald im Game Pass',
-        'leaving': 'Verlässt bald den Game Pass',
+        'leaving': 'Verlässt bald den Game Pass', 'reminder': 'Erinnerung: jetzt im Game Pass',
         'test': 'Test der Game-Pass-Benachrichtigung',
         'test_message': 'Hier kommen die Meldungen zu Game-Pass-Spielen an.',
         'console': 'Konsole', 'pc': 'PC', 'ea_play': 'EA Play', 'all': '',
@@ -252,10 +278,14 @@ variables:
     {{ (games[0].hero or games[0].image) if games | count > 0 else '' }}
   url: >-
     {{ games[0].url if games | count == 1 else 'https://www.xbox.com/xbox-game-pass' }}
+  # One notification per kind and platform; each reminded game gets its own.
+  tag: >-
+    xbox_game_pass_{{ platform }}_{{ event_type }}{{ '_' ~ games[0].id
+    if event_type == 'reminder' and games | count > 0 else '' }}
 
 conditions:
   - condition: template
-    value_template: "{{ is_test or games | count > 0 }}"
+    value_template: "{{ (is_test or games | count > 0) and not duplicate }}"
   - condition: and
     conditions: !input extra_conditions
 
@@ -284,8 +314,7 @@ actions:
             data: >-
               {%- set extra = {
                 'url': url, 'clickAction': url, 'channel': mobile_channel,
-                'importance': 'high', 'group': 'xbox_game_pass',
-                'tag': 'xbox_game_pass_' ~ platform ~ '_' ~ event_type
+                'importance': 'high', 'group': 'xbox_game_pass', 'tag': tag
               } -%}
               {%- if with_image and image -%}
                 {%- set extra = dict(extra, image=image) -%}
@@ -342,7 +371,7 @@ actions:
             - [{{ g.title }}]({{ g.url }})
             {%- endfor %}
             {%- endif %}
-          notification_id: "xbox_game_pass_{{ platform }}_{{ event_type }}"
+          notification_id: "{{ tag }}"
 
   - alias: Your own actions
     choose: []

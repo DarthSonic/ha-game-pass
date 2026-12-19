@@ -13,6 +13,12 @@ integration of Home Assistant, your own Xbox.
 
 ![The dashboard's Coming & going view: games coming to Game Pass with their dates and Day One marks, and games leaving with the days left](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/dashboard.jpg)
 
+> [!TIP]
+> **Free and open source.** If the integration tells you in time what comes to Game Pass and what
+> leaves, you can support its development:
+>
+> [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DarthSonic)
+
 - **No account, no API key.** The integration reads the public Game Pass catalog that xbox.com and the
   Xbox apps use, for your store region and language.
 - **Per platform and combined.** Console, PC and EA Play each get a device; a fourth one combines them
@@ -23,6 +29,8 @@ integration of Home Assistant, your own Xbox.
 - **Dashboard included.** Pick *Xbox Game Pass* when you add a dashboard. It fits screens from phones to
   TVs, and you can take control and change everything. A click on a game shows its screenshots,
   trailer and description.
+- **Reminders for single games.** In the details of an announced game, choose a platform and get one
+  message when the game arrives there.
 
 Requires Home Assistant 2026.11 or later.
 
@@ -76,10 +84,12 @@ Each platform device (*Game Pass Console*, *PC Game Pass*, *EA Play*, *Game Pass
 | Catalog size | number of games in the catalog | |
 | Value of new games | sum of the store prices of the new games | |
 | Schedule (calendar) | arrivals and departures as all-day events | |
-| News (event) | fires `added`, `announced` or `leaving` | `games`, `titles`, `count`, `platform` |
+| News (event) | fires `added`, `announced`, `leaving` or `reminder` | `games`, `titles`, `count`, `platform`, for reminders `reminder_platform` |
 
 The *Game Pass Overall* device also has the *Recommendations* sensor and three filters for it: *Genre
-filter*, *Platform filter* and *Minimum rating*.
+filter*, *Platform filter* and *Minimum rating*, and the *Reminders* sensor: the number of
+[reminders](#reminders) (one per game and platform), with the games in `games` (each with
+`reminders`, the platforms, and `not_coming` once a game is no longer announced).
 
 Every game in a `games` attribute has `id`, `title`, `image` (cover, 300 px), `hero` (wide picture),
 `url` (store page), `date`, `genres`, `rating` (0–5), `rating_count`, `platforms`, `cloud`, `size_gb`,
@@ -120,7 +130,8 @@ any mix of targets:
 - **Your own actions,** with the variables `title`, `message`, `message_short`, `games`, `image`, `url`,
   `platform` and `event_type`.
 
-Under *More options* you can add conditions (for example only when someone is home).
+*Reminders for single games* is on by default; see [Reminders](#reminders). Under *More options* you
+can add conditions (for example only when someone is home).
 
 Without the blueprint, trigger on the event entity yourself:
 
@@ -138,14 +149,42 @@ actions:
       message: "{{ trigger.to_state.attributes.titles | join(', ') }}"
 ```
 
+## Reminders
+
+Open an announced game in the dashboard and choose the platforms under *Remind me when it arrives*.
+A reminder is for one game on one platform: it is sent once, when the game is in that platform's Game
+Pass, and is then gone. A game coming to console and PC has a button for each; with both set you get
+one message per platform. *My reminders* in the *Coming & going* view lists them, and in the other
+lists a bell marks a game with a reminder for a platform the list shows it on.
+
+The reminder goes out through the notification blueprint, to the same targets as the other news, as a
+message of its own (*Reminder: now on Game Pass (Console)*). An automation that listens to a platform's
+*News* entity and to the one of *Game Pass Overall* sends it once. When no automation would send a
+reminder for a platform, the details of the game say so and offer to import the blueprint. If a
+reminded game is also new and the automation reports *Added to Game Pass*, both messages arrive.
+
+A game has arrived when Microsoft lists it as recently added for the platform, or in its catalog once
+its date has come; a game listed early waits for its date. For EA Play the date decides. A check runs
+shortly after a known arrival time, so a reminder is at most minutes late on that day, and a game that
+arrived while Home Assistant was off is reported at the first check. Reminders belong to the Home
+Assistant installation, not to a person, and are kept over restarts.
+
+**Blueprint from before version 0.2:** automations made from it do not know reminders. Home Assistant
+then shows a repair under *Settings → Repairs*. It replaces the blueprint file with the version that
+comes with the integration and reloads the automations; their settings stay, and reminders are on. You
+can also re-import the blueprint yourself (*Settings → Automations & scenes → Blueprints → ⋮ →
+Re-import blueprint*).
+
+Without the blueprint, trigger on `event_type: [reminder]`; `reminder_platform` names the platform.
+
 ## Dashboard
 
 *Settings → Dashboards → Add dashboard → Xbox Game Pass* (under *Community dashboards*). The
 dashboard finds the entities on its own and has four views:
 
 - **New:** the new games per platform with cover, date, genres, rating and cloud play.
-- **Coming & going:** announced games (with *Day One*), games about to leave with the days left, and a
-  calendar.
+- **Coming & going:** announced games (with *Day One*), your [reminders](#reminders), games about to
+  leave with the days left, and a calendar.
 - **Discover:** recommendations with genre, platform and rating filters, the most popular games, and
   catalog statistics.
 - **My Xbox** (only with the Xbox integration of Home Assistant): online status, what you are playing,
@@ -197,7 +236,7 @@ title: New on console   # optional
 ```
 
 The card finds out from the sensor what kind of list it shows (new, coming, leaving, popular,
-recommendations); `kind:` sets it by hand.
+recommendations, reminders); `kind:` sets it by hand.
 
 **Time played:** a *History stats* helper on the Xbox integration's *In game* sensor counts your hours
 per day or week (*Settings → Devices & services → Helpers → Create helper → History stats*).
@@ -219,7 +258,9 @@ Die Integration meldet neue, angekündigte und auslaufende Spiele im Game Pass f
 EA Play, je Plattform und zusammen. Der Blueprint schickt die Meldung an Handy, Benachrichtigungs-
 Entitäten, TV, Alexa, Sprachausgabe oder eigene Aktionen. Das Dashboard findest du unter
 *Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Game Pass*; ein Klick auf ein Spiel zeigt
-Screenshots, Trailer und Beschreibung. Alle Texte gibt es auf Deutsch, wenn Home Assistant auf
+Screenshots, Trailer und Beschreibung. Bei angekündigten Spielen setzt du dort eine Erinnerung je
+Plattform: Sobald das Spiel auf dieser Plattform im Game Pass ist, kommt einmal eine Meldung, an
+dieselben Ziele wie die anderen Meldungen. Alle Texte gibt es auf Deutsch, wenn Home Assistant auf
 Deutsch eingestellt ist.
 
 ## Support

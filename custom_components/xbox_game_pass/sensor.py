@@ -140,6 +140,7 @@ async def async_setup_entry(
         if platform in description.platforms
     ]
     entities.append(RecommendationsSensor(coordinator))
+    entities.append(RemindersSensor(coordinator))
     async_add_entities(entities)
 
 
@@ -210,3 +211,69 @@ class RecommendationsSensor(GamePassEntity, SensorEntity):
         """New data or new filters."""
         self._update_from_filters()
         super()._handle_coordinator_update()
+
+
+class RemindersSensor(GamePassEntity, SensorEntity):
+    """The games someone wants to be reminded of, with the platforms of each."""
+
+    _unrecorded_attributes = UNRECORDED
+    _attr_state_class = SensorStateClass.MEASUREMENT
+
+    def __init__(self, coordinator: GamePassCoordinator) -> None:
+        """Set up the sensor on the device of all platforms."""
+        super().__init__(coordinator, PLATFORM_ALL, "reminders")
+
+    @property
+    def available(self) -> bool:
+        """Reminders are known also while Microsoft cannot be reached."""
+        return True
+
+    @property
+    def native_value(self) -> int:
+        """How many reminders wait, one per game and platform."""
+        return len(self.coordinator.reminders)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """The reminded games, the next arrival first."""
+        coordinator = self.coordinator
+        coming: dict[str, Entry] = {}
+        if coordinator.data is not None:
+            coming = {e.game.id: e for e in coordinator.data.views[PLATFORM_ALL].coming}
+        games: dict[str, dict[str, Any]] = {}
+        order: dict[str, tuple[int, float, str]] = {}
+        for reminder in coordinator.reminders:
+            if reminder.game_id in games:
+                continue
+            platforms = coordinator.reminded_platforms(reminder.game_id)
+            entry = coming.get(reminder.game_id)
+            game = coordinator.data.games.get(reminder.game_id) if coordinator.data else None
+            if entry is not None:
+                data = entry.as_attribute(coordinator.locale)
+                dates = [d for p in platforms if (d := entry.game.entry_date(p)) is not None]
+                if dates:
+                    data["date"] = min(dates).isoformat()
+            elif game is not None:
+                data = game.as_attribute(coordinator.locale, game_pass=[])
+                data["not_coming"] = True
+            else:
+                data = {
+                    "id": reminder.game_id,
+                    "title": reminder.title,
+                    "image": reminder.image,
+                    "url": reminder.url,
+                    "date": None,
+                    "game_pass": [],
+                    "not_coming": True,
+                }
+            data["reminders"] = platforms
+            games[reminder.game_id] = data
+            when = dt_util.parse_datetime(data["date"]) if data.get("date") else None
+            rank = 0 if when else (2 if data.get("date_tba") or data.get("not_coming") else 1)
+            order[reminder.game_id] = (
+                rank,
+                when.timestamp() if when else 0.0,
+                str(data["title"]).casefold(),
+            )
+        ordered = sorted(games.values(), key=lambda g: order[g["id"]])
+        return {"games": ordered}

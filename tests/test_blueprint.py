@@ -3,32 +3,59 @@
 from __future__ import annotations
 
 import shutil
+from collections.abc import Iterator
+from contextlib import ExitStack
 from pathlib import Path
+from unittest.mock import patch
 
-from homeassistant.core import HomeAssistant
+import pytest
+from homeassistant.components.repairs import repairs_flow_manager
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import CoreState, HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service
+from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from custom_components.xbox_game_pass.const import SIGL_IDS
+from custom_components.xbox_game_pass.const import (
+    BLUEPRINT_SOURCE_URL,
+    DOMAIN,
+    ISSUE_BLUEPRINT_OUTDATED,
+    SIGL_IDS,
+)
 
 from .conftest import FakeCatalog
 from .test_init import entity_id, refresh, setup
+from .test_reminders import ARMATUS, arrive, client_for
 
-BLUEPRINT = (
-    Path(__file__).parent.parent
-    / "blueprints"
-    / "automation"
-    / "xbox_game_pass"
-    / "game_pass_news.yaml"
-)
+ROOT = Path(__file__).parent.parent
+BLUEPRINT = ROOT / "blueprints" / "automation" / "xbox_game_pass" / "game_pass_news.yaml"
+BUNDLED = ROOT / "custom_components" / "xbox_game_pass" / "blueprints" / "game_pass_news.yaml"
+# The blueprint of version 0.1, without reminders.
+OLD_BLUEPRINT = Path(__file__).parent / "fixtures" / "game_pass_news_0_1.yaml"
 
 
-def install_blueprint(hass: HomeAssistant) -> None:
-    """Put the blueprint where Home Assistant looks for it."""
-    target = Path(hass.config.path("blueprints", "automation", "xbox_game_pass"))
+def install_blueprint(
+    hass: HomeAssistant, source: Path = BLUEPRINT, folder: str = "xbox_game_pass"
+) -> str:
+    """Put the blueprint where Home Assistant looks for it; returns its path there."""
+    target = Path(hass.config.path("blueprints", "automation", folder))
     target.mkdir(parents=True, exist_ok=True)
-    shutil.copy(BLUEPRINT, target / BLUEPRINT.name)
+    shutil.copy(source, target / BLUEPRINT.name)
+    return f"{folder}/{BLUEPRINT.name}"
+
+
+def automation(path: str, **inputs: object) -> dict[str, object]:
+    """An automation made from the blueprint."""
+    return {"use_blueprint": {"path": path, "input": inputs}}
+
+
+def test_bundled_blueprint_is_the_published_one() -> None:
+    """The copy a repair writes is the blueprint users import."""
+    published = BLUEPRINT.read_text("utf-8").replace("\r\n", "\n")
+    assert BUNDLED.read_text("utf-8").replace("\r\n", "\n") == published
 
 
 async def test_blueprint_sends_to_every_target(
@@ -214,3 +241,159 @@ async def test_blueprint_ignores_unselected_news(
     await hass.async_block_till_done()
     assert calls[0].data["title"] == "New on Game Pass (Console)"
     assert calls[0].data["message"] == "Game 0, Game 1, Game 2, Game 3, Game 4 and 2 more"
+
+
+async def test_blueprint_sends_reminders(
+    hass: HomeAssistant,
+    catalog: FakeCatalog,
+    entry: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+) -> None:
+    """A reminder reaches automations on 'all' and on its platform, once each."""
+    await setup(hass, entry)
+    path = install_blueprint(hass)
+    all_calls = async_mock_service(hass, "notify", "tv_all")
+    both_calls = async_mock_service(hass, "notify", "tv_both")
+    off_calls = async_mock_service(hass, "notify", "tv_off")
+    phone_entry = MockConfigEntry(domain="mobile_app", title="Phone")
+    phone_entry.add_to_hass(hass)
+    phone = dr.async_get(hass).async_get_or_create(
+        config_entry_id=phone_entry.entry_id, identifiers={("mobile_app", "p")}, name="Phone"
+    )
+    phone_calls = async_mock_service(hass, "notify", "mobile_app_phone")
+    console = entity_id(hass, entry, "event", "console", "game_news")
+    everything = entity_id(hass, entry, "event", "all", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": [
+                # Made before reminders existed: the input is missing, reminders are on.
+                automation(
+                    path,
+                    event_entities=[everything],
+                    language="de",
+                    notify_services=["tv_all"],
+                    mobile_devices=[phone.id],
+                ),
+                automation(path, event_entities=[console, everything], notify_services=["tv_both"]),
+                automation(
+                    path, event_entities=[console], reminders=False, notify_services=["tv_off"]
+                ),
+            ]
+        },
+    )
+    await hass.async_block_till_done()
+    client = await client_for(hass, hass_ws_client)
+    assert (await client.status())["listening"] == {"console": True, "pc": True, "ea_play": True}
+    assert (await client.remind(ARMATUS, "console"))["success"]
+
+    arrive(catalog, "console", ARMATUS)
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+
+    assert [call.data for call in all_calls] == [
+        {"title": "Erinnerung: jetzt im Game Pass (Konsole)", "message": "Armatus"}
+    ]
+    assert phone_calls[0].data["data"]["tag"] == f"xbox_game_pass_console_reminder_{ARMATUS}"
+    assert [call.data for call in both_calls] == [
+        {"title": "Reminder: now on Game Pass (Console)", "message": "Armatus"}
+    ]
+    assert off_calls == []
+
+
+@pytest.fixture
+def stack() -> Iterator[ExitStack]:
+    """Patches that end with the test."""
+    with ExitStack() as patches:
+        yield patches
+
+
+async def test_old_blueprint_is_repaired(
+    hass: HomeAssistant,
+    catalog: FakeCatalog,
+    entry: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+    stack: ExitStack,
+) -> None:
+    """An automation of the old blueprint: hint, repair issue, fix, then reminders."""
+    await setup(hass, entry)
+    assert await async_setup_component(hass, "repairs", {})
+    # Imported with the my.home-assistant.io link, it lands in the author's folder.
+    path = install_blueprint(hass, OLD_BLUEPRINT, folder="DarthSonic")
+    calls = async_mock_service(hass, "notify", "tv")
+    console = entity_id(hass, entry, "event", "console", "game_news")
+    config = {
+        "automation": automation(
+            path, event_entities=[console], event_types=["added"], notify_services=["tv"]
+        )
+    }
+    # A reload reads configuration.yaml again; here it holds this automation.
+    stack.enter_context(
+        patch("homeassistant.config.load_yaml_config_file", autospec=True, return_value=config)
+    )
+    assert await async_setup_component(hass, "automation", config)
+    await hass.async_block_till_done()
+    client = await client_for(hass, hass_ws_client)
+    assert await client.status() == {
+        "listening": {"console": False, "pc": False, "ea_play": False},
+        "outdated": True,
+    }
+
+    # Any reload of automations checks the blueprints.
+    await hass.services.async_call("automation", "reload", blocking=True)
+    await hass.async_block_till_done()
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_BLUEPRINT_OUTDATED)
+    assert issue is not None
+    assert issue.is_fixable
+    assert issue.translation_placeholders == {"paths": path}
+
+    manager = repairs_flow_manager(hass)
+    assert manager is not None
+    result = await manager.async_init(DOMAIN, context={"issue_id": ISSUE_BLUEPRINT_OUTDATED})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "confirm"
+    assert result["description_placeholders"] == {"paths": path}
+    result = await manager.async_configure(result["flow_id"], {})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+
+    written = Path(hass.config.path("blueprints", "automation", path)).read_text("utf-8")
+    assert "reminders:" in written
+    # Still known as this blueprint: a later version can repair it again, and the
+    # blueprint page can re-import it.
+    assert f"source_url: {BLUEPRINT_SOURCE_URL}" in written
+    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_BLUEPRINT_OUTDATED) is None
+    assert await client.status() == {
+        "listening": {"console": True, "pc": False, "ea_play": False},
+        "outdated": False,
+    }
+
+    assert (await client.remind(ARMATUS, "console"))["success"]
+    arrive(catalog, "console", ARMATUS)
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+    assert [call.data for call in calls] == [
+        {"title": "Reminder: now on Game Pass (Console)", "message": "Armatus"}
+    ]
+
+
+async def test_old_blueprint_is_found_at_startup(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """Once Home Assistant has started, an old blueprint in use raises the repair issue."""
+    hass.set_state(CoreState.starting)
+    await setup(hass, entry)
+    path = install_blueprint(hass, OLD_BLUEPRINT)
+    console = entity_id(hass, entry, "event", "console", "game_news")
+    config = {"automation": automation(path, event_entities=[console], event_types=["added"])}
+    assert await async_setup_component(hass, "automation", config)
+    await hass.async_block_till_done()
+    assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_BLUEPRINT_OUTDATED) is None
+
+    hass.set_state(CoreState.running)
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await hass.async_block_till_done()
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_BLUEPRINT_OUTDATED)
+    assert issue is not None
+    assert issue.translation_placeholders == {"paths": path}

@@ -6,18 +6,22 @@ import hashlib
 import logging
 from pathlib import Path
 
+from homeassistant.components.automation import EVENT_AUTOMATION_RELOADED
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import Event, HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN, STRATEGY_FILE, STRATEGY_URL
 from .coordinator import STORE_VERSION, GamePassCoordinator
+from .notifications import async_check_blueprints
 from .websocket import async_register_websocket_commands
 
 _LOGGER = logging.getLogger(__name__)
@@ -38,6 +42,17 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Serve the dashboard strategy and the game card to the frontend."""
     async_register_websocket_commands(hass)
     await _async_register_frontend(hass)
+
+    async def check_blueprints(_: HomeAssistant | Event) -> None:
+        try:
+            await async_check_blueprints(hass)
+        except HomeAssistantError as err:
+            _LOGGER.debug("The notification blueprints could not be checked: %s", err)
+
+    # Automations load during startup; check them once all are there, and after
+    # every reload (saving one in the editor reloads it, too).
+    async_at_started(hass, check_blueprints)
+    hass.bus.async_listen(EVENT_AUTOMATION_RELOADED, check_blueprints)
     return True
 
 

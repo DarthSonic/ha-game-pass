@@ -32,9 +32,17 @@ function* cards(card) {
   for (const child of card.cards || []) yield* cards(child);
 }
 
+// The reminders sensor, as the card reads it: { game id: [platforms] }.
+const reminded = {};
+for (const [entityId, state] of Object.entries(hass.states)) {
+  if (hass.entities[entityId]?.translation_key !== "reminders") continue;
+  for (const game of state.attributes.games || []) reminded[game.id] = game.reminders || [];
+}
+
 // What each game card of the dashboard shows, and the dialog of its first game.
 const lists = [];
 let dialog = null;
+let remind = null;
 const details = detailsPath ? JSON.parse(readFileSync(detailsPath, "utf8")) : null;
 for (const view of dashboard.views) {
   for (const section of view.sections || []) {
@@ -42,8 +50,39 @@ for (const view of dashboard.views) {
       if (card.type !== `custom:${"xbox-game-pass-games"}`) continue;
       const all = hass.states[card.entity]?.attributes?.games || [];
       const games = card.limit ? all.slice(0, card.limit) : all;
-      const html = R.listHtml(games, card.kind, T, hass, { showPlatforms: card.show_platforms });
+      const html = R.listHtml(games, card.kind, T, hass, {
+        showPlatforms: card.show_platforms,
+        reminded,
+      });
       lists.push({ entity: card.entity, kind: card.kind, count: games.length, html });
+      if (!remind && card.kind === "coming" && games.length) {
+        // The reminder part of the dialog of the first announced game, for each answer
+        // of the status command.
+        const game = games[0];
+        const block = (status, extra = {}) =>
+          R.remindHtml(game, card.kind, T, { reminded, status, ...extra });
+        const listening = (value) =>
+          Object.fromEntries(["console", "pc", "ea_play"].map((p) => [p, value]));
+        // The same game in a list of one platform: a bell only for that platform.
+        const single = (platform) =>
+          R.listHtml([{ ...game, game_pass: [platform] }], card.kind, T, hass, { reminded });
+        remind = {
+          console: single("console"),
+          pc: single("pc"),
+          game: game.title,
+          platforms: R.remindPlatforms(game, card.kind, reminded),
+          loading: block(null),
+          none: block({ listening: listening(false), outdated: false }),
+          some: block({ listening: { ...listening(true), pc: false }, outdated: false }),
+          outdated: block({ listening: listening(false), outdated: true }),
+          all: block({ listening: listening(true), outdated: false }),
+          busy: block(null, { pending: ["pc"], error: "Fehler <b>" }),
+          dialog: R.dialogHtml(game, null, "loading", {
+            kind: card.kind, T, hass, showPlatforms: card.show_platforms, trailers: "none",
+            remind: { reminded, status: null },
+          }),
+        };
+      }
       if (!dialog && games.length && details) {
         const ctx = { kind: card.kind, T, hass, showPlatforms: card.show_platforms, trailers: "hlsjs" };
         dialog = {
@@ -68,5 +107,6 @@ process.stdout.write(
     stub: Card.getStubConfig(hass),
     lists,
     dialog,
+    remind,
   }),
 );

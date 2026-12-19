@@ -2,11 +2,24 @@
 
 from __future__ import annotations
 
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import GamePassCoordinator, PlatformView
+
+# Key of the event entities that fire the news of a platform.
+NEWS_KEY = "game_news"
+
+
+def news_entity_id(hass: HomeAssistant, entry_id: str, platform: str) -> str | None:
+    """The entity id of a platform's news entity, as the user may have renamed it."""
+    return er.async_get(hass).async_get_entity_id(
+        "event", DOMAIN, f"{entry_id}_{platform}_{NEWS_KEY}"
+    )
+
 
 STORE_PAGES = {
     "console": "https://www.xbox.com/xbox-game-pass/games",
