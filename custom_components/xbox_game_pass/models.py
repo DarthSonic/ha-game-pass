@@ -9,7 +9,21 @@ from typing import Any
 
 from homeassistant.util import dt as dt_util
 
-from .const import PASS_IDS, PLATFORM_CONSOLE, PLATFORM_EA_PLAY, PLATFORM_PC, TBA_YEAR
+from .const import (
+    PLATFORM_CONSOLE,
+    PLATFORM_PC,
+    TBA_YEAR,
+    TIER_PC,
+    TIER_ULTIMATE,
+    TIERS,
+)
+from .tiers import (
+    CLOUD_TIERS,
+    PASS_EA_PLAY,
+    TIER_PASS,
+    ULTIMATE_EXIT_PASSES,
+    pass_ids,
+)
 
 # Microsoft's platform names, mapped to short, stable names for attributes.
 _PLATFORM_NAMES = {
@@ -73,51 +87,92 @@ class Game:
         """True for add-ons, season passes and other non-game products."""
         return self.product_type not in (None, "Game")
 
-    def _pass_values(self, platform: str) -> list[PassDates]:
-        return [self.passes[pid] for pid in PASS_IDS.get(platform, ()) if pid in self.passes]
+    def _pass_values(self, platform: str, tier: str) -> list[PassDates]:
+        return [self.passes[pid] for pid in pass_ids(platform, tier) if pid in self.passes]
 
-    def entry_date(self, platform: str) -> datetime | None:
-        """When the product joined (or joins) Game Pass on a platform.
+    def entry_date(self, platform: str, tier: str = TIER_ULTIMATE) -> datetime | None:
+        """When the product joined (or joins) a plan on a platform.
 
-        Only the pass of that platform counts: other passes (Premium) have their own
-        dates, which would make old games look new. The one exception is EA Play: an EA
-        Play game comes to console and PC Game Pass with EA Play, and its console or PC
-        pass then has no date at all, so it takes the EA Play date.
+        Only the passes of that plan and platform count: other passes (Premium) have
+        their own dates, which would make old games look new. With Ultimate the console
+        date of the mobile details comes first, and an EA Play game takes the EA Play
+        date when its console or PC pass has none: it comes to Ultimate with EA Play.
         """
-        if platform == PLATFORM_CONSOLE and self.console_date is not None:
+        ultimate = tier == TIER_ULTIMATE
+        if ultimate and platform == PLATFORM_CONSOLE and self.console_date is not None:
             return self.console_date
-        own = self._pass_values(platform)
+        own = self._pass_values(platform, tier)
         for dates in own:
             if dates.entry is not None:
                 return dates.entry
-        if platform not in (PLATFORM_CONSOLE, PLATFORM_PC) or any(d.entry_tba for d in own):
+        if (
+            tier not in (TIER_ULTIMATE, TIER_PC)
+            or platform not in (PLATFORM_CONSOLE, PLATFORM_PC)
+            or any(d.entry_tba for d in own)
+        ):
             return None
-        for dates in self._pass_values(PLATFORM_EA_PLAY):
-            if dates.entry is not None:
-                return dates.entry
-        return None
+        # Only EA Play lends its date; a PC date would make a console game look old.
+        ea_play = self.passes.get(PASS_EA_PLAY)
+        return ea_play.entry if ea_play is not None else None
 
-    def entry_tba(self, platform: str) -> bool:
+    def entry_tba(self, platform: str, tier: str = TIER_ULTIMATE) -> bool:
         """True when the product is announced for the platform without a date."""
-        values = self._pass_values(platform)
+        values = self._pass_values(platform, tier)
         return bool(values) and all(d.entry_tba and d.entry is None for d in values)
 
-    def exit_date(self, platform: str) -> datetime | None:
-        """When the product leaves Game Pass on a platform, if announced."""
-        for dates in self._pass_values(platform):
+    def exit_date(self, platform: str, tier: str = TIER_ULTIMATE) -> datetime | None:
+        """When the product leaves a plan on a platform, if announced.
+
+        With Ultimate an exit of any of its passes counts, since every pass of a game
+        it holds is part of it. Other plans only count their own pass.
+        """
+        for dates in self._pass_values(platform, tier):
             if dates.exit is not None:
                 return dates.exit
-        exits = [d.exit for d in self.passes.values() if d.exit is not None]
+        if tier != TIER_ULTIMATE:
+            return None
+        exits = [
+            d.exit
+            for pid, d in self.passes.items()
+            if pid in ULTIMATE_EXIT_PASSES and d.exit is not None
+        ]
         return min(exits) if exits else None
+
+    def tiers(self, now: datetime | None = None) -> list[str]:
+        """The plans of the game, in TIERS order; every Game Pass game is in Ultimate.
+
+        A game that can be played now lists the plans that hold it now: a later date
+        of Premium does not put it there yet. An announced game lists the plans it
+        comes to.
+        """
+        now = now or dt_util.utcnow()
+        own = [self.passes[pid] for pid in ULTIMATE_EXIT_PASSES if pid in self.passes]
+        coming = bool(own) and not any(d.entry is not None and d.entry <= now for d in own)
+        result = [TIER_ULTIMATE]
+        for tier in TIERS:
+            dates = self.passes.get(TIER_PASS[tier])
+            if tier == TIER_ULTIMATE or dates is None:
+                continue
+            if dates.exit is not None and dates.exit <= now:
+                continue
+            started = dates.entry is not None and dates.entry <= now
+            announced = not started and (dates.entry is not None or dates.entry_tba)
+            if started or (coming and announced):
+                result.append(tier)
+        return result
+
+    def has_cloud(self, tier: str = TIER_ULTIMATE) -> bool:
+        """True when the game streams from the cloud with a plan."""
+        return self.cloud and tier in CLOUD_TIERS
 
     def store_url(self, language: str) -> str:
         """Link to the product page on xbox.com."""
         slug = _SLUG_RE.sub("-", self.title.lower()).strip("-") or "game"
         return f"https://www.xbox.com/{language.lower()}/games/store/{slug}/{self.id}"
 
-    def is_day_one(self, platform: str) -> bool:
-        """True when the game joins Game Pass on its release day."""
-        entry = self.entry_date(platform)
+    def is_day_one(self, platform: str, tier: str = TIER_ULTIMATE) -> bool:
+        """True when the game joins a plan on its release day."""
+        entry = self.entry_date(platform, tier)
         if entry is None or self.release_date is None:
             return False
         return abs(entry - self.release_date) <= timedelta(days=2)
@@ -131,6 +186,7 @@ class Game:
         tba: bool = False,
         day_one: bool = False,
         game_pass: list[str] | None = None,
+        tier: str = TIER_ULTIMATE,
     ) -> dict[str, Any]:
         """Compact dictionary for entity attributes and event data."""
         data: dict[str, Any] = {
@@ -155,7 +211,9 @@ class Game:
                 "rating": self.rating,
                 "rating_count": self.rating_count,
                 "platforms": self.platforms,
-                "cloud": self.cloud,
+                # Whether it streams with the plan of the entry; PC Game Pass has no cloud.
+                "cloud": self.has_cloud(tier),
+                "tiers": self.tiers(),
                 "size_gb": round(self.size_bytes / 1024**3, 1) if self.size_bytes else None,
                 "price": self.price,
                 "price_formatted": self.price_formatted,
@@ -366,8 +424,7 @@ def parse_game(
         price_formatted=price.get("formattedValue") or None,
         currency=price.get("currencyCode") or None,
         sale_price=sale.get("value") if isinstance(sale.get("value"), (int, float)) else None,
-        ea_play=bool(mobile.get("IsEAPlay"))
-        or any(pid in passes for pid in PASS_IDS[PLATFORM_EA_PLAY]),
+        ea_play=bool(mobile.get("IsEAPlay")) or PASS_EA_PLAY in passes,
         age_rating=content_rating.get("RatingValue") or None,
         xbox_title_id=remote.get("XboxTitleId") or mobile.get("XboxTitleId") or None,
         console_date=None if console_tba else console_date,

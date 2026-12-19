@@ -9,16 +9,14 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from custom_components.xbox_game_pass.const import SIGL_IDS
-
-from .conftest import FakeCatalog
+from .conftest import FakeCatalog, sigl
 from .test_init import entity_id, refresh, setup, state
 
 # Announced for console and PC, same product id, on 2027-01-07.
 ARMATUS = "9NQPJ4M6SMDF"
 # A game of the "recently added" lists, not announced.
 NEW_GAME = "9NJL0P4CT2NZ"
-EA_CATALOG = SIGL_IDS["ea_play"]["catalog"]
+EA_CATALOG = sigl("ea_play", "catalog")
 
 
 class Client:
@@ -56,8 +54,8 @@ async def client_for(hass: HomeAssistant, hass_ws_client: WebSocketGenerator) ->
 
 def arrive(catalog: FakeCatalog, platform: str, game_id: str) -> None:
     """The game moves from the announced to the recently added games of a platform."""
-    coming = SIGL_IDS[platform]["coming"]
-    new = SIGL_IDS[platform]["new"]
+    coming = sigl(platform, "coming")
+    new = sigl(platform, "new")
     catalog.set_ids(coming, [gid for gid in catalog.ids(coming) if gid != game_id])
     catalog.set_ids(new, [game_id, *catalog.ids(new)])
 
@@ -154,7 +152,7 @@ async def test_game_listed_before_its_date_waits(
     freezer,
 ) -> None:
     """In the catalog ahead of its date, the reminder waits for the date."""
-    console_catalog = SIGL_IDS["console"]["catalog"]
+    console_catalog = sigl("console", "catalog")
     assert ARMATUS in catalog.ids(console_catalog)  # as in the captured lists
     await setup(hass, entry)
     client = await client_for(hass, hass_ws_client)
@@ -247,7 +245,7 @@ async def test_reminder_of_a_game_that_is_no_longer_announced(
     client = await client_for(hass, hass_ws_client)
     assert (await client.remind(ARMATUS, "console"))["success"]
     for platform in ("console", "pc"):
-        coming = SIGL_IDS[platform]["coming"]
+        coming = sigl(platform, "coming")
         catalog.set_ids(coming, [gid for gid in catalog.ids(coming) if gid != ARMATUS])
     await refresh(hass, entry)
     await reload(hass, entry)

@@ -32,23 +32,37 @@ from .const import (
     CONF_MARKET,
     CONF_PLATFORMS,
     CONF_SCAN_INTERVAL,
+    CONF_TIER,
     CONF_WINDOW_WEEKS,
     DEFAULT_CATALOG_DETAILS,
     DEFAULT_INCLUDE_DLC,
-    DEFAULT_PLATFORMS,
     DEFAULT_SCAN_INTERVAL_HOURS,
+    DEFAULT_TIER,
     DEFAULT_WINDOW_WEEKS,
     DOMAIN,
     GAME_PASS_MARKETS,
-    LIST_CATALOG,
     MAX_SCAN_INTERVAL_HOURS,
     MAX_WINDOW_WEEKS,
     MIN_SCAN_INTERVAL_HOURS,
     MIN_WINDOW_WEEKS,
-    PLATFORM_CONSOLE,
-    SIGL_IDS,
-    SOURCE_PLATFORMS,
+    TIERS,
 )
+from .tiers import CATALOG_CHECK, TIER_PLATFORMS, tier_platforms
+
+
+def _tier_selector() -> SelectSelector:
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=list(TIERS), mode=SelectSelectorMode.LIST, translation_key="tier"
+        )
+    )
+
+
+def _default_platforms(tier: str, selected: list[str] | None = None) -> list[str]:
+    """The chosen platforms the plan includes, else all of the plan's platforms."""
+    if selected and (kept := tier_platforms(tier, selected)):
+        return kept
+    return list(TIER_PLATFORMS[tier])
 
 
 class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -65,9 +79,10 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
             locale = market_language(market, language)
             await self.async_set_unique_id(f"{market}_{locale}".lower())
             self._abort_if_unique_id_configured()
+            tier = user_input.get(CONF_TIER, DEFAULT_TIER)
             client = GamePassClient(async_get_clientsession(self.hass), market, language)
             try:
-                catalog = await client.async_get_list(SIGL_IDS[PLATFORM_CONSOLE][LIST_CATALOG])
+                catalog = await client.async_get_list(CATALOG_CHECK)
             except GamePassError:
                 errors["base"] = "cannot_connect"
             else:
@@ -78,7 +93,8 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
                         title=f"Xbox Game Pass {market}",
                         data={CONF_MARKET: market, CONF_LANGUAGE: locale},
                         options={
-                            CONF_PLATFORMS: DEFAULT_PLATFORMS,
+                            CONF_TIER: tier,
+                            CONF_PLATFORMS: _default_platforms(tier),
                             CONF_WINDOW_WEEKS: DEFAULT_WINDOW_WEEKS,
                             CONF_INCLUDE_DLC: DEFAULT_INCLUDE_DLC,
                             CONF_SCAN_INTERVAL: DEFAULT_SCAN_INTERVAL_HOURS,
@@ -98,6 +114,7 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
                     )
                 ),
                 probatio.Required(CONF_LANGUAGE, default=language): TextSelector(),
+                probatio.Required(CONF_TIER, default=DEFAULT_TIER): _tier_selector(),
             }
         )
         if user_input is not None:
@@ -112,20 +129,41 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class GamePassOptionsFlow(OptionsFlowWithReload):
-    """Platforms, time window and update interval."""
+    """The plan first, then its platforms, the time window and the update interval."""
+
+    _tier: str = DEFAULT_TIER
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Show the options."""
-        errors: dict[str, str] = {}
+        """Ask for the plan, which decides the platforms on offer."""
         if user_input is not None:
-            if not user_input.get(CONF_PLATFORMS):
+            tier = user_input.get(CONF_TIER, DEFAULT_TIER)
+            self._tier = tier if tier in TIERS else DEFAULT_TIER
+            return await self.async_step_settings()
+        tier = self.config_entry.options.get(CONF_TIER, DEFAULT_TIER)
+        schema = probatio.Schema(
+            {
+                probatio.Required(
+                    CONF_TIER, default=tier if tier in TIERS else DEFAULT_TIER
+                ): _tier_selector()
+            }
+        )
+        return self.async_show_form(step_id="init", data_schema=schema)
+
+    async def async_step_settings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show the options of the chosen plan."""
+        errors: dict[str, str] = {}
+        tier = self._tier
+        if user_input is not None:
+            platforms = tier_platforms(tier, user_input.get(CONF_PLATFORMS) or [])
+            if not platforms:
                 errors[CONF_PLATFORMS] = "no_platform"
             else:
                 return self.async_create_entry(
                     data={
-                        CONF_PLATFORMS: [
-                            p for p in SOURCE_PLATFORMS if p in user_input[CONF_PLATFORMS]
-                        ],
+                        CONF_TIER: tier,
+                        CONF_PLATFORMS: platforms,
                         CONF_WINDOW_WEEKS: int(user_input[CONF_WINDOW_WEEKS]),
                         CONF_INCLUDE_DLC: bool(user_input[CONF_INCLUDE_DLC]),
                         CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
@@ -137,10 +175,11 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
         schema = probatio.Schema(
             {
                 probatio.Required(
-                    CONF_PLATFORMS, default=options.get(CONF_PLATFORMS, DEFAULT_PLATFORMS)
+                    CONF_PLATFORMS,
+                    default=_default_platforms(tier, options.get(CONF_PLATFORMS)),
                 ): SelectSelector(
                     SelectSelectorConfig(
-                        options=list(SOURCE_PLATFORMS),
+                        options=list(TIER_PLATFORMS[tier]),
                         multiple=True,
                         mode=SelectSelectorMode.LIST,
                         translation_key="platforms",
@@ -177,4 +216,4 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
                 ): BooleanSelector(),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="settings", data_schema=schema, errors=errors)

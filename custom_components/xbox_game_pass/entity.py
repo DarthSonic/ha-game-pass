@@ -25,6 +25,7 @@ STORE_PAGES = {
     "console": "https://www.xbox.com/xbox-game-pass/games",
     "pc": "https://www.xbox.com/xbox-game-pass/games/pc",
     "ea_play": "https://www.xbox.com/xbox-game-pass/ea-play",
+    "ubisoft": "https://www.xbox.com/xbox-game-pass/games#ubisoftclassics",
     "all": "https://www.xbox.com/xbox-game-pass",
 }
 

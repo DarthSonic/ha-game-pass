@@ -6,14 +6,13 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from custom_components.xbox_game_pass.const import SIGL_IDS
 from custom_components.xbox_game_pass.models import (
     FULL_DESCRIPTION_MAX,
     SCREENSHOTS_MAX,
     parse_media,
 )
 
-from .conftest import FakeCatalog
+from .conftest import FakeCatalog, sigl
 from .test_init import refresh, setup
 
 SHOT = "//store-images.s-microsoft.com/image/apps.1.shot"
@@ -77,7 +76,7 @@ async def test_game_details_websocket(
         },
     )
     await setup(hass, entry)
-    coming = SIGL_IDS["console"]["coming"]
+    coming = sigl("console", "coming")
     catalog.set_ids(coming, [*catalog.ids(coming), "9TESTDETAIL1"])
     await refresh(hass, entry)
 
@@ -129,7 +128,7 @@ async def test_game_details_without_answer(
         ProductTitle="Short Game",
         remote={"ProductDescriptionShort": "The short text."},
     )
-    coming = SIGL_IDS["console"]["coming"]
+    coming = sigl("console", "coming")
     catalog.set_ids(coming, [*catalog.ids(coming), "9TESTDETAIL2"])
     await setup(hass, entry)
     catalog.fail_products = True

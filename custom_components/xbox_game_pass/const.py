@@ -14,16 +14,32 @@ CONF_WINDOW_WEEKS: Final = "window_weeks"
 CONF_INCLUDE_DLC: Final = "include_dlc"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_CATALOG_DETAILS: Final = "catalog_details"
+CONF_TIER: Final = "tier"
 
 PLATFORM_CONSOLE: Final = "console"
 PLATFORM_PC: Final = "pc"
 PLATFORM_EA_PLAY: Final = "ea_play"
+PLATFORM_UBISOFT: Final = "ubisoft"
 PLATFORM_ALL: Final = "all"
 
 # The platforms that have their own catalog at Microsoft, in display order.
-SOURCE_PLATFORMS: Final = (PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY)
+SOURCE_PLATFORMS: Final = (PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY, PLATFORM_UBISOFT)
 
-DEFAULT_PLATFORMS: Final = list(SOURCE_PLATFORMS)
+# For entries without stored platforms. New entries get all platforms of their plan;
+# Ubisoft+ Classics came in 0.3 and is not added to older entries on its own, so they
+# get no news of it out of the blue.
+DEFAULT_PLATFORMS: Final = [PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY]
+
+# Game Pass plans. Ultimate holds everything; it is the default and what 0.2 showed.
+TIER_ULTIMATE: Final = "ultimate"
+TIER_PC: Final = "pc_game_pass"
+TIER_PREMIUM: Final = "premium"
+TIER_ESSENTIAL: Final = "essential"
+TIERS: Final = (TIER_ULTIMATE, TIER_PC, TIER_PREMIUM, TIER_ESSENTIAL)
+DEFAULT_TIER: Final = TIER_ULTIMATE
+
+# Key of the switch that limits the recommendations to cloud games.
+CLOUD_FILTER_KEY: Final = "cloud_filter"
 DEFAULT_WINDOW_WEEKS: Final = 4
 DEFAULT_INCLUDE_DLC: Final = False
 DEFAULT_SCAN_INTERVAL_HOURS: Final = 6
@@ -47,37 +63,7 @@ LIST_COMING: Final = "coming"
 LIST_LEAVING: Final = "leaving"
 LIST_POPULAR: Final = "popular"
 
-# Game Pass catalog lists ("sigls"), as the Xbox apps and xbox.com use them.
-# They are not documented by Microsoft. The ids were verified on 2026-12-18.
-SIGL_IDS: Final[dict[str, dict[str, str]]] = {
-    PLATFORM_CONSOLE: {
-        LIST_CATALOG: "f6f1f99f-9b49-4ccd-b3bf-4d9767a77f5e",
-        LIST_NEW: "f13cf6b4-57e6-4459-89df-6aec18cf0538",
-        LIST_COMING: "095bda36-f5cd-43f2-9ee1-0a72f371fb96",
-        LIST_LEAVING: "393f05bf-e596-4ef6-9487-6d4fa0eab987",
-        LIST_POPULAR: "eab7757c-ff70-45af-bfa6-79d3cfb2bf81",
-    },
-    PLATFORM_PC: {
-        LIST_CATALOG: "fdd9e2a7-0fee-49f6-ad69-4354098401ff",
-        LIST_NEW: "163cdff5-442e-4957-97f5-1050a3546511",
-        LIST_COMING: "4165f752-d702-49c8-886b-fb57936f6bae",
-        LIST_LEAVING: "cc7fc951-d00f-410e-9e02-5e4628e04163",
-        LIST_POPULAR: "a884932a-f02b-40c8-a903-a008c23b1df1",
-    },
-    PLATFORM_EA_PLAY: {
-        LIST_CATALOG: "b8900d09-a491-44cc-916e-32b5acae621b",
-    },
-}
-
-# Pass product ids in the per-pass entry and exit dates of a product. Checked against
-# ConsoleComingSoonDate (console) and PCComingSoonDate (PC) of the same products, and
-# for EA Play against all products of the EA Play list. Other ids (Premium and PC
-# variants) also occur; they are not needed here.
-PASS_IDS: Final[dict[str, tuple[str, ...]]] = {
-    PLATFORM_CONSOLE: ("CFQ7TTC0K6L8",),
-    PLATFORM_PC: ("CFQ7TTC0KGQ8",),
-    PLATFORM_EA_PLAY: ("CFQ7TTC0K5DH",),
-}
+# The game lists of each plan and the passes whose dates count are in tiers.py.
 
 # Microsoft uses 9998-12-30 for "coming, date not announced yet".
 TBA_YEAR: Final = 9000

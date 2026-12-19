@@ -14,12 +14,14 @@ from homeassistant.const import Platform
 from homeassistant.core import Event, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
-from .const import DOMAIN, STRATEGY_FILE, STRATEGY_URL
+from .const import CLOUD_FILTER_KEY, DOMAIN, PLATFORM_ALL, STRATEGY_FILE, STRATEGY_URL
 from .coordinator import STORE_VERSION, GamePassCoordinator
 from .notifications import async_check_blueprints
 from .websocket import async_register_websocket_commands
@@ -32,6 +34,7 @@ PLATFORMS = [
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,
+    Platform.SWITCH,
 ]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -82,8 +85,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: GamePassConfigEntry) -> 
     await coordinator.async_load()
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
+    _async_remove_stale(hass, entry, coordinator)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
+
+
+def _async_remove_stale(
+    hass: HomeAssistant, entry: GamePassConfigEntry, coordinator: GamePassCoordinator
+) -> None:
+    """Remove the devices of platforms that are no longer chosen or in the plan.
+
+    Their entities would otherwise stay as unavailable, for example the console after
+    a change to PC Game Pass; the cloud filter goes with a plan without cloud gaming.
+    """
+    devices = dr.async_get(hass)
+    wanted = {(DOMAIN, f"{entry.entry_id}_{p}") for p in coordinator.view_platforms}
+    for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
+        if not device.identifiers & wanted:
+            devices.async_remove_device(device.id)
+    if not coordinator.has_cloud:
+        entities = er.async_get(hass)
+        unique_id = f"{entry.entry_id}_{PLATFORM_ALL}_{CLOUD_FILTER_KEY}"
+        if entity_id := entities.async_get_entity_id("switch", DOMAIN, unique_id):
+            entities.async_remove(entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: GamePassConfigEntry) -> bool:

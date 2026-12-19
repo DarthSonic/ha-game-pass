@@ -17,7 +17,8 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.template import Template
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from .conftest import FakeCatalog
+from .conftest import FakeCatalog, make_entry
+from .test_init import entity_id as find_entity
 from .test_init import setup
 from .test_reminders import ARMATUS
 
@@ -239,6 +240,11 @@ async def test_dashboard_renders(
     assert result["stub"]["entity"].endswith("new_games")
     assert "overall" in result["stub"]["entity"]  # the combined device is preferred
 
+    # Ultimate has cloud gaming: the filters have the switch, with a toggle.
+    switch = find_entity(hass, entry, "switch", "all", "cloud_filter")
+    cloud = [c for c in cards(dashboard) if c.get("entity") == switch]
+    assert [c["features"] for c in cloud] == [[{"type": "toggle"}]]
+
 
 async def test_game_dialog(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
@@ -266,6 +272,7 @@ async def test_game_dialog(
     assert "id Software" in done and "Bethesda Softworks" in done
     assert 'href="https://www.xbox.com/de-de/games/store/test/9TEST"' in done
     assert f'<h2 id="xgp-title">{dialog["game"]}</h2>' in done
+    assert "<dt>In den Abos</dt><dd>Ultimate" in done
 
     assert "Details werden geladen" in dialog["loading"]
     failed = dialog["failed"]
@@ -324,6 +331,30 @@ async def test_dashboard_in_english_without_xbox(
     assert game_cards and all(card.get("layout") == "grid" for card in game_cards)
     text = "\n".join(item["html"] for item in result["lists"])
     assert "14 days left" in text
+
+
+async def test_dashboard_of_other_plans(
+    hass: HomeAssistant, catalog: FakeCatalog, tmp_path: Path
+) -> None:
+    """Ubisoft+ Classics gets its own section; PC Game Pass has no cloud filter."""
+    entry = make_entry(platforms=["console", "pc", "ea_play", "ubisoft"])
+    await setup(hass, entry)
+    dashboard = generate(hass, tmp_path)["dashboard"]
+    headings = [c["heading"] for c in cards(dashboard) if c["type"] == "heading"]
+    assert "Neu: Ubisoft+ Classics" in headings
+    tiles = [c.get("name") for c in cards(dashboard) if c["type"] == "tile"]
+    assert "Ubisoft+ Classics" in tiles
+    await hass.config_entries.async_unload(entry.entry_id)
+
+    pc = make_entry(tier="pc_game_pass", platforms=["pc", "ea_play"])
+    pc.add_to_hass(hass)
+    await hass.config_entries.async_setup(pc.entry_id)
+    await hass.async_block_till_done()
+    dashboard = generate(hass, tmp_path, config={"entry_id": pc.entry_id})["dashboard"]
+    entities = [str(c.get("entity", "")) for c in cards(dashboard)]
+    assert not [e for e in entities if "cloud" in e]
+    headings = [c["heading"] for c in cards(dashboard) if c["type"] == "heading"]
+    assert "Neu: Konsole" not in headings and "Neu: PC" in headings
 
 
 async def test_dashboard_before_setup(hass: HomeAssistant, tmp_path: Path) -> None:

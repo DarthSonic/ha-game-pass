@@ -33,11 +33,13 @@ from .const import (
     CONF_MARKET,
     CONF_PLATFORMS,
     CONF_SCAN_INTERVAL,
+    CONF_TIER,
     CONF_WINDOW_WEEKS,
     DEFAULT_CATALOG_DETAILS,
     DEFAULT_INCLUDE_DLC,
     DEFAULT_PLATFORMS,
     DEFAULT_SCAN_INTERVAL_HOURS,
+    DEFAULT_TIER,
     DEFAULT_WINDOW_WEEKS,
     DETAILS_MAX_AGE,
     DOMAIN,
@@ -52,18 +54,28 @@ from .const import (
     LIST_NEW,
     LIST_POPULAR,
     PLATFORM_ALL,
-    PLATFORM_EA_PLAY,
     PRECISE_REFRESH_DELAY,
-    SIGL_IDS,
     SOURCE_PLATFORMS,
+    TIER_ULTIMATE,
+    TIERS,
 )
 from .models import Game, GameMedia, image_url, parse_game, parse_media
+from .tiers import (
+    CLOUD_TIERS,
+    DATED_PLATFORMS,
+    LISTS_VERSION,
+    NARROWED_TIERS,
+    TIER_PLATFORMS,
+    Sigl,
+    tier_lists,
+    tier_platforms,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 STORE_VERSION = 1
-# EA Play has no "leaving soon" list; an exit date this close counts as leaving.
-EA_LEAVING_HORIZON = timedelta(days=45)
+# Without a list of leaving games, an exit date this close counts as leaving.
+LEAVING_HORIZON = timedelta(days=45)
 # A coming game stays "coming" for a short while after its date, until Microsoft
 # moves it to the "recently added" list.
 COMING_GRACE = timedelta(hours=12)
@@ -131,8 +143,8 @@ class Entry:
     day_one: bool = False
     game_pass: list[str] = field(default_factory=list)
 
-    def as_attribute(self, locale: str) -> dict[str, Any]:
-        """Attribute dictionary of this entry."""
+    def as_attribute(self, locale: str, tier: str = TIER_ULTIMATE) -> dict[str, Any]:
+        """Attribute dictionary of this entry, for the plan of the entry."""
         return self.game.as_attribute(
             locale,
             date=self.date,
@@ -140,6 +152,7 @@ class Entry:
             tba=self.tba,
             day_one=self.day_one,
             game_pass=self.game_pass,
+            tier=tier,
         )
 
 
@@ -197,8 +210,15 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             async_get_clientsession(hass), entry.data[CONF_MARKET], entry.data[CONF_LANGUAGE]
         )
         self.locale = self.client.locale
+        tier = options.get(CONF_TIER, DEFAULT_TIER)
+        self.tier: str = tier if tier in TIERS else DEFAULT_TIER
         selected = options.get(CONF_PLATFORMS, DEFAULT_PLATFORMS)
-        self.platforms: list[str] = [p for p in SOURCE_PLATFORMS if p in selected]
+        # The options flow only saves platforms of the plan; the fallback is for a plan
+        # changed by hand in the stored options.
+        self.platforms: list[str] = tier_platforms(self.tier, selected) or list(
+            TIER_PLATFORMS[self.tier]
+        )
+        self.lists: dict[str, dict[str, Sigl]] = tier_lists(self.tier, self.platforms)
         self.window_weeks: int = int(options.get(CONF_WINDOW_WEEKS, DEFAULT_WINDOW_WEEKS))
         self.include_dlc: bool = options.get(CONF_INCLUDE_DLC, DEFAULT_INCLUDE_DLC)
         self.catalog_details: bool = options.get(CONF_CATALOG_DETAILS, DEFAULT_CATALOG_DETAILS)
@@ -206,6 +226,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             "genre": FILTER_ALL,
             "platform": FILTER_ALL,
             "min_rating": 0.0,
+            "cloud_only": False,
         }
 
         self._store: Store[dict[str, Any]] = Store(
@@ -228,6 +249,11 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
     def view_platforms(self) -> list[str]:
         """The platforms that get entities: the selected ones, plus all together."""
         return [*self.platforms, PLATFORM_ALL]
+
+    @property
+    def has_cloud(self) -> bool:
+        """True when the plan includes streaming from the cloud."""
+        return self.tier in CLOUD_TIERS
 
     # --- storage --------------------------------------------------------------
 
@@ -252,12 +278,14 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
                 continue
             self._reminders[(reminder.game_id, reminder.platform)] = reminder
         if stored.get("signature") != self._signature():
-            # Other platforms, window or DLC setting: what is "known" changed meaning.
-            # Learn the lists again without announcing them.
+            # Other plan, lists, platforms, window or DLC setting: what is "known"
+            # changed meaning. Learn the lists again without announcing them; lists of
+            # another plan are no fallback either.
             self._known = {}
+            self._lists = {}
 
     def _signature(self) -> list[Any]:
-        return [self.platforms, self.window_weeks, self.include_dlc]
+        return [LISTS_VERSION, self.tier, self.platforms, self.window_weeks, self.include_dlc]
 
     @callback
     def _data_to_save(self) -> dict[str, Any]:
@@ -305,12 +333,16 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         entries: list[Entry],
         extra: dict[str, Any] | None = None,
     ) -> None:
-        games = [entry.as_attribute(self.locale) for entry in entries]
+        games = [self.attributes(entry) for entry in entries]
         listener = self._listeners_by_platform.get(platform)
         if listener is None:
             self._pending[platform].append((event_type, games, extra or {}))
         else:
             listener(event_type, games, extra or {})
+
+    def attributes(self, entry: Entry) -> dict[str, Any]:
+        """Attribute dictionary of an entry, for this entry's language and plan."""
+        return entry.as_attribute(self.locale, self.tier)
 
     # --- update ---------------------------------------------------------------
 
@@ -322,7 +354,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         catalog_only: set[str] = set()
         for platform in self.platforms:
             for kind, ids in lists.get(platform, {}).items():
-                if kind == LIST_CATALOG and platform != PLATFORM_EA_PLAY:
+                # A dated view (EA Play, Ubisoft+) is built from its catalog's dates.
+                if kind == LIST_CATALOG and platform not in DATED_PLATFORMS:
                     catalog_only.update(ids)
                 else:
                     priority.extend(ids)
@@ -337,7 +370,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             await self.async_save()
         self._store.async_delay_save(self._data_to_save, 15)
         self._schedule_precise_refresh(data)
-        if self.catalog_details:
+        # Premium and Essential find their leaving games in the catalog's dates.
+        if self.catalog_details or self.tier in NARROWED_TIERS:
             self._start_catalog_task(catalog_only - set(priority))
         return data
 
@@ -345,12 +379,12 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         self,
     ) -> tuple[dict[str, dict[str, list[str]]], set[tuple[str, str]]]:
         requests = [
-            (platform, kind, sigl_id)
+            (platform, kind, sigl)
             for platform in self.platforms
-            for kind, sigl_id in SIGL_IDS[platform].items()
+            for kind, sigl in self.lists.get(platform, {}).items()
         ]
         results = await asyncio.gather(
-            *(self.client.async_get_list(sigl_id) for _, _, sigl_id in requests),
+            *(self.client.async_get_list(sigl) for _, _, sigl in requests),
             return_exceptions=True,
         )
         lists: dict[str, dict[str, list[str]]] = defaultdict(dict)
@@ -418,8 +452,9 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
 
     async def _async_fetch_catalog(self, ids: list[str]) -> None:
         for start in range(0, len(ids), CATALOG_CHUNK):
+            if start:
+                await asyncio.sleep(1)  # a pause between the chunks, for Microsoft
             await self._async_fetch_details(ids[start : start + CATALOG_CHUNK])
-            await asyncio.sleep(1)
         if self.data is not None:
             self.data = self._build()
             self.async_update_listeners()
@@ -474,8 +509,8 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         window_start = now - timedelta(weeks=self.window_weeks)
         views: dict[str, PlatformView] = {}
         for platform in self.platforms:
-            if platform == PLATFORM_EA_PLAY:
-                views[platform] = self._build_ea(now, window_start)
+            if platform in DATED_PLATFORMS:
+                views[platform] = self._build_dated(platform, now, window_start)
             else:
                 views[platform] = self._build_platform(platform, now, window_start)
         views[PLATFORM_ALL] = self._build_all(views)
@@ -489,61 +524,91 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         return GamePassData(views, dict(self._games), genres, currency, now)
 
     def _build_platform(self, platform: str, now: datetime, window_start: datetime) -> PlatformView:
-        view = PlatformView(platform, catalog_ids=list(self._ids(platform, LIST_CATALOG)))
+        tier = self.tier
+        catalog = self._ids(platform, LIST_CATALOG)
+        view = PlatformView(platform, catalog_ids=list(catalog))
         for game in self._games_of(self._ids(platform, LIST_NEW)):
-            date = game.entry_date(platform)
+            date = game.entry_date(platform, tier)
             if date is not None and (date < window_start or date > now):
                 continue
             view.new.append(Entry(game, date=date, game_pass=[platform]))
         view.new.sort(key=_sort_key_desc)
 
         for game in self._games_of(self._ids(platform, LIST_COMING)):
-            date = game.entry_date(platform)
+            date = game.entry_date(platform, tier)
             if date is not None and date < now - COMING_GRACE:
                 continue
             view.coming.append(
                 Entry(
                     game,
                     date=date,
-                    tba=date is None and game.entry_tba(platform),
-                    day_one=game.is_day_one(platform),
+                    tba=date is None and game.entry_tba(platform, tier),
+                    day_one=game.is_day_one(platform, tier),
                     game_pass=[platform],
                 )
             )
         view.coming.sort(key=lambda e: _sort_key_asc(e.date, e.tba))
 
+        narrowed = tier in NARROWED_TIERS
+        in_catalog = set(catalog)
+        leaving: dict[str, Entry] = {}
         for game in self._games_of(self._ids(platform, LIST_LEAVING)):
-            exit_date = game.exit_date(platform)
+            if narrowed and game.id not in in_catalog:
+                continue
+            exit_date = game.exit_date(platform, tier)
+            if exit_date is None and narrowed:
+                # Leaves Ultimate, and with it every plan.
+                exit_date = game.exit_date(platform)
             if exit_date is not None and exit_date < now:
                 continue
-            view.leaving.append(
-                Entry(game, date=game.entry_date(platform), exit=exit_date, game_pass=[platform])
+            leaving[game.id] = Entry(
+                game, date=game.entry_date(platform, tier), exit=exit_date, game_pass=[platform]
             )
-        view.leaving.sort(key=lambda e: _sort_key_asc(e.exit))
+        if narrowed:
+            # Games that leave the plan but stay in Ultimate are in no list.
+            for game in self._games_of(catalog):
+                exit_date = game.exit_date(platform, tier)
+                if game.id in leaving or exit_date is None:
+                    continue
+                if now <= exit_date <= now + LEAVING_HORIZON:
+                    leaving[game.id] = Entry(
+                        game,
+                        date=game.entry_date(platform, tier),
+                        exit=exit_date,
+                        game_pass=[platform],
+                    )
+        view.leaving = sorted(leaving.values(), key=lambda e: _sort_key_asc(e.exit))
 
         for game in self._games_of(self._ids(platform, LIST_POPULAR)):
-            view.popular.append(Entry(game, date=game.entry_date(platform), game_pass=[platform]))
+            if narrowed and game.id not in in_catalog:
+                continue
+            view.popular.append(
+                Entry(game, date=game.entry_date(platform, tier), game_pass=[platform])
+            )
         return view
 
-    def _build_ea(self, now: datetime, window_start: datetime) -> PlatformView:
-        platform = PLATFORM_EA_PLAY
+    def _build_dated(self, platform: str, now: datetime, window_start: datetime) -> PlatformView:
+        """A view of EA Play or Ubisoft+ Classics, from the dates of its catalog."""
+        tier = self.tier
         view = PlatformView(platform, catalog_ids=list(self._ids(platform, LIST_CATALOG)))
         for game in self._games_of(view.catalog_ids):
-            date = game.entry_date(platform)
-            exit_date = game.exit_date(platform)
+            date = game.entry_date(platform, tier)
+            exit_date = game.exit_date(platform, tier)
             if date is not None and window_start <= date <= now:
                 view.new.append(Entry(game, date=date, game_pass=[platform]))
-            elif (date is not None and date > now) or (date is None and game.entry_tba(platform)):
+            elif (date is not None and date > now) or (
+                date is None and game.entry_tba(platform, tier)
+            ):
                 view.coming.append(
                     Entry(
                         game,
                         date=date,
                         tba=date is None,
-                        day_one=game.is_day_one(platform),
+                        day_one=game.is_day_one(platform, tier),
                         game_pass=[platform],
                     )
                 )
-            if exit_date is not None and now <= exit_date <= now + EA_LEAVING_HORIZON:
+            if exit_date is not None and now <= exit_date <= now + LEAVING_HORIZON:
                 view.leaving.append(Entry(game, date=date, exit=exit_date, game_pass=[platform]))
         view.new.sort(key=_sort_key_desc)
         view.coming.sort(key=lambda e: _sort_key_asc(e.date, e.tba))
@@ -594,15 +659,22 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         """All ids of the lists behind one view list, with or without details."""
         if platform == PLATFORM_ALL:
             return {gid for p in self.platforms for gid in self._raw_ids(p, kind)}
-        if platform == PLATFORM_EA_PLAY:
+        if platform in DATED_PLATFORMS:
             return set(self._ids(platform, LIST_CATALOG))
-        return set(self._ids(platform, kind))
+        ids = set(self._ids(platform, kind))
+        if kind == LIST_LEAVING and self.tier in NARROWED_TIERS:
+            # Found from the dates of the catalog too; while their details are still
+            # loading, its games must not count as new departures later.
+            ids |= set(self._ids(platform, LIST_CATALOG))
+        return ids
 
     def _is_fresh(self, platform: str, kind: str, fresh: set[tuple[str, str]]) -> bool:
         if platform == PLATFORM_ALL:
             return all(self._is_fresh(p, kind, fresh) for p in self.platforms)
-        if platform == PLATFORM_EA_PLAY:
+        if platform in DATED_PLATFORMS:
             return (platform, LIST_CATALOG) in fresh
+        if kind == LIST_LEAVING and self.tier in NARROWED_TIERS:
+            return (platform, kind) in fresh and (platform, LIST_CATALOG) in fresh
         return (platform, kind) in fresh
 
     @callback
@@ -691,18 +763,19 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         On console and PC a game in the "recently added" list has arrived. One in the
         catalog has arrived unless its date is still ahead: Microsoft lists announced
         games separately, but a game listed early must not be reported early. EA Play
-        has only its catalog, which also holds announced games; there the date decides.
+        and Ubisoft+ Classics have only a catalog, which also holds announced games;
+        there the date decides.
         """
         game = self._games.get(game_id)
         if game is None:
             return False
-        date = game.entry_date(platform)
-        if platform == PLATFORM_EA_PLAY:
+        date = game.entry_date(platform, self.tier)
+        if platform in DATED_PLATFORMS:
             if game_id not in self._ids(platform, LIST_CATALOG):
                 return False
             if date is not None:
                 return date <= now
-            return not game.entry_tba(platform)
+            return not game.entry_tba(platform, self.tier)
         if game_id in self._ids(platform, LIST_NEW):
             return True
         return game_id in self._ids(platform, LIST_CATALOG) and (date is None or date <= now)
@@ -724,7 +797,11 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             for reminder in reminders:
                 game = self._games[reminder.game_id]
                 entries.append(
-                    Entry(game, date=game.entry_date(platform) or now, game_pass=[platform])
+                    Entry(
+                        game,
+                        date=game.entry_date(platform, self.tier) or now,
+                        game_pass=[platform],
+                    )
                 )
                 del self._reminders[(reminder.game_id, platform)]
             # On the platform's entity and on the one of all platforms, like other
@@ -744,6 +821,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         platform = self.filters.get("platform", FILTER_ALL)
         genre = self.filters.get("genre", FILTER_ALL)
         min_rating = float(self.filters.get("min_rating") or 0)
+        cloud_only = bool(self.filters.get("cloud_only")) and self.has_cloud
         if platform != FILTER_ALL and platform in data.views:
             platforms = [platform]
         else:
@@ -755,9 +833,13 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
                     continue
                 if min_rating > 0 and (game.rating is None or game.rating < min_rating):
                     continue
+                if cloud_only and not game.has_cloud(self.tier):
+                    continue
                 entry = matches.get(game.id)
                 if entry is None:
-                    matches[game.id] = Entry(game, date=game.entry_date(plat), game_pass=[plat])
+                    matches[game.id] = Entry(
+                        game, date=game.entry_date(plat, self.tier), game_pass=[plat]
+                    )
                 elif plat not in entry.game_pass:
                     entry.game_pass.append(plat)
         ordered = sorted(
@@ -818,7 +900,11 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         """Counts for the diagnostics download."""
         return {
             "locale": self.locale,
+            "tier": self.tier,
             "platforms": self.platforms,
+            "list_ids": {
+                p: {k: sigl.key for k, sigl in kinds.items()} for p, kinds in self.lists.items()
+            },
             "lists": {p: {k: len(v) for k, v in lists.items()} for p, lists in self._lists.items()},
             "games_with_details": len(self._games),
             "known": {p: {k: len(v) for k, v in kinds.items()} for p, kinds in self._known.items()},

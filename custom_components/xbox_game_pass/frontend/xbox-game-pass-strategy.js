@@ -26,8 +26,8 @@
  */
 
 const DOMAIN = "xbox_game_pass";
-const PLATFORMS = ["console", "pc", "ea_play", "all"];
-const SOURCE_PLATFORMS = ["console", "pc", "ea_play"];
+const PLATFORMS = ["console", "pc", "ea_play", "ubisoft", "all"];
+const SOURCE_PLATFORMS = ["console", "pc", "ea_play", "ubisoft"];
 const MAX_GAMERS = 6;
 const CARD_TYPE = "xbox-game-pass-games";
 
@@ -35,7 +35,16 @@ const ICONS = {
   console: "mdi:gamepad-variant",
   pc: "mdi:desktop-tower-monitor",
   ea_play: "mdi:star-four-points",
+  ubisoft: "mdi:ubisoft",
   all: "mdi:view-grid",
+};
+
+// The Game Pass plans; product names, the same in every language.
+const TIER_NAMES = {
+  ultimate: "Ultimate",
+  pc_game_pass: "PC Game Pass",
+  premium: "Premium",
+  essential: "Essential",
 };
 
 // The platforms a game runs on; product names, the same in every language.
@@ -68,7 +77,9 @@ const TEXT = {
   en: {
     title: "Xbox Game Pass",
     views: { new: "New", upcoming: "Coming & going", discover: "Discover", xbox: "My Xbox" },
-    platform: { console: "Console", pc: "PC", ea_play: "EA Play", all: "All" },
+    platform: {
+      console: "Console", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "All",
+    },
     newOn: "New on {platform}",
     coming: "Coming soon",
     leaving: "Leaving soon",
@@ -120,6 +131,7 @@ const TEXT = {
       comesTba: "Joins Game Pass, date to be announced",
       leaves: "Leaves Game Pass on {date}",
       gamePass: "Game Pass",
+      plans: "In the plans",
       developer: "Developer",
       publisher: "Publisher",
       released: "Released",
@@ -168,7 +180,9 @@ const TEXT = {
   de: {
     title: "Xbox Game Pass",
     views: { new: "Neu", upcoming: "Kommt & geht", discover: "Entdecken", xbox: "Meine Xbox" },
-    platform: { console: "Konsole", pc: "PC", ea_play: "EA Play", all: "Alle" },
+    platform: {
+      console: "Konsole", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "Alle",
+    },
     newOn: "Neu: {platform}",
     coming: "Kommt demnächst",
     leaving: "Verlässt bald den Game Pass",
@@ -222,6 +236,7 @@ const TEXT = {
       comesTba: "Kommt in den Game Pass, Termin offen",
       leaves: "Verlässt den Game Pass am {date}",
       gamePass: "Game Pass",
+      plans: "In den Abos",
       developer: "Entwickler",
       publisher: "Publisher",
       released: "Erschienen",
@@ -486,6 +501,11 @@ function discoverView(gp, T, platforms, options) {
     filters.push({ type: "tile", entity: all.min_rating,
                    features: [{ type: "numeric-input", style: "slider" }],
                    features_position: "bottom", vertical: false });
+  }
+  // Only plans with cloud gaming have the switch.
+  if (all.cloud_filter) {
+    filters.push({ type: "tile", entity: all.cloud_filter, features: [{ type: "toggle" }],
+                   features_position: "inline", vertical: false });
   }
   if (filters.length > 1) sections.push(section(filters));
   if (all.recommendations) {
@@ -901,6 +921,7 @@ function dialogHtml(game, details, state, ctx) {
   if (showPlatforms && game.game_pass?.length) {
     fact(D.gamePass, game.game_pass.map((p) => T.platform[p] || p).join(" + "));
   }
+  fact(D.plans, (game.tiers || []).map((t) => TIER_NAMES[t] || t).join(", "));
   fact(D.platforms, (game.platforms || []).map((p) => DEVICE_NAMES[p] || p).join(", "));
   fact(D.developer, details?.developer);
   fact(D.publisher, details?.publisher && details.publisher !== details.developer

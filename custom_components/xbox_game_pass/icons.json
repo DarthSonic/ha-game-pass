@@ -25,6 +25,12 @@
       "genre_filter": { "default": "mdi:tag-multiple-outline" },
       "platform_filter": { "default": "mdi:devices" }
     },
+    "switch": {
+      "cloud_filter": {
+        "default": "mdi:cloud-outline",
+        "state": { "on": "mdi:cloud-check-outline" }
+      }
+    },
     "sensor": {
       "new_games": { "default": "mdi:new-box" },
       "coming_soon": { "default": "mdi:calendar-arrow-right" },

@@ -1,7 +1,7 @@
 # Xbox Game Pass for Home Assistant
 
-Know when games join or leave Game Pass, on console, on PC and in EA Play, and get a notification on
-the devices you choose. A ready-made dashboard shows the new games of the last weeks with their cover
+Know when games join or leave your Game Pass plan, on console, on PC, in EA Play and in Ubisoft+
+Classics, and get a notification on the devices you choose. A ready-made dashboard shows the new games of the last weeks with their cover
 art, what is coming, what is leaving, recommendations by genre and rating, and, if you use the Xbox
 integration of Home Assistant, your own Xbox.
 
@@ -21,8 +21,11 @@ integration of Home Assistant, your own Xbox.
 
 - **No account, no API key.** The integration reads the public Game Pass catalog that xbox.com and the
   Xbox apps use, for your store region and language.
-- **Per platform and combined.** Console, PC and EA Play each get a device; a fourth one combines them
-  without duplicates.
+- **For your plan.** Ultimate, PC Game Pass, Premium or Essential: sensors, calendar, notifications
+  and dashboard show the games of the plan you have. A game's details name every plan it is in.
+- **Per platform and combined.** Console, PC, EA Play and Ubisoft+ Classics each get a device; one
+  more combines them without duplicates.
+- **Cloud filter.** Recommendations and notifications can be limited to games you can stream.
 - **Notifications anywhere.** A blueprint sends news to phones (with cover image and store link),
   notify entities, TVs, Alexa and other notify actions, text-to-speech, a persistent notification, or
   your own actions.
@@ -54,24 +57,47 @@ configuration and restart Home Assistant.
 |---|---|---|
 | Store region | your Home Assistant country | Two-letter code like `US`, `GB`, `DE`. The catalog, prices and dates depend on it. |
 | Language | your Home Assistant language | Like `en-US` or `de-DE`. Titles, genres and store links use it. |
+| Your plan | Game Pass Ultimate | Ultimate, PC Game Pass, Premium or Essential. See [Plans](#plans). |
 
 You can add the integration once per region and language.
 
 ### Options
 
-*Settings → Devices & services → Xbox Game Pass → Configure.*
+*Settings → Devices & services → Xbox Game Pass → Configure.* The first step asks for your plan, the
+second offers the platforms of that plan and the other options.
 
 | Option | Default | What it does |
 |---|---|---|
-| Platforms | console, PC, EA Play | Which catalogs are read. Each one gets a device. |
+| Your plan | Game Pass Ultimate | Which plan's games are shown and reported. |
+| Platforms | all platforms of the plan | Which catalogs are read. Each one gets a device. Setups from before 0.3 keep console, PC and EA Play; Ubisoft+ Classics is added here. |
 | New games of the last weeks | 4 | How far back the *New games* sensors look. Microsoft lists about eight weeks. |
 | Include add-ons and season passes | off | Microsoft's "recently added" lists also contain add-ons. They are left out by default. |
 | Check every | 6 h | Time between two checks. One more check runs shortly after a known arrival or departure time, so news is never more than minutes late on those days. |
-| Load details of the whole catalog | on | Needed for recommendations and the genre list over the whole catalog. Loaded once a day in the background. |
+| Load details of the whole catalog | on | Needed for recommendations and the genre list over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there. |
+
+Changing the plan or the platforms removes the devices of platforms that are no longer read, with
+their entities (and any names you gave them). The first check after a change only learns the new
+lists, so it sends no news.
+
+### Plans
+
+| Plan | Platforms | Cloud gaming |
+|---|---|---|
+| Game Pass Ultimate | console, PC, EA Play, Ubisoft+ Classics | yes |
+| PC Game Pass | PC, EA Play | no |
+| Game Pass Premium | console, PC | yes |
+| Game Pass Essential | console, PC | yes |
+
+For Ultimate and PC Game Pass, Microsoft has lists of its own for new, announced, leaving and popular
+games. For Premium and Essential the integration reads the plan's own catalog and new and announced
+games; games leave when Microsoft's leaving list says so or when the plan's own exit date is near,
+and the popular list is the one of Ultimate, narrowed to the plan. Essential has few announced games;
+often its list is empty.
 
 ## What you get
 
-Each platform device (*Game Pass Console*, *PC Game Pass*, *EA Play*, *Game Pass Overall*) has:
+Each platform device (*Game Pass Console*, *PC Game Pass*, *EA Play*, *Ubisoft+ Classics*, *Game Pass
+Overall*) has:
 
 | Entity | State | Attributes |
 |---|---|---|
@@ -86,25 +112,27 @@ Each platform device (*Game Pass Console*, *PC Game Pass*, *EA Play*, *Game Pass
 | Schedule (calendar) | arrivals and departures as all-day events | |
 | News (event) | fires `added`, `announced`, `leaving` or `reminder` | `games`, `titles`, `count`, `platform`, for reminders `reminder_platform` |
 
-The *Game Pass Overall* device also has the *Recommendations* sensor and three filters for it: *Genre
-filter*, *Platform filter* and *Minimum rating*, and the *Reminders* sensor: the number of
+The *Game Pass Overall* device also has the *Recommendations* sensor and its filters: *Genre filter*,
+*Platform filter*, *Minimum rating* and, for plans with cloud gaming, the switch *Cloud games only*.
+It also has the *Reminders* sensor: the number of
 [reminders](#reminders) (one per game and platform), with the games in `games` (each with
 `reminders`, the platforms, and `not_coming` once a game is no longer announced).
 
 Every game in a `games` attribute has `id`, `title`, `image` (cover, 300 px), `hero` (wide picture),
-`url` (store page), `date`, `genres`, `rating` (0–5), `rating_count`, `platforms`, `cloud`, `size_gb`,
-`price`, `price_formatted`, `release_date`, `ea_play`, `dlc`, `age_rating`, `xbox_title_id` and, in the
-combined view, `game_pass` (the platforms it is on). The game lists are not written to the recorder
+`url` (store page), `date`, `genres`, `rating` (0–5), `rating_count`, `platforms`, `cloud` (can be
+streamed with your plan), `tiers` (the plans that hold it), `size_gb`, `price`, `price_formatted`,
+`release_date`, `ea_play`, `dlc`, `age_rating`, `xbox_title_id` and, in the combined view, `game_pass`
+(the platforms it is on). The game lists are not written to the recorder
 database, so they do not grow it.
 
 ### How "new" is decided
 
 A game is new when Microsoft lists it as *recently added* for the platform and its Game Pass date lies
-within the window. Only the date of that platform's pass counts, so a newer date of another pass (such
-as Premium) does not make an old game look new. The one exception is an EA Play game without a date of
-its own: it came to Game Pass with EA Play and takes the EA Play date. A listed game without any
-date counts as new and is shown without one. For EA Play, which has no
-*recently added* list, the EA Play date counts. The first check after
+within the window. Only the date of your plan's pass for that platform counts, so a newer date of
+another plan does not make an old game look new. The one exception, with Ultimate and PC Game Pass, is
+an EA Play game without a date of its own: it came to Game Pass with EA Play and takes the EA Play
+date. A listed game without any date counts as new and is shown without one. For EA Play and Ubisoft+
+Classics, which have no *recently added* list, their own date counts. The first check after
 setup only learns the lists; from the second check on, every change fires a *News* event. A list that
 cannot be read keeps its last content, so a short outage never makes games look new or gone.
 
@@ -130,8 +158,11 @@ any mix of targets:
 - **Your own actions,** with the variables `title`, `message`, `message_short`, `games`, `image`, `url`,
   `platform` and `event_type`.
 
-*Reminders for single games* is on by default; see [Reminders](#reminders). Under *More options* you
-can add conditions (for example only when someone is home).
+*Reminders for single games* is on by default; see [Reminders](#reminders). *Only games you can
+stream* leaves out games that have to be installed (reminders are always sent; PC Game Pass has no
+cloud gaming). Under *More options* you can add conditions (for example only when someone is home).
+A blueprint imported before 0.3 still works; re-import it to get the cloud option and the Ubisoft+
+Classics name in the title.
 
 Without the blueprint, trigger on the event entity yourself:
 
@@ -185,15 +216,16 @@ dashboard finds the entities on its own and has four views:
 - **New:** the new games per platform with cover, date, genres, rating and cloud play.
 - **Coming & going:** announced games (with *Day One*), your [reminders](#reminders), games about to
   leave with the days left, and a calendar.
-- **Discover:** recommendations with genre, platform and rating filters, the most popular games, and
-  catalog statistics.
+- **Discover:** recommendations with genre, platform, rating and cloud filters, the most popular
+  games, and catalog statistics.
 - **My Xbox** (only with the Xbox integration of Home Assistant): online status, what you are playing,
   gamerscore, friends, time in game over the last week, the console, free storage and whether the new
   games fit on it.
 
 **Click a game** (its cover or its title) to open its details: a carousel of screenshots and
 trailers (with sound, in current browsers and the Companion apps), the full description,
-genres, rating, platforms, size, age rating and store price, and a link to the store page. The details
+genres, rating, platforms, the plans that hold the game, size, age rating and store price, and a link
+to the store page. The details
 are fetched when you open a game and kept for a day, so they do not fill the database. Swipe, use the
 arrows or the arrow keys to move through the pictures; *Close*, Esc or a click outside closes it. On
 phones the details fill the screen.
@@ -254,8 +286,9 @@ Microsoft. Game titles and images belong to their owners and are shown as the st
 
 ## Deutsch (kurz)
 
-Die Integration meldet neue, angekündigte und auslaufende Spiele im Game Pass für Konsole, PC und
-EA Play, je Plattform und zusammen. Der Blueprint schickt die Meldung an Handy, Benachrichtigungs-
+Die Integration meldet neue, angekündigte und auslaufende Spiele deines Game-Pass-Abos (Ultimate,
+PC Game Pass, Premium oder Essential) für Konsole, PC, EA Play und Ubisoft+ Classics, je Plattform
+und zusammen. Empfehlungen und Meldungen lassen sich auf Cloud-Spiele beschränken. Der Blueprint schickt die Meldung an Handy, Benachrichtigungs-
 Entitäten, TV, Alexa, Sprachausgabe oder eigene Aktionen. Das Dashboard findest du unter
 *Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Game Pass*; ein Klick auf ein Spiel zeigt
 Screenshots, Trailer und Beschreibung. Bei angekündigten Spielen setzt du dort eine Erinnerung je

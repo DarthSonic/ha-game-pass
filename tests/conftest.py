@@ -29,7 +29,20 @@ from custom_components.xbox_game_pass.const import (
     CONF_WINDOW_WEEKS,
     DEFAULT_PLATFORMS,
     DOMAIN,
+    SOURCE_PLATFORMS,
+    TIER_ULTIMATE,
 )
+from custom_components.xbox_game_pass.tiers import Sigl, tier_lists
+
+
+def sigl(platform: str, kind: str, tier: str = TIER_ULTIMATE) -> Sigl:
+    """A list of a plan, as read when all its platforms are chosen."""
+    return tier_lists(tier, list(SOURCE_PLATFORMS))[platform][kind]
+
+
+def _key(list_or_key: Sigl | str) -> str:
+    return list_or_key.key if isinstance(list_or_key, Sigl) else list_or_key
+
 
 pytest_plugins = "pytest_homeassistant_custom_component"
 
@@ -64,22 +77,29 @@ class FakeCatalog:
     """Answers like the Game Pass endpoints, from the captured fixtures."""
 
     def __init__(self) -> None:
-        """Load the fixtures."""
+        """Load the fixtures.
+
+        The captured lists are those of Ultimate, keyed like Sigl.key. A list of
+        another plan that a test did not fill is empty.
+        """
         self.sigls: dict[str, list[dict[str, Any]]] = load_fixture("sigls.json")
         self.remote: dict[str, dict[str, Any]] = load_fixture("products_remote.json")["Products"]
         self.mobile: dict[str, dict[str, Any]] = load_fixture("products_mobile.json")["Products"]
-        self.failing_lists: set[str] = set()
+        self.failing_lists: set[Sigl | str] = set()
         self.fail_products = False
         self.list_calls = 0
+        self.requested: list[Sigl] = []
         self.product_calls = 0
 
-    def ids(self, sigl_id: str) -> list[str]:
+    def ids(self, list_or_key: Sigl | str) -> list[str]:
         """Product ids of a list."""
-        return [entry["id"] for entry in self.sigls[sigl_id][1:]]
+        return [entry["id"] for entry in self.sigls.get(_key(list_or_key), [{}])[1:]]
 
-    def set_ids(self, sigl_id: str, ids: list[str]) -> None:
+    def set_ids(self, list_or_key: Sigl | str, ids: list[str]) -> None:
         """Replace the products of a list."""
-        self.sigls[sigl_id] = [self.sigls[sigl_id][0], *({"id": i} for i in ids)]
+        key = _key(list_or_key)
+        header = self.sigls.get(key, [{"siglId": key.split("/")[0]}])[0]
+        self.sigls[key] = [header, *({"id": i} for i in ids)]
 
     def add_product(self, product_id: str, like: str, **changes: Any) -> None:
         """Add a product, copied from another one, with changed fields."""
@@ -94,12 +114,13 @@ class FakeCatalog:
         self.remote[product_id] = remote
         self.mobile[product_id] = mobile
 
-    async def get_list(self, _client: GamePassClient, sigl_id: str) -> list[str]:
+    async def get_list(self, _client: GamePassClient, sigl: Sigl) -> list[str]:
         """Fake of GamePassClient.async_get_list."""
         self.list_calls += 1
-        if sigl_id in self.failing_lists:
+        self.requested.append(sigl)
+        if sigl in self.failing_lists or sigl.key in self.failing_lists:
             raise GamePassError("list failed")
-        return self.ids(sigl_id)
+        return self.ids(sigl)
 
     async def get_products(
         self, _client: GamePassClient, ids: list[str], hydration: str

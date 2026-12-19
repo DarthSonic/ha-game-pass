@@ -10,15 +10,15 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 
-from custom_components.xbox_game_pass.const import DOMAIN, SIGL_IDS
+from custom_components.xbox_game_pass.const import DOMAIN
 from custom_components.xbox_game_pass.diagnostics import async_get_config_entry_diagnostics
 
-from .conftest import FakeCatalog, make_entry
+from .conftest import FakeCatalog, make_entry, sigl
 
-CONSOLE_NEW = SIGL_IDS["console"]["new"]
-CONSOLE_COMING = SIGL_IDS["console"]["coming"]
-CONSOLE_LEAVING = SIGL_IDS["console"]["leaving"]
-PC_NEW = SIGL_IDS["pc"]["new"]
+CONSOLE_NEW = sigl("console", "new")
+CONSOLE_COMING = sigl("console", "coming")
+CONSOLE_LEAVING = sigl("console", "leaving")
+PC_NEW = sigl("pc", "new")
 
 
 async def setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
@@ -240,7 +240,9 @@ async def test_everything_failing_makes_entities_unavailable(
 ) -> None:
     """When no list can be read, the entities are unavailable until the next check."""
     await setup(hass, entry)
-    catalog.failing_lists.update(sigl for lists in SIGL_IDS.values() for sigl in lists.values())
+    catalog.failing_lists.update(
+        s for kinds in entry.runtime_data.lists.values() for s in kinds.values()
+    )
     await refresh(hass, entry)
     assert state(hass, entry, "sensor", "console", "new_games").state == STATE_UNAVAILABLE
 
@@ -357,7 +359,7 @@ async def test_only_selected_platforms(hass: HomeAssistant, catalog: FakeCatalog
     assert f"{entry.entry_id}_console_new_games" in unique_ids
     assert f"{entry.entry_id}_all_new_games" in unique_ids
     assert f"{entry.entry_id}_pc_new_games" not in unique_ids
-    assert catalog.list_calls == len(SIGL_IDS["console"])
+    assert catalog.list_calls == len(entry.runtime_data.lists["console"]) == 5
 
 
 async def test_diagnostics(

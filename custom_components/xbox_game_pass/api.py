@@ -9,9 +9,11 @@ from typing import Any
 
 import aiohttp
 
+from .tiers import PLATFORM_CONTEXT, Sigl
+
 _LOGGER = logging.getLogger(__name__)
 
-SIGL_URL = "https://catalog.gamepass.com/sigls/v2"
+SIGL_URL = "https://catalog.gamepass.com/sigls/v3"
 PRODUCTS_URL = "https://catalog.gamepass.com/products"
 HYDRATION_REMOTE = "RemoteHighSapphire0"
 HYDRATION_MOBILE = "MobileDetailsForConsole"
@@ -72,15 +74,25 @@ class GamePassClient:
                 await asyncio.sleep(2**attempt)
         raise GamePassError(str(last_error)) from last_error
 
-    async def async_get_list(self, sigl_id: str) -> list[str]:
-        """Product ids of one catalog list, in Microsoft's order."""
+    async def async_get_list(self, sigl: Sigl) -> list[str]:
+        """Product ids of one catalog list, in Microsoft's order.
+
+        Asked for like xbox.com does: for a platform and a plan, so that a plan's lists
+        hold only its own games.
+        """
         data = await self._request(
             "GET",
             SIGL_URL,
-            params={"id": sigl_id, "language": self.locale.lower(), "market": self.market},
+            params={
+                "id": sigl.id,
+                "language": self.locale.lower(),
+                "market": self.market,
+                "platformContext": PLATFORM_CONTEXT[sigl.platform],
+                "subscriptionContext": sigl.subscription.lower(),
+            },
         )
         if not isinstance(data, list):
-            raise GamePassError(f"Unexpected list response for {sigl_id}")
+            raise GamePassError(f"Unexpected list response for {sigl.key}")
         ids: list[str] = []
         for entry in data:
             if (

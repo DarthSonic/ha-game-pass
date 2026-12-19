@@ -81,6 +81,19 @@ def test_only_ea_play_dates_are_borrowed() -> None:
     assert parsed.entry_date("pc") is None  # the Premium date is not taken
     assert parsed.entry_date("ea_play") is None
 
+    pc_only = parse_game(
+        "TEST3",
+        {
+            "ProductTitle": "PC date only",
+            "PassMetadataByPassProductId": {
+                "CFQ7TTC0KGQ8": {"EntryDateUTC": "2021-03-01T00:00:00Z"},
+            },
+        },
+        None,
+    )
+    assert pc_only is not None
+    assert pc_only.entry_date("console") is None  # the PC date is not taken either
+
     both = parse_game(
         "TEST2",
         {
@@ -119,6 +132,81 @@ def test_date_to_be_announced() -> None:
     assert parsed.entry_date("console") is None
     assert parsed.entry_tba("console")
     assert not parsed.entry_tba("pc")
+
+
+def test_dates_of_a_plan() -> None:
+    """Each plan has the dates of its own pass; Premium does not take Ultimate's."""
+    trials = game("9NHMR19TS1M0")  # in Ultimate since 2024, in Premium since 2025
+    assert trials.entry_date("console") == datetime(2024, 9, 26, 11, tzinfo=UTC)
+    assert trials.entry_date("console", "premium") == datetime(2025, 7, 2, tzinfo=UTC)
+    assert trials.exit_date("console", "premium") == datetime(2027, 1, 1, 10, tzinfo=UTC)
+    arkheron = game("9NFZHXPSB473")  # not in Premium
+    assert arkheron.entry_date("console", "premium") is None
+    assert arkheron.exit_date("console", "premium") is None
+    assert arkheron.exit_date("console") == datetime(2027, 1, 1, 10, tzinfo=UTC)
+    # An EA Play game does not come to Premium with EA Play.
+    mysims = game("9N74KFV7253H")
+    assert mysims.entry_date("console", "premium") is None
+    assert mysims.entry_date("pc", "pc_game_pass") == datetime(2026, 11, 5, 17, tzinfo=UTC)
+
+
+def test_exit_of_another_plan_is_not_ultimates() -> None:
+    """A game that leaves Premium stays in Ultimate."""
+    parsed = parse_game(
+        "TEST",
+        {
+            "ProductTitle": "Moves up",
+            "PassMetadataByPassProductId": {
+                "CFQ7TTC0K6L8": {"EntryDateUTC": "2022-06-30T00:00:00Z"},
+                "CFQ7TTC0P85B": {
+                    "EntryDateUTC": "2025-10-01T00:00:00Z",
+                    "ExitDateUTC": "2027-01-10T00:00:00Z",
+                },
+                "CFQ7TTC10QFD": {"ExitDateUTC": "2026-12-20T00:00:00Z"},
+            },
+        },
+        None,
+    )
+    assert parsed is not None
+    assert parsed.exit_date("console") is None
+    assert parsed.exit_date("console", "premium") == datetime(2027, 1, 10, tzinfo=UTC)
+
+
+def test_plans_of_a_game() -> None:
+    """The plans that hold a game now or have it announced."""
+    now = datetime(2026, 12, 18, 12, tzinfo=UTC)
+    assert game("9NJL0P4CT2NZ").tiers(now) == ["ultimate", "premium", "essential"]
+    assert game("9NB9DVK9HXVF").tiers(now) == ["ultimate", "pc_game_pass"]
+    assert game("9N5NPMGBPCCR").tiers(now) == ["ultimate", "pc_game_pass", "premium"]
+    assert game("BT5P2X999VH2").tiers(now) == ["ultimate"]  # Fortnite: Ultimate perks
+    # In Ultimate now, in Premium only from next month: not in Premium yet.
+    parsed = parse_game(
+        "TEST",
+        {
+            "ProductTitle": "Moves down",
+            "PassMetadataByPassProductId": {
+                "CFQ7TTC0K6L8": {"EntryDateUTC": "2024-01-10T00:00:00Z"},
+                "CFQ7TTC0P85B": {"EntryDateUTC": "2027-01-15T00:00:00Z"},
+            },
+        },
+        None,
+    )
+    assert parsed is not None
+    assert parsed.tiers(now) == ["ultimate"]
+    # After the exit date the game is no longer in the plan.
+    later = datetime(2027, 1, 2, tzinfo=UTC)
+    assert "premium" in game("9NHMR19TS1M0").tiers(now)
+    assert "premium" not in game("9NHMR19TS1M0").tiers(later)
+
+
+def test_cloud_depends_on_the_plan() -> None:
+    """PC Game Pass includes no cloud gaming."""
+    house_flipper = game("9NBFGKQLMV33")
+    assert house_flipper.has_cloud("ultimate")
+    assert house_flipper.has_cloud("essential")
+    assert not house_flipper.has_cloud("pc_game_pass")
+    assert house_flipper.as_attribute("de-DE", tier="pc_game_pass")["cloud"] is False
+    assert house_flipper.as_attribute("de-DE")["tiers"] == ["ultimate", "pc_game_pass", "premium"]
 
 
 def test_round_trip_through_store() -> None:

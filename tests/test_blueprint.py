@@ -23,10 +23,9 @@ from custom_components.xbox_game_pass.const import (
     BLUEPRINT_SOURCE_URL,
     DOMAIN,
     ISSUE_BLUEPRINT_OUTDATED,
-    SIGL_IDS,
 )
 
-from .conftest import FakeCatalog
+from .conftest import FakeCatalog, sigl
 from .test_init import entity_id, refresh, setup
 from .test_reminders import ARMATUS, arrive, client_for
 
@@ -114,7 +113,7 @@ async def test_blueprint_sends_to_every_target(
         ProductTitle="Test Adventure",
         mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
     )
-    new_list = SIGL_IDS["console"]["new"]
+    new_list = sigl("console", "new")
     catalog.set_ids(new_list, ["9TESTGAME001", *catalog.ids(new_list)])
     await refresh(hass, entry)
     await hass.async_block_till_done()
@@ -218,14 +217,14 @@ async def test_blueprint_ignores_unselected_news(
         ProductTitle="Future Game",
         mobile={"ConsoleComingSoonDate": "2027-02-01T17:00:00Z"},
     )
-    coming = SIGL_IDS["console"]["coming"]
+    coming = sigl("console", "coming")
     catalog.set_ids(coming, [*catalog.ids(coming), "9TESTGAME003"])
     await refresh(hass, entry)
     await hass.async_block_till_done()
     assert calls == []
 
     # Many new games at once: the message lists the first five and counts the rest.
-    new_list = SIGL_IDS["console"]["new"]
+    new_list = sigl("console", "new")
     added = []
     for number in range(7):
         product = f"9TESTMANY{number:03}"
@@ -241,6 +240,54 @@ async def test_blueprint_ignores_unselected_news(
     await hass.async_block_till_done()
     assert calls[0].data["title"] == "New on Game Pass (Console)"
     assert calls[0].data["message"] == "Game 0, Game 1, Game 2, Game 3, Game 4 and 2 more"
+
+
+async def test_blueprint_reports_only_cloud_games(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """With "only cloud games" a game that has to be installed is left out."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    calls = async_mock_service(hass, "notify", "tv")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": automation(
+                "xbox_game_pass/game_pass_news.yaml",
+                event_entities=[console_news],
+                notify_services=["tv"],
+                cloud_only=True,
+            )
+        },
+    )
+    await hass.async_block_till_done()
+
+    new_list = sigl("console", "new")
+    # The game copied from streams in the cloud; the second one has to be installed.
+    catalog.add_product(
+        "9TESTCLOUD01",
+        like="9NJL0P4CT2NZ",
+        ProductTitle="Streamed",
+        mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
+    )
+    catalog.add_product(
+        "9TESTLOCAL01",
+        like="9NJL0P4CT2NZ",
+        ProductTitle="Installed",
+        remote={"XCloudTitleId": None, "AvailablePlatforms": ["XboxOne", "XboxSeriesX"]},
+        mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
+    )
+    catalog.set_ids(new_list, ["9TESTLOCAL01", *catalog.ids(new_list)])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+    assert calls == []  # only a game to install: nothing to report
+
+    catalog.set_ids(new_list, ["9TESTCLOUD01", *catalog.ids(new_list)])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+    assert [call.data["message"] for call in calls] == ["Streamed"]
 
 
 async def test_blueprint_sends_reminders(

@@ -6,11 +6,13 @@
         "description": "Choose the store region and the language of titles, genres and links. Both default to your Home Assistant settings.",
         "data": {
           "market": "Store region",
-          "language": "Language"
+          "language": "Language",
+          "tier": "Your plan"
         },
         "data_description": {
           "market": "Two-letter country code, for example US, GB or DE. The catalog, prices and dates depend on it.",
-          "language": "Language code, for example en-US or de-DE."
+          "language": "Language code, for example en-US or de-DE.",
+          "tier": "Sensors, calendar, notifications and the dashboard show the games of this plan. You can change it later in the options."
         }
       }
     },
@@ -26,6 +28,16 @@
     "step": {
       "init": {
         "title": "Game Pass options",
+        "description": "Choose your plan first; the next step offers the platforms it includes.",
+        "data": {
+          "tier": "Your plan"
+        },
+        "data_description": {
+          "tier": "Sensors, calendar, notifications and the dashboard show the games of this plan. Ultimate includes everything."
+        }
+      },
+      "settings": {
+        "title": "Game Pass options",
         "data": {
           "platforms": "Platforms",
           "window_weeks": "New games of the last weeks",
@@ -34,11 +46,11 @@
           "catalog_details": "Load details of the whole catalog"
         },
         "data_description": {
-          "platforms": "A device with sensors, a calendar and an event entity is created for each platform, and one for all platforms together.",
+          "platforms": "Only the platforms of your plan are offered. A device with sensors, a calendar and an event entity is created for each platform, and one for all platforms together.",
           "window_weeks": "How far back the 'new games' sensors look. Microsoft lists about the last eight weeks.",
           "include_dlc": "Microsoft's lists also contain add-ons of Game Pass games. They are left out by default.",
           "scan_interval": "Hours between two checks. A check is also run shortly after a known arrival or departure time.",
-          "catalog_details": "Needed for the genre filter and recommendations over the whole catalog. Loaded once a day in the background."
+          "catalog_details": "Needed for the genre filter and recommendations over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there."
         }
       }
     },
@@ -51,7 +63,16 @@
       "options": {
         "console": "Game Pass on console",
         "pc": "PC Game Pass",
-        "ea_play": "EA Play"
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
+      }
+    },
+    "tier": {
+      "options": {
+        "ultimate": "Game Pass Ultimate",
+        "pc_game_pass": "PC Game Pass",
+        "premium": "Game Pass Premium",
+        "essential": "Game Pass Essential"
       }
     }
   },
@@ -59,6 +80,7 @@
     "console": { "name": "Game Pass Console" },
     "pc": { "name": "PC Game Pass" },
     "ea_play": { "name": "EA Play" },
+    "ubisoft": { "name": "Ubisoft+ Classics" },
     "all": { "name": "Game Pass Overall" }
   },
   "entity": {
@@ -100,9 +122,13 @@
           "all": "All platforms",
           "console": "Console",
           "pc": "PC",
-          "ea_play": "EA Play"
+          "ea_play": "EA Play",
+          "ubisoft": "Ubisoft+ Classics"
         }
       }
+    },
+    "switch": {
+      "cloud_filter": { "name": "Cloud games only" }
     },
     "sensor": {
       "new_games": { "name": "New games", "unit_of_measurement": "games" },

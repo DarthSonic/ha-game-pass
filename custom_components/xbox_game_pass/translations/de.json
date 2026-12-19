@@ -6,11 +6,13 @@
         "description": "Wähle die Store-Region und die Sprache für Titel, Genres und Links. Beides ist mit deinen Home-Assistant-Einstellungen vorbelegt.",
         "data": {
           "market": "Store-Region",
-          "language": "Sprache"
+          "language": "Sprache",
+          "tier": "Dein Abo"
         },
         "data_description": {
           "market": "Ländercode mit zwei Buchstaben, zum Beispiel DE, AT oder CH. Katalog, Preise und Termine hängen davon ab.",
-          "language": "Sprachcode, zum Beispiel de-DE oder en-US."
+          "language": "Sprachcode, zum Beispiel de-DE oder en-US.",
+          "tier": "Sensoren, Kalender, Benachrichtigungen und das Dashboard zeigen die Spiele dieses Abos. Du kannst es später in den Optionen ändern."
         }
       }
     },
@@ -26,6 +28,16 @@
     "step": {
       "init": {
         "title": "Game-Pass-Optionen",
+        "description": "Wähle zuerst dein Abo; der nächste Schritt bietet die Plattformen an, die es enthält.",
+        "data": {
+          "tier": "Dein Abo"
+        },
+        "data_description": {
+          "tier": "Sensoren, Kalender, Benachrichtigungen und das Dashboard zeigen die Spiele dieses Abos. Ultimate enthält alles."
+        }
+      },
+      "settings": {
+        "title": "Game-Pass-Optionen",
         "data": {
           "platforms": "Plattformen",
           "window_weeks": "Neue Spiele der letzten Wochen",
@@ -34,11 +46,11 @@
           "catalog_details": "Details des ganzen Katalogs laden"
         },
         "data_description": {
-          "platforms": "Je Plattform entsteht ein Gerät mit Sensoren, Kalender und Ereignis-Entität, dazu eines für alle Plattformen zusammen.",
+          "platforms": "Angeboten werden nur die Plattformen deines Abos. Je Plattform entsteht ein Gerät mit Sensoren, Kalender und Ereignis-Entität, dazu eines für alle Plattformen zusammen.",
           "window_weeks": "Wie weit die Sensoren für neue Spiele zurückschauen. Microsoft führt etwa die letzten acht Wochen.",
           "include_dlc": "Die Listen von Microsoft enthalten auch Erweiterungen zu Game-Pass-Spielen. Sie sind standardmäßig ausgeblendet.",
           "scan_interval": "Stunden zwischen zwei Prüfungen. Kurz nach einem bekannten Start- oder Endtermin wird zusätzlich geprüft.",
-          "catalog_details": "Nötig für den Genre-Filter und Empfehlungen aus dem ganzen Katalog. Wird einmal am Tag im Hintergrund geladen."
+          "catalog_details": "Nötig für den Genre-Filter und Empfehlungen aus dem ganzen Katalog. Wird einmal am Tag im Hintergrund geladen; bei Premium und Essential immer, weil dort die Abgänge herkommen."
         }
       }
     },
@@ -51,7 +63,16 @@
       "options": {
         "console": "Game Pass auf der Konsole",
         "pc": "PC Game Pass",
-        "ea_play": "EA Play"
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
+      }
+    },
+    "tier": {
+      "options": {
+        "ultimate": "Game Pass Ultimate",
+        "pc_game_pass": "PC Game Pass",
+        "premium": "Game Pass Premium",
+        "essential": "Game Pass Essential"
       }
     }
   },
@@ -59,6 +80,7 @@
     "console": { "name": "Game Pass Konsole" },
     "pc": { "name": "PC Game Pass" },
     "ea_play": { "name": "EA Play" },
+    "ubisoft": { "name": "Ubisoft+ Classics" },
     "all": { "name": "Game Pass gesamt" }
   },
   "entity": {
@@ -100,9 +122,13 @@
           "all": "Alle Plattformen",
           "console": "Konsole",
           "pc": "PC",
-          "ea_play": "EA Play"
+          "ea_play": "EA Play",
+          "ubisoft": "Ubisoft+ Classics"
         }
       }
+    },
+    "switch": {
+      "cloud_filter": { "name": "Nur Cloud-Spiele" }
     },
     "sensor": {
       "new_games": { "name": "Neue Spiele", "unit_of_measurement": "Spiele" },

@@ -23,6 +23,7 @@ from custom_components.xbox_game_pass.api import (
     GamePassMarketError,
     market_language,
 )
+from custom_components.xbox_game_pass.tiers import PASS_PC, PASS_PREMIUM, Sigl
 
 
 @pytest.fixture(autouse=True)
@@ -43,11 +44,28 @@ async def test_list_ids(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
     """The first element is the list's description; ids keep their order, once each."""
     aioclient_mock.get(
         SIGL_URL,
-        params={"id": "abc", "language": "de-de", "market": "DE"},
+        params={
+            "id": "abc",
+            "language": "de-de",
+            "market": "DE",
+            "platformContext": "ConsoleGen8;ConsoleGen9",
+            "subscriptionContext": "cfq7ttc0p85b",
+        },
         json=[{"siglId": "abc", "title": "Liste"}, {"id": "B"}, {"id": "A"}, {"id": "B"}],
     )
     client = GamePassClient(async_get_clientsession(hass), "de", "de")
-    assert await client.async_get_list("abc") == ["B", "A"]
+    assert await client.async_get_list(Sigl("abc", "console", PASS_PREMIUM)) == ["B", "A"]
+    assert SIGL_URL.endswith("/sigls/v3")
+
+
+async def test_pc_list_context(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+    """A PC list is asked for with the PC context, like xbox.com does."""
+    aioclient_mock.get(SIGL_URL, json=[{"siglId": "abc"}, {"id": "A"}])
+    client = GamePassClient(async_get_clientsession(hass), "DE", "de-DE")
+    await client.async_get_list(Sigl("abc", "pc", PASS_PC))
+    _, url, _, _ = aioclient_mock.mock_calls[0]
+    assert url.query["platformContext"] == "pc"
+    assert url.query["subscriptionContext"] == "cfq7ttc0kgq8"
 
 
 async def test_missing_list_is_market_error(
@@ -57,7 +75,7 @@ async def test_missing_list_is_market_error(
     aioclient_mock.get(SIGL_URL, status=404)
     client = GamePassClient(async_get_clientsession(hass), "DE", "de-DE")
     with pytest.raises(GamePassMarketError):
-        await client.async_get_list("abc")
+        await client.async_get_list(Sigl("abc", "console", PASS_PREMIUM))
 
 
 async def test_products_in_batches_with_retry(

@@ -18,7 +18,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import GamePassConfigEntry
-from .const import PLATFORM_ALL, PLATFORM_CONSOLE, PLATFORM_EA_PLAY, PLATFORM_PC
+from .const import PLATFORM_ALL, PLATFORM_CONSOLE, PLATFORM_PC, SOURCE_PLATFORMS
 from .coordinator import Entry, GamePassCoordinator, PlatformView
 from .entity import GamePassEntity
 
@@ -44,13 +44,13 @@ class GamePassSensorDescription(SensorEntityDescription):
 
     value_fn: Callable[[PlatformView, GamePassCoordinator], Any]
     attr_fn: Callable[[PlatformView, GamePassCoordinator], dict[str, Any]] | None = None
-    platforms: tuple[str, ...] = (PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY, PLATFORM_ALL)
+    platforms: tuple[str, ...] = (*SOURCE_PLATFORMS, PLATFORM_ALL)
 
 
 def _games(entries: list[Entry], coordinator: GamePassCoordinator, **extra: Any) -> dict[str, Any]:
     games = []
     for entry in entries:
-        data = entry.as_attribute(coordinator.locale)
+        data = coordinator.attributes(entry)
         if entry.exit is not None:
             data["days_left"] = _days_left(entry)
         games.append(data)
@@ -60,7 +60,7 @@ def _games(entries: list[Entry], coordinator: GamePassCoordinator, **extra: Any)
 def _next_attrs(entry: Entry | None, coordinator: GamePassCoordinator) -> dict[str, Any]:
     if entry is None:
         return {}
-    data = entry.as_attribute(coordinator.locale)
+    data = coordinator.attributes(entry)
     return {
         "title": data["title"],
         "image": data["image"],
@@ -200,10 +200,11 @@ class RecommendationsSensor(GamePassEntity, SensorEntity):
         count, entries = self.coordinator.recommendations()
         self._attr_native_value = count
         self._attr_extra_state_attributes = {
-            "games": [e.as_attribute(self.coordinator.locale) for e in entries],
+            "games": [self.coordinator.attributes(e) for e in entries],
             "genre": self.coordinator.filters["genre"],
             "platform": self.coordinator.filters["platform"],
             "min_rating": self.coordinator.filters["min_rating"],
+            "cloud_only": self.coordinator.filters["cloud_only"],
         }
 
     @callback
@@ -249,12 +250,16 @@ class RemindersSensor(GamePassEntity, SensorEntity):
             entry = coming.get(reminder.game_id)
             game = coordinator.data.games.get(reminder.game_id) if coordinator.data else None
             if entry is not None:
-                data = entry.as_attribute(coordinator.locale)
-                dates = [d for p in platforms if (d := entry.game.entry_date(p)) is not None]
+                data = coordinator.attributes(entry)
+                dates = [
+                    d
+                    for p in platforms
+                    if (d := entry.game.entry_date(p, coordinator.tier)) is not None
+                ]
                 if dates:
                     data["date"] = min(dates).isoformat()
             elif game is not None:
-                data = game.as_attribute(coordinator.locale, game_pass=[])
+                data = game.as_attribute(coordinator.locale, game_pass=[], tier=coordinator.tier)
                 data["not_coming"] = True
             else:
                 data = {
