@@ -17,7 +17,7 @@ integration of Home Assistant, your own Xbox.
 > **Free and open source.** If the integration tells you in time what comes to Game Pass and what
 > leaves, you can support its development, on GitHub or, without an account, on Ko-fi:
 >
-> [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DarthSonic) [![Support on Ko-fi](https://img.shields.io/badge/Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/darthsonic)
+> [![Sponsor me on GitHub](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/sponsor-github.svg)](https://github.com/sponsors/DarthSonic) [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darthsonic)
 
 - **No account, no API key.** The integration reads the public Game Pass catalog that xbox.com and the
   Xbox apps use, for your store region and language.
