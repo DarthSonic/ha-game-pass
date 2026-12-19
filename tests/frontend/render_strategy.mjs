@@ -32,17 +32,37 @@ function* cards(card) {
   for (const child of card.cards || []) yield* cards(child);
 }
 
-// The reminders sensor, as the card reads it: { game id: [platforms] }.
+// The watchlist sensor, as the card reads it: { game id: [platforms with a reminder] } of
+// every watched game, and the plan of the entry.
 const reminded = {};
+let plan = "";
 for (const [entityId, state] of Object.entries(hass.states)) {
   if (hass.entities[entityId]?.translation_key !== "reminders") continue;
   for (const game of state.attributes.games || []) reminded[game.id] = game.reminders || [];
+  plan = state.attributes.plan || "";
 }
+
+// The plan tag of made-up games, by the platforms and plans Microsoft lists for them.
+const PLAN_CASES = {
+  essential: { game_pass: ["console", "pc"], tiers: ["ultimate", "premium", "essential"] },
+  premium: { game_pass: ["console"], tiers: ["ultimate", "pc_game_pass", "premium"] },
+  pc_only: { game_pass: ["pc"], tiers: ["ultimate", "pc_game_pass"] },
+  both: { game_pass: ["console", "pc"], tiers: ["ultimate", "pc_game_pass"] },
+  ea_play: { game_pass: ["ea_play"], tiers: ["ultimate"], ea_play: true },
+  ultimate: { game_pass: ["console"], tiers: ["ultimate"] },
+  console_only: { game_pass: ["console"], tiers: ["ultimate", "pc_game_pass"], ea_play: true },
+  ubisoft: { game_pass: ["ubisoft"], tiers: ["ultimate"] },
+  gone: { game_pass: [], tiers: ["ultimate", "essential"], watch: "gone" },
+};
+const plans = Object.fromEntries(
+  Object.entries(PLAN_CASES).map(([name, game]) => [name, R.neededPlan(game)]),
+);
 
 // What each game card of the dashboard shows, and the dialog of its first game.
 const lists = [];
 let dialog = null;
 let remind = null;
+const watch = {};
 const details = detailsPath ? JSON.parse(readFileSync(detailsPath, "utf8")) : null;
 for (const view of dashboard.views) {
   for (const section of view.sections || []) {
@@ -53,8 +73,50 @@ for (const view of dashboard.views) {
       const html = R.listHtml(games, card.kind, T, hass, {
         showPlatforms: card.show_platforms,
         reminded,
+        plan,
       });
       lists.push({ entity: card.entity, kind: card.kind, count: games.length, html });
+      if (card.kind === "reminders") {
+        // The watch part of the dialog of each watched game, before and after the status.
+        for (const game of games) {
+          const block = (status) => R.remindHtml(game, card.kind, T, { reminded, status });
+          const listening = (value) =>
+            Object.fromEntries(["console", "pc", "ea_play"].map((p) => [p, value]));
+          watch[game.title] = {
+            loading: block(null),
+            all: block({
+              listening: listening(true), watchlist: listening(true), watch_days: 3,
+              outdated: false,
+            }),
+            one_day: block({
+              listening: listening(true), watchlist: listening(true), watch_days: 1,
+              outdated: false,
+            }),
+            no_days: block({
+              listening: listening(false), watchlist: { ...listening(false), pc: true },
+              watch_days: 0, outdated: false,
+            }),
+            other_platform: block({
+              listening: listening(true), watchlist: { ...listening(false), ea_play: true },
+              watch_days: 3, outdated: false,
+            }),
+            none: block({
+              listening: listening(false), watchlist: listening(false), watch_days: 3,
+              outdated: false,
+            }),
+            silent: block({
+              listening: listening(true), watchlist: listening(false), watch_days: 0,
+              outdated: false,
+            }),
+            outdated: block({
+              listening: listening(true), watchlist: listening(false), watch_days: 3,
+              outdated: true,
+            }),
+            status: R.statusText(game, card.kind, T, hass),
+            unwatched: R.remindHtml(game, card.kind, T, { reminded: {}, status: null }),
+          };
+        }
+      }
       if (!remind && card.kind === "coming" && games.length) {
         // The reminder part of the dialog of the first announced game, for each answer
         // of the status command.
@@ -108,5 +170,9 @@ process.stdout.write(
     lists,
     dialog,
     remind,
+    watch,
+    plans,
+    plan,
+    support: R.supportHtml(T),
   }),
 );

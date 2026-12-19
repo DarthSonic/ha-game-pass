@@ -79,6 +79,7 @@
   "device": {
     "console": { "name": "Game Pass Konsole" },
     "pc": { "name": "PC Game Pass" },
+    "plan_pc": { "name": "Game Pass PC" },
     "ea_play": { "name": "EA Play" },
     "ubisoft": { "name": "Ubisoft+ Classics" },
     "all": { "name": "Game Pass gesamt" }
@@ -96,7 +97,8 @@
               "added": "Neu dazugekommen",
               "announced": "Angekündigt",
               "leaving": "Verlässt bald den Game Pass",
-              "reminder": "Erinnerung"
+              "reminder": "Erinnerung",
+              "watchlist": "Merkliste"
             }
           },
           "platform": { "name": "Plattform" },
@@ -104,12 +106,18 @@
           "titles": { "name": "Titel" },
           "games": { "name": "Spiele" },
           "reminder_platform": { "name": "Plattform der Erinnerung" },
-          "platform_entity_id": { "name": "Entität der Plattform" }
+          "reminder_platforms": { "name": "Plattformen der Erinnerung" },
+          "stage": {
+            "name": "Stufe",
+            "state": { "announced": "Abgang angekündigt", "final": "Letzter Aufruf" }
+          },
+          "platform_entity_id": { "name": "Entität der Plattform" },
+          "platform_entities": { "name": "Entitäten der Plattformen" }
         }
       }
     },
     "number": {
-      "min_rating": { "name": "Mindestwertung" }
+      "watch_days": { "name": "Merkliste: letzte Erinnerung vor dem Abgang" }
     },
     "select": {
       "genre_filter": {
@@ -128,7 +136,11 @@
       }
     },
     "switch": {
-      "cloud_filter": { "name": "Nur Cloud-Spiele" }
+      "cloud_filter": { "name": "Nur Cloud-Spiele" },
+      "watch_installed": { "name": "Merkliste: installierte Spiele übernehmen" }
+    },
+    "todo": {
+      "watchlist": { "name": "Merkliste" }
     },
     "sensor": {
       "new_games": { "name": "Neue Spiele", "unit_of_measurement": "Spiele" },
@@ -140,12 +152,21 @@
       "catalog_size": { "name": "Katalogumfang", "unit_of_measurement": "Spiele" },
       "new_games_value": { "name": "Wert der neuen Spiele" },
       "recommendations": { "name": "Empfehlungen", "unit_of_measurement": "Spiele" },
-      "reminders": { "name": "Erinnerungen", "unit_of_measurement": "Erinnerungen" }
+      "reminders": { "name": "Gemerkte Spiele", "unit_of_measurement": "Spiele" }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "Der Game-Pass-Katalog konnte nicht gelesen werden: {error}"
+    },
+    "watch_no_match": {
+      "message": "In den gewählten Game-Pass-Katalogen gibt es kein Spiel namens „{title}“. Gib den Titel so ein, wie ihn der Store zeigt."
+    },
+    "watch_unknown_item": {
+      "message": "Dieses Spiel steht nicht mehr auf der Merkliste."
+    },
+    "watch_rename": {
+      "message": "Der Titel eines gemerkten Spiels lässt sich nicht ändern."
     }
   },
   "issues": {
@@ -155,7 +176,7 @@
         "step": {
           "confirm": {
             "title": "Blueprint der Game-Pass-Benachrichtigung aktualisieren",
-            "description": "Deine Automation nutzt eine ältere Fassung des Blueprints **Xbox Game Pass – news notification**. Sie verschickt deshalb keine Erinnerungen an einzelne Spiele.\n\nDiese Reparatur ersetzt die Blueprint-Datei ({paths}) durch die Fassung, die mit der Integration kommt, und lädt die Automationen neu. Deine Einstellungen in den Automationen bleiben erhalten; Erinnerungen sind danach eingeschaltet."
+            "description": "Deine Automation nutzt eine ältere Fassung des Blueprints **Xbox Game Pass – news notification**. Sie verschickt deshalb keine Erinnerungen an die Spiele deiner Merkliste.\n\nDiese Reparatur ersetzt die Blueprint-Datei ({paths}) durch die Fassung, die mit der Integration kommt, und lädt die Automationen neu. Deine Einstellungen in den Automationen bleiben erhalten; Erinnerungen und die Abgänge gemerkter Spiele sind danach eingeschaltet."
           }
         },
         "abort": {

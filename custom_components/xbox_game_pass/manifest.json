@@ -1,7 +1,15 @@
 {
   "domain": "xbox_game_pass",
   "name": "Xbox Game Pass",
-  "after_dependencies": ["automation", "blueprint", "frontend", "http", "repairs", "websocket_api"],
+  "after_dependencies": [
+    "automation",
+    "blueprint",
+    "frontend",
+    "http",
+    "recorder",
+    "repairs",
+    "websocket_api"
+  ],
   "categories": ["media_entertainment.gaming"],
   "codeowners": ["@DarthSonic"],
   "config_flow": true,
@@ -10,5 +18,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/DarthSonic/ha-game-pass/issues",
   "requirements": [],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

@@ -99,6 +99,9 @@ async def test_premium(hass: HomeAssistant, catalog: FakeCatalog) -> None:
     unique_ids = {e.unique_id for e in er.async_entries_for_config_entry(registry, entry.entry_id)}
     assert f"{entry.entry_id}_console_new_games" in unique_ids
     assert f"{entry.entry_id}_ea_play_new_games" not in unique_ids  # no EA Play in Premium
+    # Premium's PC games are not PC Game Pass.
+    assert device(hass, entry, "pc").name == "Game Pass PC"
+    assert device(hass, entry, "console").name == "Game Pass Console"
 
     new = state(hass, entry, "sensor", "console", "new_games")
     assert set(titles(new)) == {
@@ -166,6 +169,8 @@ async def test_pc_game_pass(hass: HomeAssistant, catalog: FakeCatalog) -> None:
     new_pc = state(hass, entry, "sensor", "pc", "new_games")
     assert "BioShock: Legacy Edition" in titles(new_pc)
     assert all(game["cloud"] is False for game in new_pc.attributes["games"])
+
+    assert device(hass, entry, "pc").name == "PC Game Pass"
 
     registry = er.async_get(hass)
     assert (

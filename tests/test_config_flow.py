@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Any
 from unittest.mock import patch
 
+import pytest
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -119,6 +121,42 @@ async def test_options_flow(hass: HomeAssistant, catalog: FakeCatalog) -> None:
         "catalog_details": False,
     }
     assert entry.runtime_data.window_weeks == 6
+
+
+@pytest.mark.parametrize(
+    ("stored", "chosen", "ticked"),
+    [
+        # Before 0.3 there was no plan and no Ubisoft+ Classics: Ultimate ticks it.
+        ({}, "ultimate", ["console", "pc", "ea_play", "ubisoft"]),
+        # Left out with Ultimate chosen, it stays out.
+        ({"tier": "ultimate"}, "ultimate", ["console", "pc", "ea_play"]),
+        # A bigger plan ticks what it adds.
+        (
+            {"tier": "premium", "platforms": ["console", "pc"]},
+            "ultimate",
+            ["console", "pc", "ea_play", "ubisoft"],
+        ),
+        ({"tier": "pc_game_pass", "platforms": ["pc"]}, "ultimate", ["console", "pc", "ubisoft"]),
+        # A smaller plan keeps what it has of the choice.
+        ({"tier": "ultimate", "platforms": ["pc"]}, "premium", ["pc"]),
+    ],
+)
+async def test_options_tick_what_a_plan_adds(
+    hass: HomeAssistant,
+    catalog: FakeCatalog,
+    stored: dict[str, Any],
+    chosen: str,
+    ticked: list[str],
+) -> None:
+    """The form keeps the chosen platforms and ticks the ones the new plan adds."""
+    entry = make_entry(**stored)
+    entry.add_to_hass(hass)
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {"tier": chosen})
+    platforms = next(key for key in result["data_schema"].schema if str(key) == "platforms")
+    assert platforms.default() == ticked
+    hass.config_entries.options.async_abort(result["flow_id"])
 
 
 async def test_options_offer_only_the_platforms_of_the_plan(

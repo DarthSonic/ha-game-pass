@@ -1,14 +1,14 @@
-"""Minimum rating filter for the recommendations sensor."""
+"""The lead time of the watchlist."""
 
 from __future__ import annotations
 
-from homeassistant.components.number import NumberMode, RestoreNumber
-from homeassistant.const import EntityCategory
+from homeassistant.components.number import NumberEntity, NumberMode
+from homeassistant.const import EntityCategory, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import GamePassConfigEntry
-from .const import PLATFORM_ALL
+from .const import MAX_WATCH_DAYS, PLATFORM_ALL, WATCH_DAYS_KEY
 from .coordinator import GamePassCoordinator
 from .entity import GamePassEntity
 
@@ -20,37 +20,37 @@ async def async_setup_entry(
     entry: GamePassConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the rating filter."""
-    async_add_entities([MinimumRating(entry.runtime_data)])
+    """Set up the watchlist's lead time."""
+    async_add_entities([WatchDays(entry.runtime_data)])
 
 
-class MinimumRating(GamePassEntity, RestoreNumber):
-    """Only recommend games with at least this many stars."""
+class WatchDays(GamePassEntity, NumberEntity):
+    """How many days before a watched game leaves the last call comes; 0 sends none.
+
+    The value is kept with the watchlist, so it is there before the first check.
+    """
 
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_native_min_value = 0.0
-    _attr_native_max_value = 5.0
-    _attr_native_step = 0.5
-    _attr_mode = NumberMode.SLIDER
+    _attr_native_min_value = 0
+    _attr_native_max_value = MAX_WATCH_DAYS
+    _attr_native_step = 1
+    _attr_native_unit_of_measurement = UnitOfTime.DAYS
+    _attr_mode = NumberMode.BOX
 
     def __init__(self, coordinator: GamePassCoordinator) -> None:
-        """Set up the filter."""
-        super().__init__(coordinator, PLATFORM_ALL, "min_rating")
+        """Set up the lead time."""
+        super().__init__(coordinator, PLATFORM_ALL, WATCH_DAYS_KEY)
 
     @property
-    def native_value(self) -> float:
-        """The minimum rating."""
-        return float(self.coordinator.filters["min_rating"])
+    def available(self) -> bool:
+        """A setting, also while Microsoft cannot be reached."""
+        return True
+
+    @property
+    def native_value(self) -> int:
+        """The days before a departure."""
+        return self.coordinator.watch_days
 
     async def async_set_native_value(self, value: float) -> None:
-        """Change the filter and update the recommendations."""
-        self.coordinator.filters["min_rating"] = value
-        self.coordinator.async_update_listeners()
-
-    async def async_added_to_hass(self) -> None:
-        """Restore the last value."""
-        await super().async_added_to_hass()
-        last = await self.async_get_last_number_data()
-        if last is not None and last.native_value is not None:
-            self.coordinator.filters["min_rating"] = float(last.native_value)
-            self.coordinator.async_update_listeners()
+        """Change the lead time."""
+        await self.coordinator.async_set_watch_days(round(value))

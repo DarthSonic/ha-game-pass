@@ -1,4 +1,4 @@
-"""Cloud filter for the recommendations sensor."""
+"""Cloud filter of the recommendations, and the watchlist's filling from the consoles."""
 
 from __future__ import annotations
 
@@ -11,9 +11,10 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
 from . import GamePassConfigEntry
-from .const import CLOUD_FILTER_KEY, PLATFORM_ALL
+from .const import CLOUD_FILTER_KEY, PLATFORM_ALL, WATCH_INSTALLED_KEY
 from .coordinator import GamePassCoordinator
 from .entity import GamePassEntity
+from .watchlist import SOURCE_INSTALLED
 
 PARALLEL_UPDATES = 0
 
@@ -23,10 +24,14 @@ async def async_setup_entry(
     entry: GamePassConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up the cloud filter, for plans that include cloud gaming."""
+    """Set up the cloud filter and the filling of the watchlist, where they apply."""
     coordinator = entry.runtime_data
+    entities: list[SwitchEntity] = []
     if coordinator.has_cloud:
-        async_add_entities([CloudFilter(coordinator)])
+        entities.append(CloudFilter(coordinator))
+    if coordinator.can_watch_installed:
+        entities.append(WatchInstalled(coordinator))
+    async_add_entities(entities)
 
 
 class CloudFilter(GamePassEntity, SwitchEntity, RestoreEntity):
@@ -61,3 +66,45 @@ class CloudFilter(GamePassEntity, SwitchEntity, RestoreEntity):
         last = await self.async_get_last_state()
         if last is not None and last.state in ("on", "off"):
             self._set(last.state == STATE_ON)
+
+
+class WatchInstalled(GamePassEntity, SwitchEntity):
+    """Put the Game Pass games installed on the consoles on the watchlist.
+
+    The consoles come from the Xbox integration. The value is kept with the watchlist.
+    """
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, coordinator: GamePassCoordinator) -> None:
+        """Set up the switch."""
+        super().__init__(coordinator, PLATFORM_ALL, WATCH_INSTALLED_KEY)
+
+    @property
+    def available(self) -> bool:
+        """A setting, also while Microsoft cannot be reached."""
+        return True
+
+    @property
+    def is_on(self) -> bool:
+        """True while installed games are put on the watchlist."""
+        return self.coordinator.watch_installed
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """How many consoles answered, and what came of it."""
+        coordinator = self.coordinator
+        installed = coordinator.installed_ids
+        return {
+            "consoles": coordinator.consoles,
+            "installed_games": len(installed) if installed is not None else None,
+            "watched_games": sum(i.source == SOURCE_INSTALLED for i in coordinator.watchlist),
+        }
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Fill the watchlist from the consoles."""
+        await self.coordinator.async_set_watch_installed(True)
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        """Stop; the games it added leave the watchlist."""
+        await self.coordinator.async_set_watch_installed(False)

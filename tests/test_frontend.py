@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from collections.abc import Iterator
@@ -21,6 +22,7 @@ from .conftest import FakeCatalog, make_entry
 from .test_init import entity_id as find_entity
 from .test_init import setup
 from .test_reminders import ARMATUS
+from .test_watchlist import HOUSE_FLIPPER
 
 ROOT = Path(__file__).parent.parent
 STRATEGY = ROOT / "custom_components" / "xbox_game_pass" / "frontend" / "xbox-game-pass-strategy.js"
@@ -246,6 +248,66 @@ async def test_dashboard_renders(
     assert [c["features"] for c in cloud] == [[{"type": "toggle"}]]
 
 
+async def test_view_layouts(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """Empty platforms last, no calendar, and filters with their recommendations."""
+    await setup(hass, entry)
+    console = find_entity(hass, entry, "sensor", "console", "new_games")
+    hass.states.async_set(console, "0", hass.states.get(console).attributes)
+    views = {v["path"]: v for v in generate(hass, tmp_path)["dashboard"]["views"]}
+
+    # The console has no new games this time: its column moves behind those with games;
+    # the empty ones keep their order among themselves.
+    headings = [s["cards"][0].get("heading") for s in views["new"]["sections"] if s["cards"]]
+    order = [h.removeprefix("Neu: ") for h in headings if h and h.startswith("Neu: ")]
+    counts = {
+        name: hass.states.get(find_entity(hass, entry, "sensor", platform, "new_games")).state
+        for platform, name in (("console", "Konsole"), ("pc", "PC"), ("ea_play", "EA Play"))
+    }
+    assert counts["PC"] != "0"
+    filled = [name for name in order if counts.get(name) != "0"]
+    assert order == [*filled, *[name for name in order if counts.get(name) == "0"]]
+    assert order.index("PC") < order.index("Konsole")
+    # The badges follow the columns.
+    badges = [b["name"].removeprefix("Neu: ") for b in views["new"]["badges"]]
+    assert badges[: len(order)] == order
+
+    upcoming = [c["type"] for s in views["upcoming"]["sections"] for c in s["cards"]]
+    assert "calendar" not in upcoming
+
+    # Three lists in equal parts of the width.
+    assert views["upcoming"]["max_columns"] == 3
+    assert all("column_span" not in s for s in views["upcoming"]["sections"][:-1])
+
+    discover = views["discover"]
+    filters, recommendations, *others, footer = discover["sections"]
+    # The filters and the recommendations are bars over the whole width, each filter tile one
+    # column of the view wide; below them the popular lists and the catalog, a column each.
+    assert discover["max_columns"] == 3
+    assert filters["column_span"] == recommendations["column_span"] == 3
+    assert [s.get("column_span") for s in others] == [None, None, None]
+    # It filters only the recommendations, and says so.
+    assert filters["cards"][0]["heading"] == "Filter für Empfehlungen"
+    tiles = filters["cards"][1:]
+    assert len(tiles) == 3  # genre, platform, cloud
+    assert all(t["type"] == "tile" and t["name"] == {"type": "entity"} for t in tiles)
+    assert all(t["grid_options"] == {"columns": 12} for t in tiles)
+    # The cloud switch is one row high, with its toggle beside the name.
+    assert [t["features_position"] for t in tiles] == ["bottom", "bottom", "inline"]
+    assert recommendations["cards"][1]["kind"] == "recommendations"
+    assert recommendations["cards"][1]["grid_options"] == {"columns": "full"}
+    # Twenty a page on every screen; the card pages through all that match, and the page
+    # wraps into as many rows as it needs: no band that scrolls sideways.
+    assert recommendations["cards"][1]["page_size"] == 20
+    assert "rows" not in recommendations["cards"][1]
+    grid = generate(hass, tmp_path, config={"layout": "grid"})["dashboard"]["views"]
+    covers = next(v for v in grid if v["path"] == "discover")["sections"][1]["cards"][1]
+    assert (covers["layout"], covers["page_size"]) == ("grid", 20)
+    assert footer["column_span"] == 3
+    assert footer["cards"][0]["type"] == "custom:xbox-game-pass-support"
+
+
 async def test_game_dialog(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
 ) -> None:
@@ -257,9 +319,15 @@ async def test_game_dialog(
     assert "&lt;script&gt;alert(1)&lt;/script&gt; &amp; mehr" in done
     assert "<script>" not in done
     assert "javascript:" not in done
-    assert (
-        '<video controls preload="none" playsinline data-hls="https://cdn.trailers.xboxservices.com/'
-        in done
+    # With hls.js the trailer waits behind a play button of its own: no controls, no player
+    # attached before the tap (the phone controls of Chromium would spin for ever).
+    assert re.search(
+        r'<figure class="slide"><video preload="none" playsinline '
+        r'data-hls="https://cdn\.trailers\.xboxservices\.com/[^"]+" poster="[^"]+" '
+        r'aria-label="[^"]+"></video><button class="play" type="button" data-action="play" '
+        r'aria-label="[^"]+ abspielen"><span><ha-icon icon="mdi:play"></ha-icon></span>'
+        r"</button></figure>",
+        done,
     )
     native = dialog["native"]
     assert (
@@ -272,7 +340,35 @@ async def test_game_dialog(
     assert "id Software" in done and "Bethesda Softworks" in done
     assert 'href="https://www.xbox.com/de-de/games/store/test/9TEST"' in done
     assert f'<h2 id="xgp-title">{dialog["game"]}</h2>' in done
-    assert "<dt>In den Abos</dt><dd>Ultimate" in done
+    # The plans from the smallest to the largest, as buttons in their colours, and the
+    # smallest one as a tag.
+    plans = re.search(r"<dt>In den Abos</dt><dd>(.*?)</dd>", done)
+    assert plans
+    tiers = re.findall(r'<span class="chip tier (\w+)">([^<]+)</span>', plans.group(1))
+    assert tiers and tiers[-1] == ("ultimate", "Ultimate")
+    order = ["essential", "premium", "pc_game_pass", "ultimate"]
+    assert [key for key, _ in tiers] == sorted((key for key, _ in tiers), key=order.index)
+    assert re.search(
+        r'<span class="chip tier (essential|premium|pc_game_pass|both|ultimate)">'
+        r"(ab \w[\w ]*|nur Ultimate|Ultimate / PC Game Pass)<",
+        done,
+    )
+    # The rating as stars, the genres and platforms as buttons.
+    assert re.search(
+        r'<dt>Wertung</dt><dd><span class="rating" role="img" aria-label="[\d,]+ von 5 Sternen">'
+        r'<span class="stars"><span class="on" style="width:\d+%">★★★★★</span>',
+        done,
+    )
+    playable = re.search(r"<dt>Spielbar auf</dt><dd>(.*?)</dd>", done)
+    assert playable, done
+    # Devices with an icon where Home Assistant has one; a handheld stays text.
+    assert playable[1].startswith('<span class="pills"><span class="chip">'), playable[1]
+    assert '<ha-icon class="picon" icon="mdi:microsoft-xbox"></ha-icon>Xbox' in playable[1], (
+        playable[1]
+    )
+    assert '<span class="chip">Shooter</span>' in done
+    assert 'data-action="watch" aria-pressed="false"' in done
+    assert ">Merken</button>" in done
 
     assert "Details werden geladen" in dialog["loading"]
     failed = dialog["failed"]
@@ -284,7 +380,7 @@ async def test_game_dialog(
 async def test_reminders_in_the_dashboard(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
 ) -> None:
-    """Bells in the lists, a list of reminders, and buttons with hints in the dialog."""
+    """Bells in the lists, the watchlist, and buttons with hints in the dialog."""
     await setup(hass, entry)
     await entry.runtime_data.async_set_reminder(ARMATUS, "pc", True)
     await hass.async_block_till_done()
@@ -292,12 +388,13 @@ async def test_reminders_in_the_dashboard(
 
     upcoming = next(v for v in result["dashboard"]["views"] if v["path"] == "upcoming")
     headings = [c["heading"] for c in cards({"views": [upcoming]}) if c["type"] == "heading"]
-    assert headings[:3] == ["Kommt demnächst", "Meine Erinnerungen", "Verlässt bald den Game Pass"]
+    assert headings[:3] == ["Kommt demnächst", "Merkliste", "Verlässt bald den Game Pass"]
     by_kind = {item["kind"]: item for item in result["lists"]}
     assert by_kind["reminders"]["count"] == 1
     assert "Armatus" in by_kind["reminders"]["html"]
     assert "<b>🔔 PC</b> · 07.01.2027" in by_kind["reminders"]["html"]
     assert "<b>🔔 PC</b>" in by_kind["coming"]["html"]
+    assert "🔖" not in by_kind["coming"]["html"]  # the bell says it already
 
     remind = result["remind"]
     assert "🔔" not in remind["console"]  # the reminder is for PC
@@ -316,7 +413,101 @@ async def test_reminders_in_the_dashboard(
     assert "note hint" not in remind["all"]
     assert 'data-platform="pc" aria-pressed="true" disabled' in remind["busy"]
     assert "Fehler &lt;b&gt;" in remind["busy"]
-    assert '<div class="remind"><div class="remind-row">' in remind["dialog"]
+    # Reminded is watched: the watch button is pressed, above the bells.
+    assert re.search(
+        r'<div class="remind"><div class="remind-row"><button class="toggle" type="button" '
+        r'data-action="watch" aria-pressed="true">.*?Gemerkt</button>.*'
+        r"Erinnern, sobald es da ist",
+        remind["dialog"],
+    )
+
+
+async def test_watchlist_in_the_dashboard(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """Watched games: their state in the watchlist, a bookmark elsewhere, notes in the dialog."""
+    await setup(hass, entry)
+    coordinator = entry.runtime_data
+    await coordinator.async_set_watch(ARMATUS, True)
+    await coordinator.async_set_watch(HOUSE_FLIPPER, True)
+    await coordinator.async_complete_watch(ARMATUS, True)
+    await hass.async_block_till_done()
+    result = generate(hass, tmp_path)
+
+    assert result["plan"] == "ultimate"
+    by_kind = {item["kind"]: item for item in result["lists"]}
+    watchlist = by_kind["reminders"]["html"]
+    # Open games first: the leaving one, then the ticked-off one.
+    assert watchlist.index("House Flipper") < watchlist.index("Armatus")
+    assert "noch 14 Tage · bis 01.01.2027" in watchlist
+    assert '<button class="game done"' in watchlist
+    assert "✓ erledigt · 07.01.2027" in watchlist
+    assert "🔖" in by_kind["leaving"]["html"]
+    assert "🔖" not in watchlist
+
+    flipper = result["watch"]["House Flipper"]
+    assert flipper["status"] == "Verlässt den Game Pass am 01.01.2027 (noch 14 Tage)"
+    assert 'data-action="watch" aria-pressed="true"' in flipper["loading"]
+    assert "Erinnern" not in flipper["loading"]  # no bells for a game that is there
+    # What it brings, once an automation is known to send it.
+    assert "Abgang" not in flipper["loading"]
+    assert "und 3 Tage vorher" in flipper["all"]
+    assert "und einen Tag vorher" in flipper["one_day"]
+    assert "sobald Microsoft den Abgang ankündigt.</span>" in flipper["no_days"]
+    assert "note hint" not in flipper["all"]
+    assert "note hint" not in flipper["no_days"]  # one platform is enough
+    assert "Noch verschickt keine sie" in flipper["none"]
+    assert "Noch verschickt keine sie" in flipper["silent"]
+    assert "Abgang" not in flipper["silent"]
+    # An automation for EA Play only does not send the departures of a console and PC game.
+    assert "Abgang" not in flipper["other_platform"]
+    # With bells as well, one hint is enough: the one of the reminders.
+    armatus = result["watch"]["Armatus"]
+    assert armatus["none"].count("note hint") == 1
+    assert "Noch gibt es keine" in armatus["none"]
+    assert 'href="/config/repairs"' in flipper["outdated"]
+    assert 'aria-pressed="false"' in flipper["unwatched"]
+    assert ">Merken</button>" in flipper["unwatched"]
+    assert "Abgang" not in flipper["unwatched"]
+
+    assert result["plans"] == {
+        "essential": "essential",
+        "premium": "premium",
+        "pc_only": "pc_game_pass",
+        "both": "both",
+        "ea_play": "both",
+        "ultimate": "ultimate",
+        "console_only": "ultimate",  # PC Game Pass does not bring it to the console
+        "ubisoft": "ultimate",
+        "gone": None,
+    }
+    text = "\n".join(item["html"] for item in result["lists"])
+    # From the rating on, a line of its own: stars and platforms with their icons; then plan
+    # and cloud as buttons on the next line, so they never wrap apart.
+    assert re.search(
+        r'<span class="details meta"><span class="rating" role="img" '
+        r'aria-label="[\d,]+ von 5 Sternen">.*?</span> [\d,]+</span>\u00a0· '
+        r'<span class="platform"><ha-icon class="picon" icon="mdi:microsoft-xbox"></ha-icon>'
+        r'Konsole</span>\u00a0\+ <span class="platform"><ha-icon class="picon" icon="mdi:monitor">'
+        r"</ha-icon>PC</span></span>"
+        r'<span class="details tags"><span class="tag tier (premium|ultimate|both|pc_game_pass)">'
+        r"(ab \w[\w ]*|nur Ultimate|Ultimate / PC Game Pass)</span>"
+        r'(<span class="tag cloud"><ha-icon icon="mdi:cloud"></ha-icon>Cloud</span>)?</span>',
+        text,
+    )
+    assert '<span class="tag cloud"><ha-icon icon="mdi:cloud"></ha-icon>Cloud</span>' in text
+    assert "★ " not in text  # the stars stand for the rating
+
+
+async def test_no_plan_tags_with_essential(
+    hass: HomeAssistant, catalog: FakeCatalog, tmp_path: Path
+) -> None:
+    """With Essential every game in the lists is in it: no tags."""
+    entry = make_entry(tier="essential", platforms=["console", "pc"])
+    await setup(hass, entry)
+    result = generate(hass, tmp_path)
+    assert result["plan"] == "essential"
+    assert "tier " not in "\n".join(item["html"] for item in result["lists"])
 
 
 async def test_dashboard_in_english_without_xbox(
@@ -363,3 +554,43 @@ async def test_dashboard_before_setup(hass: HomeAssistant, tmp_path: Path) -> No
     assert len(dashboard["views"]) == 1
     markdown = next(card for card in cards(dashboard) if card["type"] == "markdown")
     assert "config_flow_start/?domain=xbox_game_pass" in markdown["content"]
+
+
+FOOTER = {
+    "type": "grid",
+    "cards": [{"type": "custom:xbox-game-pass-support", "grid_options": {"columns": "full"}}],
+}
+
+
+async def test_support_footer(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """Every view ends in a footer as wide as the view, with the two links to support."""
+    await setup(hass, entry)
+    result = generate(hass, tmp_path, config={"max_columns": 3})
+    views = result["dashboard"]["views"]
+    assert len(views) >= 3
+    for view in views:
+        assert view["sections"][-1] == {**FOOTER, "column_span": 3}
+        assert FOOTER["cards"][0] not in [c for s in view["sections"][:-1] for c in s["cards"]]
+    support = result["support"]
+    assert 'href="https://github.com/sponsors/DarthSonic" target="_blank"' in support
+    assert 'href="https://ko-fi.com/darthsonic" target="_blank"' in support
+    assert "Auf GitHub sponsern" in support and "Auf Ko-fi unterstützen" in support
+    assert "<img" not in support  # drawn here, nothing loaded from other sites
+    # The footer is not offered in the card picker.
+    assert [card["type"] for card in result["cards"]] == ["xbox-game-pass-games"]
+
+    english = generate(hass, tmp_path, language="en")
+    assert "Sponsor me on GitHub" in english["support"]
+    assert "Support me on Ko-fi" in english["support"]
+
+    # It can be left out.
+    dashboard = generate(hass, tmp_path, config={"sponsor": False})["dashboard"]
+    assert not [c for c in cards(dashboard) if c["type"] == "custom:xbox-game-pass-support"]
+
+
+async def test_support_footer_before_setup(hass: HomeAssistant, tmp_path: Path) -> None:
+    """Also the page that explains the setup has the footer."""
+    dashboard = generate(hass, tmp_path)["dashboard"]
+    assert dashboard["views"][0]["sections"][-1] == {**FOOTER, "column_span": 4}

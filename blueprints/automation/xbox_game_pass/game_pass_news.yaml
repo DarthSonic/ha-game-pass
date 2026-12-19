@@ -2,7 +2,8 @@ blueprint:
   name: Xbox Game Pass – news notification
   description: >-
     Sends a notification when games are added to Game Pass, announced, or about to leave,
-    and when a game you set a reminder for in the dashboard arrives. It listens to the
+    when a game you set a reminder for in the dashboard arrives, and when a game on your
+    watchlist is about to leave. It listens to the
     event entities of the **Xbox Game Pass** integration: one per platform (console, PC,
     EA Play, Ubisoft+ Classics) and one for all platforms together. Pick the ones you want; use either the
     platform entities or the "all platforms" one, otherwise a game that comes to console
@@ -51,6 +52,16 @@ blueprint:
           description: >-
             Set in the details of an announced game in the Game Pass dashboard. One message
             per game and platform, once the game is there.
+          default: true
+          selector:
+            boolean: {}
+        watchlist:
+          name: Departures of watched games
+          description: >-
+            For the games on your watchlist (marked in the Game Pass dashboard, or
+            installed on your console): a message when Microsoft announces that one
+            leaves, and a last call a few days before. How many days is set on the
+            integration's entity "Watchlist: last call before departure".
           default: true
           selector:
             boolean: {}
@@ -180,7 +191,8 @@ blueprint:
           description: >-
             Run after the notifications. Variables: title, message, message_short, games
             (list of dicts with title, url, image, hero, date, exit, genres, rating, cloud),
-            image, url, platform, event_type (added, announced, leaving or reminder).
+            image, url, platform, event_type (added, announced, leaving, reminder or
+            watchlist) and stage (for watchlist: announced or final).
           default: []
           selector:
             action: {}
@@ -200,6 +212,12 @@ triggers:
       entity_id: !input event_entities
     options:
       event_type: reminder
+  - trigger: event.received
+    enabled: !input watchlist
+    target:
+      entity_id: !input event_entities
+    options:
+      event_type: watchlist
 
 variables:
   event_entities: !input event_entities
@@ -219,57 +237,86 @@ variables:
   # Run by hand (Run action in the automation editor): send a test message instead.
   is_test: "{{ trigger is not defined or trigger.to_state is not defined or trigger.to_state is none }}"
   event_type: "{{ 'test' if is_test else trigger.to_state.attributes.event_type }}"
+  # Games someone picked: a reminder (arrived) or a watched game (leaving).
+  personal: "{{ event_type in ['reminder', 'watchlist'] }}"
+  # A watched game is reported when its departure is announced, and in its last days.
+  stage: "{{ '' if is_test else trigger.to_state.attributes.stage | default('', true) }}"
+  kind: "{{ 'watchlist_final' if event_type == 'watchlist' and stage == 'final' else event_type }}"
   # A reminder names its platform, also on the entity of all platforms.
   platform: >-
     {{ 'all' if is_test else trigger.to_state.attributes.reminder_platform
        | default(trigger.to_state.attributes.platform, true) | default('all', true) }}
-  # With "only cloud games" the news leave out games that have to be installed; a
-  # reminder is for a game someone picked, so it is always sent.
+  # Picked games arrive on their platforms' entities and on the one of all platforms. The
+  # platforms whose entity this automation listens to as well: it hears of them there.
+  covered: >-
+    {%- set ns = namespace(found=[]) -%}
+    {%- if not is_test and personal and trigger.to_state.attributes.platform == 'all' -%}
+      {%- set a = trigger.to_state.attributes -%}
+      {%- set map = a.platform_entities | default({}, true) -%}
+      {%- if not map and a.platform_entity_id | default('', true) -%}
+        {%- set map = {a.reminder_platform: a.platform_entity_id} -%}
+      {%- endif -%}
+      {%- for p, e in map.items() if e in event_entities -%}
+        {%- set ns.found = ns.found + [p] -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {{ ns.found }}
+  # With "only cloud games" the news leave out games that have to be installed; picked
+  # games are always sent, on the entity of all platforms those not heard of elsewhere.
   games: >-
     {%- set found = [] if is_test else trigger.to_state.attributes.games | default([], true) -%}
-    {{ found | selectattr('cloud') | list if cloud_only and event_type != 'reminder' else found }}
-  # A reminder arrives on the platform's entity and on the one of all platforms. When this
-  # automation listens to both, the one of all platforms is left out.
-  duplicate: >-
-    {{ not is_test and event_type == 'reminder'
-       and trigger.to_state.attributes.platform == 'all'
-       and trigger.to_state.attributes.platform_entity_id | default('', true) != ''
-       and trigger.to_state.attributes.platform_entity_id in event_entities }}
+    {%- set found = found | selectattr('cloud') | list if cloud_only and not personal else found -%}
+    {%- set ns = namespace(kept=[]) -%}
+    {%- for g in found if g.game_pass | default([], true) | select('in', covered) | list | count == 0 -%}
+      {%- set ns.kept = ns.kept + [g] -%}
+    {%- endfor -%}
+    {{ ns.kept }}
   texts: >-
     {%- set all = {
       'en': {
         'added': 'New on Game Pass', 'announced': 'Coming to Game Pass',
         'leaving': 'Leaving Game Pass soon', 'reminder': 'Reminder: now on Game Pass',
+        'watchlist': 'Watchlist: leaving Game Pass',
+        'watchlist_final': 'Watchlist: last days on Game Pass',
         'test': 'Game Pass notification test',
         'test_message': 'News about Game Pass games will arrive here.',
         'console': 'Console', 'pc': 'PC', 'ea_play': 'EA Play',
         'ubisoft': 'Ubisoft+ Classics', 'all': '',
         'tba': 'date to be announced', 'until': 'until', 'and': 'and',
-        'more': 'and {n} more', 'date': '%b %d'
+        'more': 'and {n} more', 'date': '%b %d',
+        'days_left': '{n} days left', 'one_day_left': '1 day left', 'last_day': 'last day'
       },
       'de': {
         'added': 'Neu im Game Pass', 'announced': 'Bald im Game Pass',
         'leaving': 'Verlässt bald den Game Pass', 'reminder': 'Erinnerung: jetzt im Game Pass',
+        'watchlist': 'Merkliste: verlässt den Game Pass',
+        'watchlist_final': 'Merkliste: letzte Tage im Game Pass',
         'test': 'Test der Game-Pass-Benachrichtigung',
         'test_message': 'Hier kommen die Meldungen zu Game-Pass-Spielen an.',
         'console': 'Konsole', 'pc': 'PC', 'ea_play': 'EA Play',
         'ubisoft': 'Ubisoft+ Classics', 'all': '',
         'tba': 'Termin offen', 'until': 'bis', 'and': 'und',
-        'more': 'und {n} weitere', 'date': '%d.%m.'
+        'more': 'und {n} weitere', 'date': '%d.%m.',
+        'days_left': 'noch {n} Tage', 'one_day_left': 'noch 1 Tag', 'last_day': 'letzter Tag'
       }
     } -%}
     {{ all[language] if language in all else all['en'] }}
   title: >-
-    {{ texts[event_type] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}
+    {{ texts[kind] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}
   message: >-
     {%- set ns = namespace(lines=[]) -%}
     {%- for g in games[:max_titles | int] -%}
       {%- if event_type == 'announced' -%}
         {%- set when = (as_timestamp(g.date) | timestamp_custom(texts.date)) if g.date else texts.tba -%}
         {%- set ns.lines = ns.lines + [g.title ~ ' (' ~ when ~ ')'] -%}
-      {%- elif event_type == 'leaving' and g.exit -%}
-        {%- set ns.lines = ns.lines + [g.title ~ ' (' ~ texts.until ~ ' '
-            ~ (as_timestamp(g.exit) | timestamp_custom(texts.date)) ~ ')'] -%}
+      {%- elif event_type in ['leaving', 'watchlist'] and g.exit -%}
+        {%- set until = texts.until ~ ' ' ~ (as_timestamp(g.exit) | timestamp_custom(texts.date)) -%}
+        {%- if kind == 'watchlist_final' -%}
+          {%- set left = (as_local(as_datetime(g.exit)).date() - now().date()).days -%}
+          {%- set until = until ~ ', ' ~ (texts.last_day if left <= 0 else texts.one_day_left
+              if left == 1 else texts.days_left | replace('{n}', left | string)) -%}
+        {%- endif -%}
+        {%- set ns.lines = ns.lines + [g.title ~ ' (' ~ until ~ ')'] -%}
       {%- else -%}
         {%- set ns.lines = ns.lines + [g.title] -%}
       {%- endif -%}
@@ -287,20 +334,21 @@ variables:
     {%- if is_test -%}
     {{ texts.test }}. {{ texts.test_message }}
     {%- else -%}
-    {{ texts[event_type] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}: {{ spoken }}.
+    {{ texts[kind] }}{{ ' (' ~ texts[platform] ~ ')' if texts[platform] else '' }}: {{ spoken }}.
     {%- endif %}
   image: >-
     {{ (games[0].hero or games[0].image) if games | count > 0 else '' }}
   url: >-
     {{ games[0].url if games | count == 1 else 'https://www.xbox.com/xbox-game-pass' }}
-  # One notification per kind and platform; each reminded game gets its own.
+  # One notification per kind and platform; each picked game gets its own, and the last
+  # call about a watched game replaces the first message about it.
   tag: >-
     xbox_game_pass_{{ platform }}_{{ event_type }}{{ '_' ~ games[0].id
-    if event_type == 'reminder' and games | count > 0 else '' }}
+    if personal and games | count > 0 else '' }}
 
 conditions:
   - condition: template
-    value_template: "{{ (is_test or games | count > 0) and not duplicate }}"
+    value_template: "{{ is_test or games | count > 0 }}"
   - condition: and
     conditions: !input extra_conditions
 

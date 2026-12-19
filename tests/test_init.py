@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 from datetime import timedelta
+from unittest.mock import patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from custom_components.xbox_game_pass.const import DOMAIN
+from custom_components.xbox_game_pass.const import DOMAIN, FILTER_ALL, LIST_CATALOG
 from custom_components.xbox_game_pass.diagnostics import async_get_config_entry_diagnostics
 
 from .conftest import FakeCatalog, make_entry, sigl
@@ -320,7 +322,7 @@ async def test_check_soon_after_an_arrival(
 async def test_filters_for_recommendations(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
 ) -> None:
-    """Genre, platform and rating narrow the recommendations."""
+    """Genre and platform narrow the recommendations."""
     await setup(hass, entry)
     recommendations = state(hass, entry, "sensor", "all", "recommendations")
     total = int(recommendations.state)
@@ -335,19 +337,119 @@ async def test_filters_for_recommendations(
     assert 0 < int(recommendations.state) < total
     assert all("Shooter" in g["genres"] for g in recommendations.attributes["games"])
 
-    rating = entity_id(hass, entry, "number", "all", "min_rating")
-    await hass.services.async_call(
-        "number", "set_value", {"entity_id": rating, "value": 4.5}, blocking=True
-    )
-    recommendations = state(hass, entry, "sensor", "all", "recommendations")
-    assert all(g["rating"] >= 4.5 for g in recommendations.attributes["games"])
-
     platform = entity_id(hass, entry, "select", "all", "platform_filter")
     await hass.services.async_call(
         "select", "select_option", {"entity_id": platform, "option": "ea_play"}, blocking=True
     )
     recommendations = state(hass, entry, "sensor", "all", "recommendations")
     assert all(g["game_pass"] == ["ea_play"] for g in recommendations.attributes["games"])
+
+
+async def test_recommendations_weigh_the_number_of_ratings(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """Five stars from one rating no longer lead: 4.95 from ten million does."""
+    console = sigl("console", LIST_CATALOG)
+    like = catalog.ids(console)[0]
+    for product_id, title, score, count in (
+        ("9TESTONEVOTE", "One Vote", 5.0, 1),
+        ("9TESTCROWD", "Crowd Favourite", 4.95, 10_000_000),
+    ):
+        catalog.add_product(
+            product_id,
+            like=like,
+            ProductTitle=title,
+            mobile={"ReviewScore": score, "ReviewCount": count},
+        )
+    added = ["9TESTONEVOTE", "9TESTCROWD"]
+    catalog.set_ids(console, [*added, *catalog.ids(console)])
+    # Without catalog details only the games of the other lists are read in full.
+    catalog.set_ids(CONSOLE_NEW, [*added, *catalog.ids(CONSOLE_NEW)])
+    await setup(hass, entry)
+
+    games = state(hass, entry, "sensor", "all", "recommendations").attributes["games"]
+    titles = [g["title"] for g in games]
+    assert titles[0] == "Crowd Favourite"
+    assert "One Vote" not in titles[:3]
+    # The weighted rating only orders the list: the games keep their own rating.
+    assert games[0]["rating"] == 4.95
+
+
+async def test_recommendations_are_well_rated_and_at_most_100(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """Games under a weighted 4.0, and those without a rating, are no recommendations."""
+    console = sigl("console", LIST_CATALOG)
+    like = catalog.ids(console)[0]
+    added = {
+        "9TESTPOOR": ("Poorly Rated", {"ReviewScore": 3.1, "ReviewCount": 50_000}),
+        "9TESTNONE": ("Never Rated", {"ReviewScore": 0, "ReviewCount": 0}),
+        "9TESTGOOD": ("Well Rated", {"ReviewScore": 4.6, "ReviewCount": 50_000}),
+    }
+    for product_id, (title, mobile) in added.items():
+        catalog.add_product(product_id, like=like, ProductTitle=title, mobile=mobile)
+    catalog.set_ids(console, [*added, *catalog.ids(console)])
+    catalog.set_ids(CONSOLE_NEW, [*added, *catalog.ids(CONSOLE_NEW)])
+    with patch("custom_components.xbox_game_pass.coordinator.RECOMMENDATIONS_MAX", 3):
+        await setup(hass, entry)
+        coordinator = entry.runtime_data
+        total, entries = coordinator.recommendations(0, 50)
+        assert total == len(entries) == 3
+        assert state(hass, entry, "sensor", "all", "recommendations").state == "3"
+        coordinator.filters["genre"] = "nothing like it"
+        assert coordinator.recommendations() == (0, [])
+        coordinator.filters["genre"] = FILTER_ALL
+
+    total, entries = coordinator.recommendations(0, 100)
+    titles = {e.game.title for e in entries}
+    assert "Well Rated" in titles
+    assert not titles & {"Poorly Rated", "Never Rated"}
+    assert all(e.game.rating is not None for e in entries)
+    assert total == len(entries) <= 100
+
+
+async def test_pages_of_recommendations(
+    hass: HomeAssistant,
+    catalog: FakeCatalog,
+    entry: MockConfigEntry,
+    hass_ws_client: WebSocketGenerator,
+) -> None:
+    """The sensor holds the first page; the dashboard asks for the next ones."""
+    await setup(hass, entry)
+    sensor = state(hass, entry, "sensor", "all", "recommendations")
+    total = int(sensor.state)
+    first = sensor.attributes["games"]
+    assert len(first) == min(total, 20)
+    client = await hass_ws_client(hass)
+
+    async def page(offset: int, **extra: int) -> dict:
+        await client.send_json_auto_id(
+            {"type": "xbox_game_pass/recommendations", "offset": offset, **extra}
+        )
+        return await client.receive_json()
+
+    answer = (await page(0))["result"]
+    assert answer["total"] == total
+    assert answer["games"] == first
+    _, ordered = entry.runtime_data.recommendations(0, total)
+    second = (await page(5, limit=5))["result"]["games"]
+    assert [g["id"] for g in second] == [e.game.id for e in ordered[5:10]]
+    assert (await page(total))["result"]["games"] == []
+    assert not (await page(0, limit=51))["success"]
+
+
+async def test_minimum_rating_is_gone(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """The number of 0.3 leaves the registry when the entry is set up."""
+    entry.add_to_hass(hass)
+    registry = er.async_get(hass)
+    old = registry.async_get_or_create(
+        "number", DOMAIN, f"{entry.entry_id}_all_min_rating", config_entry=entry
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert registry.async_get(old.entity_id) is None
 
 
 async def test_only_selected_platforms(hass: HomeAssistant, catalog: FakeCatalog) -> None:

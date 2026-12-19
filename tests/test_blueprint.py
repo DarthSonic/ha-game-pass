@@ -384,6 +384,8 @@ async def test_old_blueprint_is_repaired(
     client = await client_for(hass, hass_ws_client)
     assert await client.status() == {
         "listening": {"console": False, "pc": False, "ea_play": False},
+        "watchlist": {"console": False, "pc": False, "ea_play": False},
+        "watch_days": 3,
         "outdated": True,
     }
 
@@ -413,6 +415,8 @@ async def test_old_blueprint_is_repaired(
     assert ir.async_get(hass).async_get_issue(DOMAIN, ISSUE_BLUEPRINT_OUTDATED) is None
     assert await client.status() == {
         "listening": {"console": True, "pc": False, "ea_play": False},
+        "watchlist": {"console": True, "pc": False, "ea_play": False},
+        "watch_days": 3,
         "outdated": False,
     }
 

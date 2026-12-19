@@ -32,8 +32,14 @@ integration of Home Assistant, your own Xbox.
 - **Dashboard included.** Pick *Xbox Game Pass* when you add a dashboard. It fits screens from phones to
   TVs, and you can take control and change everything. A click on a game shows its screenshots,
   trailer and description.
-- **Reminders for single games.** In the details of an announced game, choose a platform and get one
-  message when the game arrives there.
+- **Watchlist.** Watch games from their details, or let the integration add the Game Pass games
+  installed on your Xbox. You hear when a watched game arrives (on the platforms you pick), when
+  Microsoft announces that it leaves, and a few days before it goes. The watchlist is a to-do list too.
+- **Which plan a game needs.** The lists and the details tag each game with the smallest plan that
+  has it, in the plan's colour.
+- **Better with the Xbox integration.** Set up the [Xbox integration](#recommended-the-xbox-integration)
+  of Home Assistant too, and the watchlist fills itself with the games on your console, and the
+  dashboard gets a view of your own Xbox.
 
 Requires Home Assistant 2026.11 or later.
 
@@ -61,6 +67,22 @@ configuration and restart Home Assistant.
 
 You can add the integration once per region and language.
 
+### Recommended: the Xbox integration
+
+This integration works on its own, from the public catalog. The
+[Xbox integration](https://www.home-assistant.io/integrations/xbox/) that comes with Home Assistant
+signs in to your Xbox account and adds what only your account knows. With both set up:
+
+- **The watchlist fills itself.** The Game Pass games installed on your consoles go on the
+  [watchlist](#installed-games): you hear when one of them is about to leave, without watching it
+  yourself.
+- **The dashboard gets *My Xbox*:** online status, what you are playing, gamerscore, friends, time in
+  game, and the free storage of the console with whether the new games fit on it.
+
+[![Open your Home Assistant instance and start setting up the Xbox integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox)
+
+Both can be set up in any order; this integration finds the Xbox integration on its own.
+
 ### Options
 
 *Settings → Devices & services → Xbox Game Pass → Configure.* The first step asks for your plan, the
@@ -69,7 +91,7 @@ second offers the platforms of that plan and the other options.
 | Option | Default | What it does |
 |---|---|---|
 | Your plan | Game Pass Ultimate | Which plan's games are shown and reported. |
-| Platforms | all platforms of the plan | Which catalogs are read. Each one gets a device. Setups from before 0.3 keep console, PC and EA Play; Ubisoft+ Classics is added here. |
+| Platforms | all platforms of the plan | Which catalogs are read. Each one gets a device. What you chose stays ticked; platforms a newly chosen plan adds are ticked too. Setups from before 0.3 keep console, PC and EA Play until you save here; with Ultimate, Ubisoft+ Classics is ticked. |
 | New games of the last weeks | 4 | How far back the *New games* sensors look. Microsoft lists about eight weeks. |
 | Include add-ons and season passes | off | Microsoft's "recently added" lists also contain add-ons. They are left out by default. |
 | Check every | 6 h | Time between two checks. One more check runs shortly after a known arrival or departure time, so news is never more than minutes late on those days. |
@@ -92,12 +114,13 @@ For Ultimate and PC Game Pass, Microsoft has lists of its own for new, announced
 games. For Premium and Essential the integration reads the plan's own catalog and new and announced
 games; games leave when Microsoft's leaving list says so or when the plan's own exit date is near,
 and the popular list is the one of Ultimate, narrowed to the plan. Essential has few announced games;
-often its list is empty.
+often its list is empty. Ubisoft+ Classics comes whole only with Ultimate; PC Game Pass and Premium
+hold some of its games, which show up in their PC and console lists.
 
 ## What you get
 
 Each platform device (*Game Pass Console*, *PC Game Pass*, *EA Play*, *Ubisoft+ Classics*, *Game Pass
-Overall*) has:
+Overall*; with Premium and Essential the PC device is *Game Pass PC*) has:
 
 | Entity | State | Attributes |
 |---|---|---|
@@ -110,13 +133,25 @@ Overall*) has:
 | Catalog size | number of games in the catalog | |
 | Value of new games | sum of the store prices of the new games | |
 | Schedule (calendar) | arrivals and departures as all-day events | |
-| News (event) | fires `added`, `announced`, `leaving` or `reminder` | `games`, `titles`, `count`, `platform`, for reminders `reminder_platform` |
+| News (event) | fires `added`, `announced`, `leaving`, `reminder` or `watchlist` | `games`, `titles`, `count`, `platform`; for reminders and the watchlist `reminder_platform` (on *Game Pass Overall* `reminder_platforms`), for the watchlist `stage` |
 
 The *Game Pass Overall* device also has the *Recommendations* sensor and its filters: *Genre filter*,
-*Platform filter*, *Minimum rating* and, for plans with cloud gaming, the switch *Cloud games only*.
-It also has the *Reminders* sensor: the number of
-[reminders](#reminders) (one per game and platform), with the games in `games` (each with
-`reminders`, the platforms, and `not_coming` once a game is no longer announced).
+*Platform filter* and, for plans with cloud gaming, the switch *Cloud games only*. The
+recommendations are the best games that match, at most 100, each with a weighted rating of at least
+4.0. The weighted rating counts how many people gave it, so that five stars from two ratings do not
+come before 4.8 from millions: each game's rating is drawn towards the mean of the catalog as if 100
+more people had rated it so. Games without a rating are no recommendations. Without a genre the
+100 best stand; within a genre usually fewer reach 4.0. The sensor's state counts them, its `games`
+attribute holds the first 20; the dashboard pages through the rest. The *Minimum rating* of 0.3 is
+gone: in a list that starts with the best it could only cut the end.
+And it has the [watchlist](#watchlist):
+
+| Entity | What it is |
+|---|---|
+| Watchlist (to-do list) | the watched games; tick off, remove, or add one by its title |
+| Watched games (sensor) | number of watched games not ticked off; `games` (each with `watch`: `coming`, `available`, `leaving` or `gone`, `reminders`: the platforms with an arrival reminder, `source`: `manual` or `installed`, `completed`, and `days_left` while it leaves) and `plan`, your plan. Before 0.4 it was called *Reminders*; its entity id stays. |
+| Watchlist: last call before departure (number) | days before a departure for the last call, 0 to 14, 3 by default; 0 sends none |
+| Watchlist: add installed games (switch) | only with a console platform; see [Installed games](#installed-games) |
 
 Every game in a `games` attribute has `id`, `title`, `image` (cover, 300 px), `hero` (wide picture),
 `url` (store page), `date`, `genres`, `rating` (0–5), `rating_count`, `platforms`, `cloud` (can be
@@ -156,11 +191,12 @@ any mix of targets:
 - **Text-to-speech:** a TTS engine and the speakers to use.
 - **Persistent notification** in Home Assistant.
 - **Your own actions,** with the variables `title`, `message`, `message_short`, `games`, `image`, `url`,
-  `platform` and `event_type`.
+  `platform`, `event_type` and `stage`.
 
-*Reminders for single games* is on by default; see [Reminders](#reminders). *Only games you can
-stream* leaves out games that have to be installed (reminders are always sent; PC Game Pass has no
-cloud gaming). Under *More options* you can add conditions (for example only when someone is home).
+*Reminders for single games* and *Departures of watched games* are on by default; see
+[Watchlist](#watchlist). *Only games you can stream* leaves out games that have to be installed
+(messages of the watchlist are always sent; PC Game Pass has no cloud gaming). Under *More options*
+you can add conditions (for example only when someone is home).
 A blueprint imported before 0.3 still works; re-import it to get the cloud option and the Ubisoft+
 Classics name in the title.
 
@@ -180,55 +216,109 @@ actions:
       message: "{{ trigger.to_state.attributes.titles | join(', ') }}"
 ```
 
-## Reminders
+## Watchlist
 
-Open an announced game in the dashboard and choose the platforms under *Remind me when it arrives*.
-A reminder is for one game on one platform: it is sent once, when the game is in that platform's Game
-Pass, and is then gone. A game coming to console and PC has a button for each; with both set you get
-one message per platform. *My reminders* in the *Coming & going* view lists them, and in the other
-lists a bell marks a game with a reminder for a platform the list shows it on.
+Open a game in the dashboard and press *Watch*. The watchlist is in the *Coming & going* view and, as
+the to-do list *Watchlist*, wherever Home Assistant shows to-do lists: tick a game off when you are
+done with it (it stays on the list and sends nothing more), remove it, or add a game by typing its
+title; it is looked up in the catalogs of your platforms. In the other lists a bookmark 🔖 marks a
+watched game, a bell 🔔 one with an arrival reminder.
 
-The reminder goes out through the notification blueprint, to the same targets as the other news, as a
-message of its own (*Reminder: now on Game Pass (Console)*). An automation that listens to a platform's
-*News* entity and to the one of *Game Pass Overall* sends it once. When no automation would send a
-reminder for a platform, the details of the game say so and offer to import the blueprint. If a
-reminded game is also new and the automation reports *Added to Game Pass*, both messages arrive.
+A watched game sends:
+
+- **When it arrives,** for the platforms you pick under *Remind me when it arrives* (announced games
+  only): one message per platform, once, when the game is in that platform's Game Pass
+  (*Reminder: now on Game Pass (Console)*). Picking a platform puts the game on the watchlist; after
+  the message it stays there.
+- **When Microsoft announces that it leaves:** *Watchlist: leaving Game Pass*, with the date.
+- **A last call** shortly before it leaves: *Watchlist: last days on Game Pass*, with the days left.
+  How many days before is set on the number *Watchlist: last call before departure* of the *Game Pass
+  Overall* device (3 by default, 0 for none). A departure announced inside these days gets only the
+  last call. If Microsoft moves the date, you hear of it again.
+
+A game you watch while the dashboard already shows its departure gets no announcement, only the last
+call, and none if you watch it inside the last days. For games added from your console, a known
+departure counts as new.
+
+The messages go out through the notification blueprint, to the same targets as the other news. An
+automation that listens to a platform's *News* entity and to the one of *Game Pass Overall* sends each
+message once; with the entity of *Game Pass Overall* alone, a game leaving console and PC gets one
+message for both. When no automation would send them, the details of the game say so and offer to
+import the blueprint. A watched game that is also in the general news (*Added to Game Pass*, *Leaving
+soon*) gets both messages.
 
 A game has arrived when Microsoft lists it as recently added for the platform, or in its catalog once
 its date has come; a game listed early waits for its date. For EA Play the date decides. A check runs
-shortly after a known arrival time, so a reminder is at most minutes late on that day, and a game that
-arrived while Home Assistant was off is reported at the first check. Reminders belong to the Home
-Assistant installation, not to a person, and are kept over restarts.
+shortly after a known arrival or departure time, so a message is at most minutes late on that day,
+and what happened while Home Assistant was off is reported at the first check. The watchlist belongs to
+the Home Assistant installation, not to a person, and is kept over restarts. Reminders set with 0.2
+or 0.3 are on the watchlist after the update.
 
-**Blueprint from before version 0.2:** automations made from it do not know reminders. Home Assistant
-then shows a repair under *Settings → Repairs*. It replaces the blueprint file with the version that
-comes with the integration and reloads the automations; their settings stay, and reminders are on. You
-can also re-import the blueprint yourself (*Settings → Automations & scenes → Blueprints → ⋮ →
-Re-import blueprint*).
+### Installed games
 
-Without the blueprint, trigger on `event_type: [reminder]`; `reminder_platform` names the platform.
+With the [Xbox integration](https://www.home-assistant.io/integrations/xbox/) of Home Assistant set up
+and a console platform chosen, the switch *Watchlist: add installed games* (on the device *Game Pass
+Overall*, under *Configuration*) is on from the start. Every 15 minutes the integration asks the Xbox
+integration which games are installed on your consoles (this works while a console is off) and puts
+those that are in your Game Pass console catalogs (console, EA Play, Ubisoft+ Classics) on the
+watchlist: games you can play now, about to leave, or announced (those get the arrival reminder for
+the console). A game that is already announced to leave when it is added gets its message right away,
+since you have not seen it in the dashboard. An uninstalled game leaves the list again unless you
+watched it yourself; a game you take off the list stays off while it is installed. When a console does
+not answer, nothing is taken off. Turning the switch off takes the added games off the list, and it
+stays off. Without the Xbox integration the switch finds no console and does nothing.
+
+**Blueprint from before version 0.4:** automations made from it send no watchlist messages (from before
+0.2, no reminders either). Home Assistant then shows a repair under *Settings → Repairs*. It replaces
+the blueprint file with the version that comes with the integration and reloads the automations; their
+settings stay, and reminders and watchlist messages are on. You can also re-import the blueprint
+yourself (*Settings → Automations & scenes → Blueprints → ⋮ → Re-import blueprint*).
+
+Without the blueprint, trigger on `event_type: [reminder, watchlist]`. `reminder_platform` names the
+platform; on the entity of *Game Pass Overall*, `reminder_platforms` lists them and
+`platform_entities` maps each to the news entity of its platform. For the watchlist, `stage` is
+`announced` or `final` (the last call).
 
 ## Dashboard
 
 *Settings → Dashboards → Add dashboard → Xbox Game Pass* (under *Community dashboards*). The
 dashboard finds the entities on its own and has four views:
 
-- **New:** the new games per platform with cover, date, genres, rating and cloud play.
-- **Coming & going:** announced games (with *Day One*), your [reminders](#reminders), games about to
-  leave with the days left, and a calendar.
-- **Discover:** recommendations with genre, platform, rating and cloud filters, the most popular
-  games, and catalog statistics.
+- **New:** the new games per platform with cover, date, genres, rating and cloud play. A platform
+  without new games comes last.
+- **Coming & going:** announced games (with *Day One*), your [watchlist](#watchlist), and games about
+  to leave with the days left, in three columns of equal width. The *Schedule* calendar entities stay
+  for a calendar card or the calendar of Home Assistant.
+- **Discover:** a bar over the whole width with genre, platform and cloud filters, and below it
+  the recommendations they choose, as wide and in columns, 20 a page with buttons at the top and
+  bottom right to page through all that match. Below them the most popular games on console and on
+  PC and the catalog statistics, in three columns of equal width.
 - **My Xbox** (only with the Xbox integration of Home Assistant): online status, what you are playing,
   gamerscore, friends, time in game over the last week, the console, free storage and whether the new
   games fit on it.
 
 **Click a game** (its cover or its title) to open its details: a carousel of screenshots and
 trailers (with sound, in current browsers and the Companion apps), the full description,
-genres, rating, platforms, the plans that hold the game, size, age rating and store price, and a link
-to the store page. The details
+genres, rating, platforms, the plans that hold the game, size, age rating and store price, a link
+to the store page, and the buttons *Watch* and *Remind me when it arrives*. The details
 are fetched when you open a game and kept for a day, so they do not fill the database. Swipe, use the
 arrows or the arrow keys to move through the pictures; *Close*, Esc or a click outside closes it. On
 phones the details fill the screen.
+
+The lists and the details tag each game with the smallest plan that has it: *Essential & up*,
+*Premium & up*, *PC Game Pass & up*, *Ultimate / PC Game Pass* (on console with Ultimate, on PC with
+PC Game Pass) or *Ultimate only*. With Essential the lists leave the tag out, since all their games are
+in it. The tags have the colours of the plans on xbox.com, cloud games get a sky-blue *Cloud* tag, and
+the rating shows as stars. In the lists the rating and the platforms have a line of their own under
+the date and the genres, and the tags one more; in the details genres, plans and platforms are tags
+as well. Console, PC and cloud carry their icon. PC Game Pass counts only for games that run on PC:
+Microsoft also gives its pass to some games the store has for consoles only. A trailer starts with a
+tap on its play button and loads only then.
+
+A theme can change the colours with these variables: `xgp-essential-color`, `xgp-premium-color`,
+`xgp-pc-game-pass-color`, `xgp-ultimate-color`, `xgp-cloud-color` and `xgp-star-color`. In the lists
+the tags are a little darker than in the details, so they stand back; `xgp-tag-brightness` sets how
+much (default `0.8`, `1` for full colour).
 
 ![The details of a game: trailer, rating, platforms, developer, size, age rating, store price and description](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/details.jpg)
 
@@ -245,9 +335,14 @@ strategy:
   type: custom:xbox-game-pass
   # entry_id: <id>     which entry, if you set up several regions
   # my_xbox: false     leave out the My Xbox view
-  # max_columns: 4     most columns on wide screens
+  # max_columns: 4     most columns on wide screens (Coming & going and Discover: three at most)
   # layout: grid       game lists as cover grids instead of lists
+  # sponsor: false     leave out the footer with the links to support the project
 ```
+
+Each view ends in a footer across its whole width with two links to support the project, on GitHub
+Sponsors and on Ko-fi. The buttons are drawn by the dashboard itself, so it loads nothing from other
+sites; `sponsor: false` leaves the footer out.
 
 With `layout: grid` the lists become grids of covers, here the *Discover* view:
 
@@ -263,12 +358,16 @@ type: custom:xbox-game-pass-games
 entity: sensor.game_pass_console_new_games   # any sensor of this integration with "games"
 layout: list            # or grid: a grid of covers
 limit: 10               # optional: at most this many games
+page_size: 20           # optional: this many a page, with buttons to page through the rest
 show_platforms: true    # optional: which Game Pass platforms each game is on
 title: New on console   # optional
 ```
 
 The card finds out from the sensor what kind of list it shows (new, coming, leaving, popular,
-recommendations, reminders); `kind:` sets it by hand.
+recommendations, or `reminders` for the watchlist); `kind:` sets it by hand. A card at least
+640 px wide puts the list in columns, as many as fit. With `page_size`, the card shows that many
+games at a time and pages through the rest; for the recommendations it asks Home Assistant for
+each further page, for the filters as they are set.
 
 **Time played:** a *History stats* helper on the Xbox integration's *In game* sensor counts your hours
 per day or week (*Settings → Devices & services → Helpers → Create helper → History stats*).
@@ -279,7 +378,9 @@ The integration only reads public catalog data from `catalog.gamepass.com`; it s
 and needs no sign-in. Pictures and trailers in the dashboard load in your browser straight from
 Microsoft's image and video servers. The trailer player ([hls.js](https://github.com/video-dev/hls.js))
 comes with the integration and loads from your Home Assistant, not from the internet. These endpoints are not documented by Microsoft and can change; when they do, the
-entities keep their last data and the logs say what failed.
+entities keep their last data and the logs say what failed. With *Watchlist: add installed games* on,
+the list of installed games comes from the Xbox integration of Home Assistant, which reads it with
+your Microsoft account; this integration only compares it with the catalogs and sends it nowhere.
 
 This project is not affiliated with or endorsed by Microsoft. Xbox and Game Pass are trademarks of
 Microsoft. Game titles and images belong to their owners and are shown as the store shows them.
@@ -291,10 +392,23 @@ PC Game Pass, Premium oder Essential) für Konsole, PC, EA Play und Ubisoft+ Cla
 und zusammen. Empfehlungen und Meldungen lassen sich auf Cloud-Spiele beschränken. Der Blueprint schickt die Meldung an Handy, Benachrichtigungs-
 Entitäten, TV, Alexa, Sprachausgabe oder eigene Aktionen. Das Dashboard findest du unter
 *Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Game Pass*; ein Klick auf ein Spiel zeigt
-Screenshots, Trailer und Beschreibung. Bei angekündigten Spielen setzt du dort eine Erinnerung je
-Plattform: Sobald das Spiel auf dieser Plattform im Game Pass ist, kommt einmal eine Meldung, an
-dieselben Ziele wie die anderen Meldungen. Alle Texte gibt es auf Deutsch, wenn Home Assistant auf
-Deutsch eingestellt ist.
+Screenshots, Trailer und Beschreibung, das nötige Abo („ab Premium“, „nur Ultimate“ … in der Farbe des
+Abos, auch in den Listen) und den Knopf
+*Merken*. Gemerkte Spiele stehen auf der *Merkliste* (im Dashboard und als To-do-Liste). Du bekommst
+eine Meldung, wenn Microsoft ihren Abgang ankündigt, und noch einmal kurz davor; wie viele Tage
+vorher, stellst du an der Entität *Merkliste: letzte Erinnerung vor dem Abgang* ein (Standard 3).
+Bei angekündigten Spielen wählst du zusätzlich Plattformen für eine Meldung, sobald das Spiel dort im
+Game Pass ist.
+
+Empfehlenswert dazu ist die [Xbox-Integration](https://www.home-assistant.io/integrations/xbox/), die
+Home Assistant mitbringt: Mit ihr kommen die auf deiner Konsole installierten Game-Pass-Spiele von
+selbst auf die Merkliste (Schalter *Merkliste: installierte Spiele übernehmen* am Gerät *Game Pass
+gesamt*, von Anfang an an), und das Dashboard bekommt die Seite *Meine Xbox* mit Online-Status,
+aktuellem Spiel, Gamerscore, Spielzeit und freiem Speicher der Konsole. Alle Meldungen gehen an
+dieselben Ziele wie die anderen. Jede Dashboard-Seite
+endet mit einer Fußzeile mit zwei Links, über die du das Projekt unterstützen kannst (GitHub Sponsors
+und Ko-fi); `sponsor: false` in der Strategie blendet sie aus. Alle Texte gibt es auf Deutsch, wenn
+Home Assistant auf Deutsch eingestellt ist.
 
 ## Support
 

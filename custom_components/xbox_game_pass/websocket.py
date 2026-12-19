@@ -1,4 +1,4 @@
-"""Websocket commands of the dashboard: details of a game and reminders."""
+"""Websocket commands of the dashboard: details of a game, the watchlist and reminders."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import probatio
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from .const import DOMAIN, SOURCE_PLATFORMS
-from .coordinator import ReminderError
+from .const import DOMAIN, EVENT_WATCHLIST, SOURCE_PLATFORMS
+from .coordinator import RECOMMENDATIONS_LIMIT, ReminderError
 from .notifications import async_outdated_blueprints, reminder_listeners
 
 if TYPE_CHECKING:
@@ -17,7 +17,11 @@ if TYPE_CHECKING:
 
 COMMAND_GAME_DETAILS = f"{DOMAIN}/game_details"
 COMMAND_SET_REMINDER = f"{DOMAIN}/set_reminder"
+COMMAND_SET_WATCH = f"{DOMAIN}/set_watch"
 COMMAND_REMINDER_STATUS = f"{DOMAIN}/reminder_status"
+COMMAND_RECOMMENDATIONS = f"{DOMAIN}/recommendations"
+# Most games of one page of recommendations.
+MAX_PAGE = 50
 
 
 @callback
@@ -25,7 +29,9 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register the commands; works before the websocket API itself is loaded."""
     websocket_api.async_register_command(hass, ws_game_details)
     websocket_api.async_register_command(hass, ws_set_reminder)
+    websocket_api.async_register_command(hass, ws_set_watch)
     websocket_api.async_register_command(hass, ws_reminder_status)
+    websocket_api.async_register_command(hass, ws_recommendations)
 
 
 def _coordinators(hass: HomeAssistant, msg: dict[str, Any]) -> list[GamePassCoordinator]:
@@ -82,7 +88,14 @@ async def ws_set_reminder(
         except ReminderError as err:
             connection.send_error(msg["id"], err.code, str(err))
             return
-        connection.send_result(msg["id"], {"game_id": msg["game_id"], "reminders": platforms})
+        connection.send_result(
+            msg["id"],
+            {
+                "game_id": msg["game_id"],
+                "reminders": platforms,
+                "watched": coordinator.watch_item(msg["game_id"]) is not None,
+            },
+        )
         return
     connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown game")
 
@@ -103,6 +116,85 @@ async def ws_reminder_status(
         connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "No Game Pass entry")
         return
     coordinator = coordinators[0]
-    listening = reminder_listeners(hass, coordinator.config_entry.entry_id, coordinator.platforms)
+    entry_id = coordinator.config_entry.entry_id
+    listening = reminder_listeners(hass, entry_id, coordinator.platforms)
+    watching = reminder_listeners(hass, entry_id, coordinator.platforms, EVENT_WATCHLIST)
     outdated = await async_outdated_blueprints(hass)
-    connection.send_result(msg["id"], {"listening": listening, "outdated": bool(outdated)})
+    connection.send_result(
+        msg["id"],
+        {
+            "listening": listening,
+            "watchlist": watching,
+            "watch_days": coordinator.watch_days,
+            "outdated": bool(outdated),
+        },
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): COMMAND_RECOMMENDATIONS,
+        probatio.Required("offset"): probatio.All(int, probatio.Range(min=0)),
+        probatio.Optional("limit", default=RECOMMENDATIONS_LIMIT): probatio.All(
+            int, probatio.Range(min=1, max=MAX_PAGE)
+        ),
+        probatio.Optional("entry_id"): str,
+    }
+)
+@callback
+def ws_recommendations(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """One page of the recommendations, for the filters as they are set now.
+
+    The sensor holds the first page; the dashboard pages through the others with this.
+    """
+    coordinators = _coordinators(hass, msg)
+    if not coordinators:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "No Game Pass entry")
+        return
+    coordinator = coordinators[0]
+    total, entries = coordinator.recommendations(msg["offset"], msg["limit"])
+    connection.send_result(
+        msg["id"],
+        {
+            "total": total,
+            "offset": msg["offset"],
+            "games": [coordinator.attributes(e) for e in entries],
+        },
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): COMMAND_SET_WATCH,
+        probatio.Required("game_id"): str,
+        probatio.Required("enabled"): bool,
+        probatio.Optional("entry_id"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_set_watch(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Put a game on the watchlist or take it off."""
+    game_id = msg["game_id"]
+    for coordinator in _coordinators(hass, msg):
+        # A game can be taken off also when it is no longer known.
+        if not coordinator.has_game(game_id) and coordinator.watch_item(game_id) is None:
+            continue
+        try:
+            item = await coordinator.async_set_watch(game_id, msg["enabled"])
+        except ReminderError as err:
+            connection.send_error(msg["id"], err.code, str(err))
+            return
+        connection.send_result(
+            msg["id"],
+            {
+                "game_id": game_id,
+                "watched": item is not None,
+                "reminders": coordinator.reminded_platforms(game_id),
+            },
+        )
+        return
+    connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "Unknown game")

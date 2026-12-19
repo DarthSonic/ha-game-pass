@@ -143,15 +143,17 @@ class Game:
 
         A game that can be played now lists the plans that hold it now: a later date
         of Premium does not put it there yet. An announced game lists the plans it
-        comes to.
+        comes to. PC Game Pass only counts for a game that runs on PC: Microsoft also
+        puts its pass on games the store has for consoles only.
         """
         now = now or dt_util.utcnow()
         own = [self.passes[pid] for pid in ULTIMATE_EXIT_PASSES if pid in self.passes]
         coming = bool(own) and not any(d.entry is not None and d.entry <= now for d in own)
+        no_pc = bool(self.platforms) and PLATFORM_PC not in self.platforms
         result = [TIER_ULTIMATE]
         for tier in TIERS:
             dates = self.passes.get(TIER_PASS[tier])
-            if tier == TIER_ULTIMATE or dates is None:
+            if tier == TIER_ULTIMATE or dates is None or (tier == TIER_PC and no_pc):
                 continue
             if dates.exit is not None and dates.exit <= now:
                 continue

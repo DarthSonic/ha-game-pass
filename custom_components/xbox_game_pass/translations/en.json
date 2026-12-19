@@ -79,6 +79,7 @@
   "device": {
     "console": { "name": "Game Pass Console" },
     "pc": { "name": "PC Game Pass" },
+    "plan_pc": { "name": "Game Pass PC" },
     "ea_play": { "name": "EA Play" },
     "ubisoft": { "name": "Ubisoft+ Classics" },
     "all": { "name": "Game Pass Overall" }
@@ -96,7 +97,8 @@
               "added": "Added",
               "announced": "Announced",
               "leaving": "Leaving soon",
-              "reminder": "Reminder"
+              "reminder": "Reminder",
+              "watchlist": "Watchlist"
             }
           },
           "platform": { "name": "Platform" },
@@ -104,12 +106,18 @@
           "titles": { "name": "Titles" },
           "games": { "name": "Games" },
           "reminder_platform": { "name": "Platform of the reminder" },
-          "platform_entity_id": { "name": "Entity of the platform" }
+          "reminder_platforms": { "name": "Platforms of the reminder" },
+          "stage": {
+            "name": "Stage",
+            "state": { "announced": "Departure announced", "final": "Last call" }
+          },
+          "platform_entity_id": { "name": "Entity of the platform" },
+          "platform_entities": { "name": "Entities of the platforms" }
         }
       }
     },
     "number": {
-      "min_rating": { "name": "Minimum rating" }
+      "watch_days": { "name": "Watchlist: last call before departure" }
     },
     "select": {
       "genre_filter": {
@@ -128,7 +136,11 @@
       }
     },
     "switch": {
-      "cloud_filter": { "name": "Cloud games only" }
+      "cloud_filter": { "name": "Cloud games only" },
+      "watch_installed": { "name": "Watchlist: add installed games" }
+    },
+    "todo": {
+      "watchlist": { "name": "Watchlist" }
     },
     "sensor": {
       "new_games": { "name": "New games", "unit_of_measurement": "games" },
@@ -140,12 +152,21 @@
       "catalog_size": { "name": "Catalog size", "unit_of_measurement": "games" },
       "new_games_value": { "name": "Value of new games" },
       "recommendations": { "name": "Recommendations", "unit_of_measurement": "games" },
-      "reminders": { "name": "Reminders", "unit_of_measurement": "reminders" }
+      "reminders": { "name": "Watched games", "unit_of_measurement": "games" }
     }
   },
   "exceptions": {
     "update_failed": {
       "message": "The Game Pass catalog could not be read: {error}"
+    },
+    "watch_no_match": {
+      "message": "No game called \"{title}\" was found in the chosen Game Pass catalogs. Type its title as the store shows it."
+    },
+    "watch_unknown_item": {
+      "message": "This game is no longer on the watchlist."
+    },
+    "watch_rename": {
+      "message": "The title of a watched game cannot be changed."
     }
   },
   "issues": {
@@ -155,7 +176,7 @@
         "step": {
           "confirm": {
             "title": "Update the Game Pass notification blueprint",
-            "description": "Your automation uses an older version of the blueprint **Xbox Game Pass – news notification**, so it sends no reminders for single games.\n\nThis repair replaces the blueprint file ({paths}) with the version that comes with the integration and reloads the automations. The settings of your automations stay as they are; reminders are switched on afterwards."
+            "description": "Your automation uses an older version of the blueprint **Xbox Game Pass – news notification**, so it sends no reminders for the games on your watchlist.\n\nThis repair replaces the blueprint file ({paths}) with the version that comes with the integration and reloads the automations. The settings of your automations stay as they are; reminders and the departures of watched games are switched on afterwards."
           }
         },
         "abort": {

@@ -10,19 +10,28 @@
  *   type: custom:xbox-game-pass
  *   entry_id: <config entry id>   which Game Pass entry, when there are several
  *   my_xbox: false                leave out the view of the Xbox integration
- *   max_columns: 4                most columns of the views on wide screens
+ *   max_columns: 4                most columns of the views on wide screens (Coming & going
+ *                                 and Discover take three at most: equal parts of the width)
  *   layout: grid                  game lists as cover grids instead of lists
+ *   sponsor: false                leave out the footer with the links to support the project
  *
  * Game list card:
  *   type: custom:xbox-game-pass-games
  *   entity: sensor.game_pass_console_new_games   any sensor with a "games" attribute
  *   layout: list | grid           list rows (default) or a grid of covers
  *   limit: 10                     show at most this many games
- *   show_platforms: true          which Game Pass platforms each game is on
- *   kind: new | coming | leaving | popular | recommendations | reminders   (found from the entity)
+ *   page_size: 20                 this many games a page, with buttons top and bottom right to
+ *                                 page through the rest (the recommendations ask Home
+ *                                 Assistant for each further page)
+ *   show_platforms: true         which Game Pass platforms each game is on
+ *   kind: new | coming | leaving | popular | recommendations | reminders   (found from the entity;
+ *         "reminders" is the watchlist, the name of its sensor before 0.4)
  *   title: My games               a card title
- * A click on a game opens its details: screenshots, trailers, description and facts. For an
- * announced game the details also set a reminder per platform; a bell marks reminded games.
+ * A card from 640 px wide puts the list rows in columns, as many as fit.
+ * A click on a game opens its details: screenshots, trailers, description and facts. There a
+ * game is put on the watchlist and, when it is announced, gets a reminder per platform. In the
+ * lists a bookmark marks watched games and a bell reminded ones; a tag says which plan a game
+ * needs.
  */
 
 const DOMAIN = "xbox_game_pass";
@@ -30,6 +39,11 @@ const PLATFORMS = ["console", "pc", "ea_play", "ubisoft", "all"];
 const SOURCE_PLATFORMS = ["console", "pc", "ea_play", "ubisoft"];
 const MAX_GAMERS = 6;
 const CARD_TYPE = "xbox-game-pass-games";
+const SUPPORT_TYPE = "xbox-game-pass-support";
+const SUPPORT_LINKS = {
+  github: "https://github.com/sponsors/DarthSonic",
+  kofi: "https://ko-fi.com/darthsonic",
+};
 
 const ICONS = {
   console: "mdi:gamepad-variant",
@@ -46,6 +60,9 @@ const TIER_NAMES = {
   premium: "Premium",
   essential: "Essential",
 };
+// From the smallest plan to the largest: each one has the games of the one before it
+// (on PC: Essential, Premium, PC Game Pass, Ultimate; on console without PC Game Pass).
+const TIER_ORDER = ["essential", "premium", "pc_game_pass", "ultimate"];
 
 // The platforms a game runs on; product names, the same in every language.
 const DEVICE_NAMES = {
@@ -54,6 +71,16 @@ const DEVICE_NAMES = {
   pc: "PC",
   cloud: "Cloud",
   handheld: "Handheld",
+};
+
+// Icons of Home Assistant (Material Design Icons) for platforms and devices. EA Play,
+// Ubisoft+ and handhelds have none there that fits, so they stay text.
+const PLATFORM_ICONS = { console: "mdi:microsoft-xbox", pc: "mdi:monitor" };
+const DEVICE_ICONS = {
+  xbox_series: "mdi:microsoft-xbox",
+  xbox_one: "mdi:microsoft-xbox",
+  pc: "mdi:monitor",
+  cloud: "mdi:cloud",
 };
 
 const KIND_BY_KEY = {
@@ -83,8 +110,8 @@ const TEXT = {
     newOn: "New on {platform}",
     coming: "Coming soon",
     leaving: "Leaving soon",
-    calendar: "Calendar",
-    filters: "Filters",
+    // The bar stands over all columns but filters only the recommendations: the heading says so.
+    filters: "Filters for recommendations",
     recommendations: "Recommendations",
     popular: "Most popular on {platform}",
     catalog: "Catalog",
@@ -92,16 +119,42 @@ const TEXT = {
     nextArrival: "Next",
     nextDeparture: "Leaving",
     newBadge: "New",
-    reminders: "My reminders",
+    reminders: "Watchlist",
     emptyList: {
       new: "No new games in the last {weeks} weeks.",
       coming: "Nothing announced right now.",
       leaving: "No game is leaving soon.",
       popular: "No list right now.",
       recommendations: "No game matches these filters.",
-      reminders: "No reminders yet. Open an announced game and pick a platform under “Remind me”.",
+      reminders:
+        "Nothing on your watchlist yet. Open a game and tap “Watch”, or let the watchlist " +
+        "add the games installed on your console.",
     },
     notComing: "no longer announced",
+    watch: {
+      add: "Watch",
+      added: "Watching",
+      failed: "The watchlist could not be changed.",
+      available: "on Game Pass",
+      availableStatus: "On Game Pass",
+      gone: "not on Game Pass",
+      goneStatus: "Not on Game Pass",
+      installed: "installed",
+      done: "done",
+      note: "You get a message when Microsoft announces that it leaves Game Pass, and {n} days before.",
+      noteOne: "You get a message when Microsoft announces that it leaves Game Pass, and a day before.",
+      noteNone: "You get a message when Microsoft announces that it leaves Game Pass.",
+      missing:
+        "Messages for the watchlist are sent by an automation made from the blueprint " +
+        "“Xbox Game Pass – news notification”. None of them sends them yet.",
+    },
+    plan: {
+      essential: "Essential & up",
+      premium: "Premium & up",
+      pc_game_pass: "PC Game Pass & up",
+      both: "Ultimate / PC Game Pass",
+      ultimate: "Ultimate only",
+    },
     remind: {
       label: "Remind me when it arrives:",
       failed: "The reminder could not be saved.",
@@ -119,12 +172,20 @@ const TEXT = {
       repairs: "Open Repairs",
     },
     unavailable: "The game list is not available right now.",
+    pager: {
+      page: "Page {page} of {pages}",
+      previous: "Previous page",
+      next: "Next page",
+      failed: "This page could not be loaded.",
+    },
     tba: "date to be announced",
     dayOne: "Day One",
     daysLeft: "{n} days left",
     lastDay: "last day",
     until: "until",
     cloud: "Cloud",
+    stars: "{n} of 5 stars",
+    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
     details: {
       since: "On Game Pass since {date}",
       comes: "Joins Game Pass on {date}",
@@ -152,6 +213,7 @@ const TEXT = {
       screenshot: "Screenshot {n} of {total}",
       trailer: "Trailer",
       trailerFailed: "This trailer cannot be played here.",
+      play: "Play {title}",
     },
     form: {
       entity: "Game list (sensor)",
@@ -159,6 +221,7 @@ const TEXT = {
       list: "List",
       grid: "Covers",
       limit: "Most games",
+      page_size: "Games per page (pages through the rest)",
       show_platforms: "Show Game Pass platforms",
       title: "Title",
     },
@@ -186,8 +249,7 @@ const TEXT = {
     newOn: "Neu: {platform}",
     coming: "Kommt demnächst",
     leaving: "Verlässt bald den Game Pass",
-    calendar: "Kalender",
-    filters: "Filter",
+    filters: "Filter für Empfehlungen",
     recommendations: "Empfehlungen",
     popular: "Am beliebtesten: {platform}",
     catalog: "Katalog",
@@ -195,7 +257,7 @@ const TEXT = {
     nextArrival: "Nächstes",
     nextDeparture: "Abgang",
     newBadge: "Neu",
-    reminders: "Meine Erinnerungen",
+    reminders: "Merkliste",
     emptyList: {
       new: "Keine neuen Spiele in den letzten {weeks} Wochen.",
       coming: "Gerade ist nichts angekündigt.",
@@ -203,9 +265,34 @@ const TEXT = {
       popular: "Gerade keine Liste.",
       recommendations: "Kein Spiel passt zu diesen Filtern.",
       reminders:
-        "Noch keine Erinnerungen. Öffne ein angekündigtes Spiel und wähle unter „Erinnern“ eine Plattform.",
+        "Noch nichts auf der Merkliste. Öffne ein Spiel und tippe auf „Merken“, oder lass die " +
+        "Merkliste die auf deiner Konsole installierten Spiele übernehmen.",
     },
     notComing: "nicht mehr angekündigt",
+    watch: {
+      add: "Merken",
+      added: "Gemerkt",
+      failed: "Die Merkliste konnte nicht geändert werden.",
+      available: "im Game Pass",
+      availableStatus: "Im Game Pass",
+      gone: "nicht im Game Pass",
+      goneStatus: "Nicht im Game Pass",
+      installed: "installiert",
+      done: "erledigt",
+      note: "Du bekommst eine Meldung, sobald Microsoft den Abgang ankündigt, und {n} Tage vorher.",
+      noteOne: "Du bekommst eine Meldung, sobald Microsoft den Abgang ankündigt, und einen Tag vorher.",
+      noteNone: "Du bekommst eine Meldung, sobald Microsoft den Abgang ankündigt.",
+      missing:
+        "Meldungen zur Merkliste verschickt eine Automation aus dem Blueprint „Xbox Game Pass – " +
+        "news notification“. Noch verschickt keine sie.",
+    },
+    plan: {
+      essential: "ab Essential",
+      premium: "ab Premium",
+      pc_game_pass: "ab PC Game Pass",
+      both: "Ultimate / PC Game Pass",
+      ultimate: "nur Ultimate",
+    },
     remind: {
       label: "Erinnern, sobald es da ist:",
       failed: "Die Erinnerung konnte nicht gespeichert werden.",
@@ -224,12 +311,20 @@ const TEXT = {
       repairs: "Reparaturen öffnen",
     },
     unavailable: "Die Spieleliste ist gerade nicht verfügbar.",
+    pager: {
+      page: "Seite {page} von {pages}",
+      previous: "Vorherige Seite",
+      next: "Nächste Seite",
+      failed: "Diese Seite konnte nicht geladen werden.",
+    },
     tba: "Termin offen",
     dayOne: "Day One",
     daysLeft: "noch {n} Tage",
     lastDay: "letzter Tag",
     until: "bis",
     cloud: "Cloud",
+    stars: "{n} von 5 Sternen",
+    support: { github: "Auf GitHub sponsern", kofi: "Auf Ko-fi unterstützen" },
     details: {
       since: "Seit {date} im Game Pass",
       comes: "Ab {date} im Game Pass",
@@ -257,6 +352,7 @@ const TEXT = {
       screenshot: "Screenshot {n} von {total}",
       trailer: "Trailer",
       trailerFailed: "Dieser Trailer lässt sich hier nicht abspielen.",
+      play: "{title} abspielen",
     },
     form: {
       entity: "Spieleliste (Sensor)",
@@ -264,6 +360,7 @@ const TEXT = {
       list: "Liste",
       grid: "Cover",
       limit: "Höchstens so viele Spiele",
+      page_size: "Spiele je Seite (blättert durch den Rest)",
       show_platforms: "Game-Pass-Plattformen zeigen",
       title: "Titel",
     },
@@ -371,17 +468,33 @@ function markdown(content) {
   return { type: "markdown", content };
 }
 
-function gamesCard(entity, kind, { showPlatforms = false, limit = 0, layout = "list" } = {}) {
+function gamesCard(
+  entity, kind, { showPlatforms = false, limit = 0, layout = "list", pageSize = 0, wide = false } = {},
+) {
   const card = { type: `custom:${CARD_TYPE}`, entity, kind, show_platforms: showPlatforms };
   if (limit) card.limit = limit;
+  if (pageSize) card.page_size = pageSize;
   if (layout === "grid") card.layout = "grid";
+  // As wide as its section, however many columns that spans.
+  if (wide) card.grid_options = { columns: "full" };
   return card;
+}
+
+// Columns of the views whose sections share the whole width in equal parts: three lists
+// side by side, and the bars above them as wide as all three.
+function thirds(options) {
+  return Math.min(3, options.maxColumns);
 }
 
 function section(cards, columnSpan) {
   const result = { type: "grid", cards };
   if (columnSpan) result.column_span = columnSpan;
   return result;
+}
+
+function supportSection(columns) {
+  // The footer of a view: a section as wide as the view, below all others.
+  return section([{ type: `custom:${SUPPORT_TYPE}`, grid_options: { columns: "full" } }], columns);
 }
 
 function badge(entity, name) {
@@ -399,25 +512,26 @@ function setupView(T) {
 
 /* --- views ---------------------------------------------------------------------- */
 
-function newView(gp, T, platforms, options) {
-  const badges = [];
-  for (const platform of platforms) {
-    const sensor = gp[platform]?.new_games;
-    if (sensor) badges.push(badge(sensor, `${T.newBadge}: ${T.platform[platform]}`));
-  }
+function newView(hass, gp, T, platforms, options) {
+  // A platform without new games goes to the end, in the columns and the badges alike: its
+  // empty column should not stand before one with games. An unknown count keeps its place.
+  const empty = (platform) => Number(hass.states?.[gp[platform].new_games]?.state) === 0;
+  const order = platforms
+    .filter((platform) => gp[platform]?.new_games)
+    .sort((a, b) => empty(a) - empty(b));
+
+  const badges = order.map((p) => badge(gp[p].new_games, `${T.newBadge}: ${T.platform[p]}`));
   if (gp.all?.next_arrival) badges.push(badge(gp.all.next_arrival, T.nextArrival));
   if (gp.all?.next_departure) badges.push(badge(gp.all.next_departure, T.nextDeparture));
 
-  const sections = platforms
-    .filter((platform) => gp[platform]?.new_games)
-    .map((platform) =>
-      section([
-        heading(fill(T.newOn, { platform: T.platform[platform] }), ICONS[platform], [
-          { type: "entity", entity: gp[platform].new_games, show_state: true, show_icon: false },
-        ]),
-        gamesCard(gp[platform].new_games, "new", { layout: options.layout }),
+  const sections = order.map((platform) =>
+    section([
+      heading(fill(T.newOn, { platform: T.platform[platform] }), ICONS[platform], [
+        { type: "entity", entity: gp[platform].new_games, show_state: true, show_icon: false },
       ]),
-    );
+      gamesCard(gp[platform].new_games, "new", { layout: options.layout }),
+    ]),
+  );
   return {
     title: T.views.new,
     path: "new",
@@ -446,7 +560,7 @@ function upcomingView(gp, T, platforms, options) {
   if (all.reminders) {
     sections.push(
       section([
-        heading(T.reminders, "mdi:bell-outline", [
+        heading(T.reminders, "mdi:bookmark-outline", [
           { type: "entity", entity: all.reminders, show_state: true, show_icon: false },
         ]),
         gamesCard(all.reminders, "reminders", { showPlatforms: true, layout: options.layout }),
@@ -463,62 +577,59 @@ function upcomingView(gp, T, platforms, options) {
       ]),
     );
   }
-  const calendars = platforms.map((p) => gp[p]?.calendar).filter(Boolean);
-  if (calendars.length) {
-    sections.push(
-      section(
-        [
-          heading(T.calendar, "mdi:calendar-month"),
-          { type: "calendar", entities: calendars, initial_view: "dayGridMonth" },
-        ],
-        2,
-      ),
-    );
-  }
   return {
     title: T.views.upcoming,
     path: "upcoming",
     icon: "mdi:calendar-clock",
     type: "sections",
-    max_columns: options.maxColumns,
+    max_columns: thirds(options),
     sections,
   };
 }
 
+function filterTile(entity, features, position = "bottom") {
+  // As wide as one column of the view and named without the device ("Game Pass Overall
+  // …"), so that neither the name nor the chosen value is cut off. The cloud switch is one
+  // row high with its toggle beside the name.
+  return { type: "tile", entity, name: { type: "entity" }, features, features_position: position,
+           vertical: false, grid_options: { columns: 12 } };
+}
+
 function discoverView(gp, T, platforms, options) {
   const all = gp.all || {};
+  const columns = thirds(options);
   const sections = [];
-  const filters = [heading(T.filters, "mdi:filter-variant")];
-  if (all.genre_filter) {
-    filters.push({ type: "tile", entity: all.genre_filter, features: [{ type: "select-options" }],
-                   features_position: "bottom", vertical: false });
-  }
+  // The filters are a bar over the whole width, and below it the recommendations they
+  // choose, as wide: side by side on wide screens, one under the other on a phone. Below
+  // them the popular lists and the catalog share the width in equal parts.
+  const filters = [];
+  if (all.genre_filter) filters.push(filterTile(all.genre_filter, [{ type: "select-options" }]));
   if (all.platform_filter && platforms.length > 1) {
-    filters.push({ type: "tile", entity: all.platform_filter, features: [{ type: "select-options" }],
-                   features_position: "bottom", vertical: false });
-  }
-  if (all.min_rating) {
-    filters.push({ type: "tile", entity: all.min_rating,
-                   features: [{ type: "numeric-input", style: "slider" }],
-                   features_position: "bottom", vertical: false });
+    filters.push(filterTile(all.platform_filter, [{ type: "select-options" }]));
   }
   // Only plans with cloud gaming have the switch.
-  if (all.cloud_filter) {
-    filters.push({ type: "tile", entity: all.cloud_filter, features: [{ type: "toggle" }],
-                   features_position: "inline", vertical: false });
+  if (all.cloud_filter) filters.push(filterTile(all.cloud_filter, [{ type: "toggle" }], "inline"));
+  if (filters.length) {
+    sections.push(section([heading(T.filters, "mdi:filter-variant"), ...filters], columns));
   }
-  if (filters.length > 1) sections.push(section(filters));
   if (all.recommendations) {
     sections.push(
-      section([
-        heading(T.recommendations, "mdi:thumb-up-outline", [
-          { type: "entity", entity: all.recommendations, show_state: true, show_icon: false },
-        ]),
-        gamesCard(all.recommendations, "recommendations", {
-          showPlatforms: platforms.length > 1,
-          layout: options.layout,
-        }),
-      ]),
+      section(
+        [
+          heading(T.recommendations, "mdi:thumb-up-outline", [
+            { type: "entity", entity: all.recommendations, show_state: true, show_icon: false },
+          ]),
+          // Twenty games a page, on every screen; the buttons page through all that match.
+          // As wide as the view, they stand in columns: at 1920 px five columns of four.
+          gamesCard(all.recommendations, "recommendations", {
+            showPlatforms: platforms.length > 1,
+            layout: options.layout,
+            pageSize: 20,
+            wide: true,
+          }),
+        ],
+        columns,
+      ),
     );
   }
   for (const platform of ["console", "pc"]) {
@@ -558,7 +669,7 @@ function discoverView(gp, T, platforms, options) {
     path: "discover",
     icon: "mdi:compass-outline",
     type: "sections",
-    max_columns: options.maxColumns,
+    max_columns: columns,
     sections,
   };
 }
@@ -661,16 +772,23 @@ class XboxGamePassDashboardStrategy extends HTMLElement {
       layout: config.layout === "grid" ? "grid" : "list",
     };
     const gp = gamePassEntities(hass, config.entry_id);
-    if (!gp) return { title: config.title || T.title, views: [setupView(T)] };
-    const platforms = SOURCE_PLATFORMS.filter((p) => gp[p]);
-    const views = [
-      newView(gp, T, platforms, options),
-      upcomingView(gp, T, platforms, options),
-      discoverView(gp, T, platforms, options),
-    ];
-    if (config.my_xbox !== false) {
-      const xbox = xboxView(hass, gp, T, options);
-      if (xbox) views.push(xbox);
+    const views = [];
+    if (!gp) {
+      views.push(setupView(T));
+    } else {
+      const platforms = SOURCE_PLATFORMS.filter((p) => gp[p]);
+      views.push(
+        newView(hass, gp, T, platforms, options),
+        upcomingView(gp, T, platforms, options),
+        discoverView(gp, T, platforms, options),
+      );
+      if (config.my_xbox !== false) {
+        const xbox = xboxView(hass, gp, T, options);
+        if (xbox) views.push(xbox);
+      }
+    }
+    if (config.sponsor !== false) {
+      for (const view of views) view.sections.push(supportSection(view.max_columns || 4));
     }
     return { title: config.title || T.title, views };
   }
@@ -727,56 +845,143 @@ function platformNames(platforms, T) {
   return platforms.map((p) => T.platform[p] || p).join(" + ");
 }
 
+function iconHtml(icon) {
+  return icon ? `<ha-icon class="picon" icon="${icon}"></ha-icon>` : "";
+}
+
+function platformHtml(platforms, T) {
+  // The platforms as HTML, each with its icon where there is one.
+  return platforms
+    .map((p) => `<span class="platform">${iconHtml(PLATFORM_ICONS[p])}${esc(T.platform[p] || p)}</span>`)
+    .join("\u00a0+ ");
+}
+
+function neededPlan(game) {
+  // The smallest plan that has the game, as a key of T.plan; null when it is not on Game Pass.
+  // "both": on console only with Ultimate, on PC also with PC Game Pass.
+  const gamePass = game.game_pass || [];
+  if (!gamePass.length || game.not_coming || game.watch === "gone") return null;
+  const tiers = game.tiers || [];
+  if (tiers.includes("essential")) return "essential";
+  if (tiers.includes("premium")) return "premium";
+  // PC Game Pass counts only where the game is on PC Game Pass here: in its PC or EA Play
+  // catalog. EA Play comes with Ultimate and PC Game Pass, also when Microsoft lists only
+  // Ultimate.
+  const onPc = gamePass.includes("pc") || gamePass.includes("ea_play");
+  if (onPc && (tiers.includes("pc_game_pass") || game.ea_play || gamePass.includes("ea_play"))) {
+    return gamePass.every((p) => p === "pc") ? "pc_game_pass" : "both";
+  }
+  return "ultimate";
+}
+
+function planTag(plan, T, shape = "tag") {
+  // A plan as a small button in its colour (see CARD_STYLE); plan is a key of T.plan.
+  return `<span class="${shape} tier ${plan}">${esc(T.plan[plan])}</span>`;
+}
+
+function cloudTag(T, shape = "tag") {
+  return `<span class="${shape} cloud"><ha-icon icon="mdi:cloud"></ha-icon>${esc(T.cloud)}</span>`;
+}
+
+function ratingHtml(rating, hass, T) {
+  // The average rating as five stars, filled to the rating, and as a number.
+  const value = Math.max(0, Math.min(5, Number(rating) || 0));
+  const number = formatNumber(value, hass);
+  return (
+    `<span class="rating" role="img" aria-label="${esc(fill(T.stars, { n: number }))}">` +
+    `<span class="stars"><span class="on" style="width:${Math.round(value * 20)}%">★★★★★</span>` +
+    `★★★★★</span> ${esc(number)}</span>`
+  );
+}
+
+function metaLine(game, T, hass, showPlatforms) {
+  // The second line under a title: the rating as stars and the platforms.
+  const text = [];
+  if (game.rating) text.push(ratingHtml(game.rating, hass, T));
+  if (showPlatforms && game.game_pass?.length) text.push(platformHtml(game.game_pass, T));
+  // A narrow tile breaks the line after a separator, never before one.
+  return text.join("\u00a0· ");
+}
+
+function tagRow(game, T, plan) {
+  // The last line: plan and cloud as buttons, on a line of their own so they do not wrap
+  // apart from each other at the end of a long line.
+  const items = [];
+  // With Essential every game shown is in it, so its tag would tell nothing.
+  const needed = plan === "essential" ? null : neededPlan(game);
+  if (needed) items.push(planTag(needed, T));
+  if (game.cloud) items.push(cloudTag(T));
+  return items.join("");
+}
+
+function watchMode(game, kind) {
+  // How the line under a title reads: by the list, or on the watchlist by the game's state.
+  if (kind !== "reminders") return kind;
+  if (game.watch) return game.watch;
+  return game.not_coming ? "gone" : "coming"; // a list of reminders of 0.3
+}
+
 function detailParts(game, kind, T, hass, showPlatforms, reminded = {}) {
-  // The short line under a title; strings are HTML, already escaped.
+  // The first line under a title, up to the genres; strings are HTML, already escaped.
+  // reminded is { game id: [platforms with a reminder] } of every watched game.
   const parts = [];
   const date = (value) => esc(formatDate(value, hass));
+  const mode = watchMode(game, kind);
   // In other lists only the reminders for the platforms the list shows the game on: a
   // console list does not mark a game that is reminded for PC.
   const bells = kind === "reminders"
     ? game.reminders || []
     : (reminded[game.id] || []).filter((p) => !game.game_pass || game.game_pass.includes(p));
   if (bells.length) {
-    // In the list of reminders and wherever several platforms show, name the platforms.
+    // In the watchlist and wherever several platforms show, name the platforms.
     const names = kind === "reminders" || showPlatforms ? ` ${esc(platformNames(bells, T))}` : "";
     parts.push(`<b>🔔${names}</b>`);
+  } else if (kind !== "reminders" && game.id in reminded) {
+    parts.push("🔖");
   }
-  if (kind === "new" && game.date) {
+  if (kind === "reminders" && game.completed) parts.push(`✓ ${esc(T.watch.done)}`);
+  if (mode === "new" && game.date) {
     parts.push(date(game.date));
-  } else if (kind === "coming" || kind === "reminders") {
+  } else if (mode === "coming") {
     if (game.not_coming) parts.push(esc(T.notComing));
     else if (game.date) parts.push(date(game.date));
     else if (game.date_tba) parts.push(esc(T.tba));
     if (game.day_one) parts.push(`<b>${esc(T.dayOne)}</b>`);
-  } else if (kind === "leaving") {
+  } else if (mode === "leaving") {
     const days = daysText(game, T);
     if (days) parts.push(game.days_left <= 7 ? `<b>⏳ ${esc(days)}</b>` : esc(days));
     if (game.exit) parts.push(`${esc(T.until)} ${date(game.exit)}`);
+  } else if (mode === "available") {
+    parts.push(esc(T.watch.available));
+  } else if (mode === "gone") {
+    parts.push(esc(T.watch.gone));
   }
+  if (kind === "reminders" && game.source === "installed") parts.push(esc(T.watch.installed));
   const genres = (game.genres || []).slice(0, 2).join(", ");
   if (genres) parts.push(esc(genres));
-  if (game.rating) parts.push(`★ ${esc(formatNumber(game.rating, hass))}`);
-  if (showPlatforms && kind !== "reminders" && game.game_pass?.length) {
-    parts.push(esc(platformNames(game.game_pass, T)));
-  }
-  if (game.cloud) parts.push(`☁️ ${esc(T.cloud)}`);
   return parts;
 }
 
-function listHtml(games, kind, T, hass, { showPlatforms = false, reminded = {} } = {}) {
+function listHtml(games, kind, T, hass, { showPlatforms = false, reminded = {}, plan = "" } = {}) {
+  // plan is the entry's plan: it decides whether the plan of each game is shown.
   return games
     .map((game, index) => {
       const cover = safeUrl(game.image);
       const rank = kind === "popular" ? `${index + 1}. ` : "";
       const details = detailParts(game, kind, T, hass, showPlatforms, reminded).join(" · ");
+      const meta = metaLine(game, T, hass, showPlatforms);
+      const tags = tagRow(game, T, plan);
       const image = cover
         ? `<img class="cover" src="${esc(cover)}" alt="" loading="lazy" width="64" height="64">`
         : `<span class="cover none"><ha-icon icon="mdi:gamepad-variant"></ha-icon></span>`;
+      const done = kind === "reminders" && game.completed ? " done" : "";
       return (
-        `<button class="game" type="button" data-index="${index}" ` +
+        `<button class="game${done}" type="button" data-index="${index}" ` +
         `aria-haspopup="dialog">${image}<span class="text">` +
         `<span class="title">${esc(rank)}${esc(game.title)}</span>` +
         (details ? `<span class="details">${details}</span>` : "") +
+        (meta ? `<span class="details meta">${meta}</span>` : "") +
+        (tags ? `<span class="details tags">${tags}</span>` : "") +
         `</span></button>`
       );
     })
@@ -786,34 +991,44 @@ function listHtml(games, kind, T, hass, { showPlatforms = false, reminded = {} }
 function statusText(game, kind, T, hass) {
   const D = T.details;
   const date = (value) => formatDate(value, hass);
-  if (kind === "coming" || kind === "reminders") {
+  const mode = watchMode(game, kind);
+  if (mode === "coming") {
     if (game.not_coming) return T.notComing.charAt(0).toUpperCase() + T.notComing.slice(1);
     if (game.date) return fill(D.comes, { date: date(game.date) });
     return game.date_tba ? D.comesTba : "";
   }
-  if (kind === "leaving" && game.exit) {
+  if (mode === "leaving" && game.exit) {
     const days = daysText(game, T);
     return fill(D.leaves, { date: date(game.exit) }) + (days ? ` (${days})` : "");
   }
+  if (mode === "gone") return T.watch.goneStatus;
   if (game.date) return fill(D.since, { date: date(game.date) });
-  return "";
+  return mode === "available" ? T.watch.availableStatus : "";
 }
 
 function slidesHtml(game, details, T, trailers) {
   const D = T.details;
   const slides = [];
   if (details && (trailers === "native" || trailers === "hlsjs")) {
-    // Native playback gets the stream as its source; for hls.js the card attaches the
-    // player once the dialog is shown (see _attachTrailers).
-    const source = trailers === "native" ? "src" : "data-hls";
+    // Native playback gets the stream as its source. For hls.js the video waits behind a
+    // play button of its own: a player attached before the first tap leaves the video
+    // "loading", and the controls of Chromium on phones show a spinner for ever instead of
+    // their play button. The card attaches hls.js on the tap (see _playTrailer).
     for (const trailer of details.trailers || []) {
       const src = safeUrl(trailer.hls);
       if (!src) continue;
       const poster = sized(trailer.preview, 1280);
+      const posterAttr = poster ? ` poster="${esc(poster)}"` : "";
+      const label = ` aria-label="${esc(trailer.title || D.trailer)}"`;
       slides.push(
-        `<figure class="slide"><video controls preload="none" playsinline ${source}="${esc(src)}"` +
-          (poster ? ` poster="${esc(poster)}"` : "") +
-          ` aria-label="${esc(trailer.title || D.trailer)}"></video></figure>`,
+        trailers === "native"
+          ? `<figure class="slide"><video controls preload="none" playsinline src="${esc(src)}"` +
+              `${posterAttr}${label}></video></figure>`
+          : `<figure class="slide"><video preload="none" playsinline data-hls="${esc(src)}"` +
+              `${posterAttr}${label}></video>` +
+              `<button class="play" type="button" data-action="play" ` +
+              `aria-label="${esc(fill(D.play, { title: trailer.title || D.trailer }))}">` +
+              `<span><ha-icon icon="mdi:play"></ha-icon></span></button></figure>`,
       );
     }
   }
@@ -837,17 +1052,43 @@ function slidesHtml(game, details, T, trailers) {
 function remindPlatforms(game, kind, reminded = {}) {
   // Platforms with a reminder button: where the game is announced, and where one is set.
   const set = reminded[game.id] || [];
-  const offered = kind === "coming" || kind === "reminders" ? game.game_pass || [] : [];
+  const announced = kind === "coming" || watchMode(game, kind) === "coming";
+  const offered = announced ? game.game_pass || [] : [];
   return SOURCE_PLATFORMS.filter((p) => set.includes(p) || offered.includes(p));
 }
 
+function watchNote(T, status) {
+  // What being watched brings, with the lead time of the last call when it is known.
+  const W = T.watch;
+  const days = status?.watch_days;
+  if (typeof days !== "number") return W.noteNone;
+  if (days <= 0) return W.noteNone;
+  return days === 1 ? W.noteOne : fill(W.note, { n: days });
+}
+
 function remindHtml(game, kind, T, remind = {}) {
-  // The reminder buttons and, when nobody would send the reminder, a hint. HTML, escaped.
-  // remind.reminded is { game id: [platforms] } of the reminders sensor.
+  // The watch button, the reminder buttons and, when nobody would send the messages, a hint.
+  // HTML, escaped. remind.reminded is { game id: [platforms with a reminder] } of every
+  // watched game, from the watchlist sensor.
   const { reminded = {}, status = null, pending = [], error = "" } = remind;
   const R = T.remind;
+  const W = T.watch;
+  const watched = game.id in reminded;
+  // What watching brings is said only once an automation is known to send it for the
+  // platforms of the game (for a game on none of them, for any platform).
+  const watching = status?.watchlist;
+  const ours = (game.game_pass || []).filter((p) => watching && p in watching);
+  const sent = watching
+    ? (ours.length ? ours : Object.keys(watching)).some((p) => watching[p])
+    : false;
+  const watchRow =
+    `<div class="remind-row"><button class="toggle" type="button" data-action="watch" ` +
+    `aria-pressed="${watched}"${pending.includes("watch") ? " disabled" : ""}>` +
+    `<ha-icon icon="${watched ? "mdi:bookmark" : "mdi:bookmark-outline"}"></ha-icon>` +
+    `${esc(watched ? W.added : W.add)}</button>` +
+    (watched && sent ? `<span class="remind-label">${esc(watchNote(T, status))}</span>` : "") +
+    `</div>`;
   const platforms = remindPlatforms(game, kind, reminded);
-  if (!platforms.length) return "";
   const set = reminded[game.id] || [];
   const buttons = platforms.map((platform) => {
     const on = set.includes(platform);
@@ -876,8 +1117,19 @@ function remindHtml(game, kind, T, remind = {}) {
         `${esc(R.setup)}</a>`;
     }
   }
+  if (!hint && watched && watching && !sent) {
+    // Watched, but no automation sends the departures; one hint is enough for both.
+    hint = status.outdated
+      ? `${esc(R.outdated)} <a href="${REPAIRS_PATH}" data-action="navigate">${esc(R.repairs)}</a>`
+      : `${esc(W.missing)} <a href="${esc(BLUEPRINT_IMPORT)}" target="_blank" ` +
+        `rel="noreferrer noopener">${esc(R.setup)}</a>`;
+  }
   return (
-    `<div class="remind-row"><span class="remind-label">${esc(R.label)}</span>${buttons.join("")}</div>` +
+    watchRow +
+    (platforms.length
+      ? `<div class="remind-row"><span class="remind-label">${esc(R.label)}</span>` +
+        `${buttons.join("")}</div>`
+      : "") +
     (error ? `<p class="note warn" role="alert">${esc(error)}</p>` : "") +
     (hint ? `<p class="note hint">${hint}</p>` : "")
   );
@@ -904,25 +1156,51 @@ function dialogHtml(game, details, state, ctx) {
   const status = statusText(game, kind, T, hass);
   if (status) chips.push(`<span class="chip strong">${esc(status)}</span>`);
   if (game.day_one) chips.push(`<span class="chip strong">${esc(T.dayOne)}</span>`);
-  if (game.cloud) chips.push(`<span class="chip">☁️ ${esc(T.cloud)}</span>`);
+  const plan = neededPlan(game);
+  if (plan) chips.push(planTag(plan, T, "chip"));
+  if (game.cloud) chips.push(cloudTag(T, "chip"));
   if (game.ea_play) chips.push(`<span class="chip">EA Play</span>`);
   for (const genre of game.genres || []) chips.push(`<span class="chip">${esc(genre)}</span>`);
 
   const facts = [];
-  const fact = (label, value) => {
-    if (value) facts.push(`<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`);
+  const factHtml = (label, html) => {
+    if (html) facts.push(`<dt>${esc(label)}</dt><dd>${html}</dd>`);
   };
+  const fact = (label, value) => factHtml(label, value ? esc(value) : "");
+  // Lists of names as small buttons, with an icon where there is one; tiers in the colours
+  // of the plans.
+  const pills = (names, cls = () => "chip", icons = {}) =>
+    names.length
+      ? `<span class="pills">${names
+          .map(([key, name]) => `<span class="${cls(key)}">${iconHtml(icons[key])}${esc(name)}</span>`)
+          .join("")}</span>`
+      : "";
   if (game.rating) {
     const count = game.rating_count
-      ? ` (${fill(D.ratings, { n: formatNumber(game.rating_count, hass, 0) })})`
+      ? ` (${esc(fill(D.ratings, { n: formatNumber(game.rating_count, hass, 0) }))})`
       : "";
-    fact(D.rating, `★ ${formatNumber(game.rating, hass)}${count}`);
+    factHtml(D.rating, `${ratingHtml(game.rating, hass, T)}${count}`);
   }
   if (showPlatforms && game.game_pass?.length) {
-    fact(D.gamePass, game.game_pass.map((p) => T.platform[p] || p).join(" + "));
+    factHtml(
+      D.gamePass,
+      pills(game.game_pass.map((p) => [p, T.platform[p] || p]), undefined, PLATFORM_ICONS),
+    );
   }
-  fact(D.plans, (game.tiers || []).map((t) => TIER_NAMES[t] || t).join(", "));
-  fact(D.platforms, (game.platforms || []).map((p) => DEVICE_NAMES[p] || p).join(", "));
+  const tiers = [...(game.tiers || [])].sort(
+    (a, b) => TIER_ORDER.indexOf(a) - TIER_ORDER.indexOf(b),
+  );
+  factHtml(
+    D.plans,
+    pills(
+      tiers.map((t) => [t, TIER_NAMES[t] || t]),
+      (t) => (t in TIER_NAMES ? `chip tier ${t}` : "chip"),
+    ),
+  );
+  factHtml(
+    D.platforms,
+    pills((game.platforms || []).map((p) => [p, DEVICE_NAMES[p] || p]), undefined, DEVICE_ICONS),
+  );
   fact(D.developer, details?.developer);
   fact(D.publisher, details?.publisher && details.publisher !== details.developer
     ? details.publisher : "");
@@ -990,15 +1268,82 @@ const CARD_STYLE = `
   .title { font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
   .details { color: var(--secondary-text-color); font-size: 0.875em; line-height: 1.35; }
   .details b { color: var(--primary-text-color); font-weight: 600; }
+  .details.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+  /* Plans in the colours Microsoft gives them on xbox.com; a theme can set its own. */
+  .tier { color: #fff; }
+  .tier.essential { background: var(--xgp-essential-color, #007db5); }
+  .tier.premium { background: var(--xgp-premium-color, #d03a70); }
+  .tier.pc_game_pass { background: var(--xgp-pc-game-pass-color, #665ca6); }
+  .tier.ultimate { background: var(--xgp-ultimate-color, #107c10); }
+  .tier.both {
+    background: linear-gradient(90deg, var(--xgp-ultimate-color, #107c10),
+      var(--xgp-pc-game-pass-color, #665ca6));
+  }
+  .tag.cloud, .chip.cloud { background: var(--xgp-cloud-color, #87ceeb); color: #0b3346; }
+  /* As a box of its own: inline, ha-icon and its svg each move the icon, and it sits low. */
+  .cloud ha-icon, .picon {
+    --mdc-icon-size: 1.1em; display: inline-flex; margin-right: 3px; vertical-align: -0.2em;
+  }
+  /* Quieter in the lists than in the details: there they repeat on every line. Darker,
+     not more transparent: on a light card that would fade the white text. */
+  .tag {
+    display: inline-block; white-space: nowrap; padding: 0 7px; border-radius: 8px;
+    font-size: 0.92em; line-height: 1.55; font-weight: 500;
+    filter: brightness(var(--xgp-tag-brightness, 0.8));
+  }
+  .rating, .platform { white-space: nowrap; }
+  .picon { --mdc-icon-size: 1.15em; }
+  .stars {
+    position: relative; display: inline-block; line-height: 1;
+    color: var(--disabled-text-color, rgba(127, 127, 127, 0.45));
+  }
+  .stars .on {
+    position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap;
+    color: var(--xgp-star-color, #ffb900);
+  }
+  button.game.done .cover, button.game.done .title { opacity: 0.55; }
   .grid button.game { flex-direction: column; align-items: stretch; gap: 6px; padding: 4px; }
   .grid .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; }
-  .grid .title, .grid .details {
+  .grid .title, .grid .details:not(.tags, .meta) {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   }
   .grid .title { font-size: 0.92em; }
   .grid .details { font-size: 0.8em; }
+  .grid .tag { white-space: normal; }
   .empty { margin: 8px; color: var(--secondary-text-color); }
   .games.grid > .empty { grid-column: 1 / -1; }
+  /* Pages: the buttons at the top and the bottom right of the card. */
+  .pager {
+    display: flex; align-items: center; justify-content: flex-end; gap: 2px;
+    padding: 4px 8px 0; color: var(--secondary-text-color); font-size: 0.875rem;
+  }
+  .pager.bottom { padding: 0 8px 4px; }
+  .pager[hidden] { display: none; }
+  .pager .page { margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .pager button {
+    all: unset; box-sizing: border-box; display: inline-flex; align-items: center;
+    justify-content: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    color: var(--primary-text-color); -webkit-tap-highlight-color: transparent;
+  }
+  .pager button:hover { background: var(--secondary-background-color, rgba(127, 127, 127, 0.15)); }
+  .pager button:focus-visible { outline: 2px solid var(--primary-color); }
+  .pager button[disabled] { opacity: 0.35; cursor: default; background: none; }
+  .games.loading { opacity: 0.5; transition: opacity 0.2s; }
+  /* The bottom buttons bring the top of the card back into view, below the toolbar and the
+     heading above the card. */
+  ha-card { scroll-margin-top: calc(var(--header-height, 56px) + 64px); }
+  /* In a card wide enough for two of them the list rows stand in columns, as many as fit, and
+     wrap like text: no scrollbar of their own. A narrow card (a column of the view, a phone)
+     keeps one column. */
+  ha-card { container-type: inline-size; }
+  @container (min-width: 640px) {
+    /* 296 px: in a view 1920 px wide five columns, so a page of twenty is four rows. */
+    .games.list {
+      display: grid; gap: 2px 12px;
+      grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+    }
+    .games.list > .empty { grid-column: 1 / -1; }
+  }
 
   dialog {
     box-sizing: border-box; width: min(1100px, calc(100vw - 48px));
@@ -1035,6 +1380,17 @@ const CARD_STYLE = `
     display: flex; align-items: center; justify-content: center;
     background: rgba(0, 0, 0, 0.55); color: #fff;
   }
+  .play {
+    all: unset; position: absolute; inset: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play span {
+    width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; background: rgba(0, 0, 0, 0.6); color: #fff;
+  }
+  .play ha-icon { --mdc-icon-size: 46px; }
+  .play:hover span { background: rgba(0, 0, 0, 0.78); }
+  .play:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
   .nav:focus-visible { outline: 2px solid #fff; }
   .nav[disabled] { opacity: 0; pointer-events: none; }
   .nav.prev { left: 10px; }
@@ -1051,6 +1407,10 @@ const CARD_STYLE = `
     background: var(--secondary-background-color);
   }
   .chip.strong { background: var(--primary-color); color: var(--text-primary-color, #fff); }
+  .chip.tier, .chip.cloud { font-weight: 500; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .pills .chip { padding: 2px 9px; font-size: 0.92em; }
+  .remind-row + .remind-row { margin-top: 10px; }
   .remind { margin: 0 0 14px; }
   .remind-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .remind-label { color: var(--secondary-text-color); font-size: 0.92em; margin-right: 2px; }
@@ -1073,10 +1433,13 @@ const CARD_STYLE = `
   .note.warn { font-style: normal; color: var(--error-color, #db4437); }
   .facts {
     display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px;
-    margin: 0 0 14px; font-size: 0.92em;
+    align-items: baseline; margin: 0 0 14px; font-size: 0.92em;
   }
   .facts dt { color: var(--secondary-text-color); }
   .facts dd { margin: 0; overflow-wrap: anywhere; }
+  /* Every value starts at the same edge, the buttons with their box: a fine edge shows where
+     the grey ones start, which their background alone hardly does on dark themes. */
+  .facts .chip:not(.tier) { box-shadow: inset 0 0 0 1px var(--divider-color); }
   .description { white-space: pre-line; line-height: 1.5; margin: 0 0 6px; }
   .description.clamped {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden;
@@ -1195,6 +1558,9 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._frame = 0;
     this._players = new Set();
     this._remind = { status: null, pending: [], error: "", override: null };
+    this._paging = undefined;
+    this._resetPaging();
+    this._focusPager = null;
   }
 
   disconnectedCallback() {
@@ -1209,15 +1575,25 @@ class XboxGamePassGamesCard extends HTMLElement {
     if (this.shadowRoot) return;
     this.attachShadow({ mode: "open" });
     this.shadowRoot.innerHTML =
-      `<style>${CARD_STYLE}</style><ha-card><div class="games"></div></ha-card>` +
+      `<style>${CARD_STYLE}</style><ha-card><div class="pager top" hidden></div>` +
+      `<div class="games"></div><div class="pager bottom" hidden></div></ha-card>` +
       `<dialog aria-labelledby="xgp-title"></dialog>`;
     this._list = this.shadowRoot.querySelector(".games");
     this._card = this.shadowRoot.querySelector("ha-card");
+    this._pagers = [...this.shadowRoot.querySelectorAll(".pager")];
     this._dialog = this.shadowRoot.querySelector("dialog");
     this._list.addEventListener("click", (ev) => {
       const button = ev.target.closest("button.game");
       if (button) this._open(Number(button.dataset.index));
     });
+    for (const pager of this._pagers) {
+      pager.addEventListener("click", (ev) => {
+        const button = ev.target.closest("button[data-step]");
+        if (button && !button.disabled) {
+          this._turn(Number(button.dataset.step), pager.classList.contains("bottom"));
+        }
+      });
+    }
     this._dialog.addEventListener("click", (ev) => this._onDialogClick(ev));
     this._dialog.addEventListener("keydown", (ev) => this._onDialogKey(ev));
     this._dialog.addEventListener("close", () => this._onDialogClose());
@@ -1228,6 +1604,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     if (!config || !config.entity) throw new Error("entity is required");
     this._config = { layout: "list", ...config };
     this._stateObj = undefined;
+    this._resetPaging();
     this._render();
   }
 
@@ -1239,6 +1616,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     const sameLanguage = previous && languageOf(previous) === languageOf(hass);
     if (sameLanguage && stateObj === this._stateObj && reminderObj === this._reminderObj) return;
     if (reminderObj !== this._reminderObj) this._remind.override = null;
+    if (stateObj !== this._stateObj) this._onListChange(stateObj);
     this._render();
     this._renderRemind();
   }
@@ -1271,6 +1649,124 @@ class XboxGamePassGamesCard extends HTMLElement {
     return this._hass ? gamePassInfo(this._hass, this._config.entity)?.entryId : undefined;
   }
 
+  /* --- pages --- */
+
+  _pageSize() {
+    return Math.max(0, Math.floor(Number(this._config?.page_size) || 0));
+  }
+
+  _resetPaging(filters = null) {
+    // A new request number drops the answer of one still on its way.
+    const request = (this._paging?.request || 0) + 1;
+    this._paging = {
+      page: 0, games: null, request, loading: false, stale: false, failedPage: -1, filters,
+    };
+  }
+
+  _onListChange(stateObj) {
+    // Other filters start on the first page; new data keeps the page and loads it again.
+    const a = stateObj?.attributes || {};
+    const filters = JSON.stringify([a.genre ?? null, a.platform ?? null, a.cloud_only ?? null]);
+    if (filters !== this._paging.filters) {
+      this._resetPaging(filters);
+    } else if (this._paging.page > 0) {
+      this._paging.stale = true;
+      this._paging.failedPage = -1;
+    }
+  }
+
+  _page(stateObj, games, kind) {
+    // { shown, page, pages } of the list: all of it without page_size; otherwise one page,
+    // taken from the sensor while it holds it, else asked for (the recommendations hold the
+    // first page in the sensor and count all that match in its state).
+    const limit = Math.max(0, Math.floor(Number(this._config.limit) || 0));
+    const size = this._pageSize();
+    if (!size) return { shown: limit ? games.slice(0, limit) : games, page: 0, pages: 1 };
+    let total = games.length;
+    if (kind === "recommendations") total = Math.max(total, Number(stateObj.state) || 0);
+    if (limit) total = Math.min(total, limit);
+    const pages = Math.max(1, Math.ceil(total / size));
+    const paging = this._paging;
+    paging.page = Math.min(paging.page, pages - 1);
+    const start = paging.page * size;
+    const end = Math.min(start + size, total);
+    if (end <= games.length) {
+      return { shown: games.slice(start, end), page: paging.page, pages };
+    }
+    const have = paging.games?.page === paging.page;
+    if ((!have || paging.stale) && !paging.loading && paging.failedPage !== paging.page) {
+      this._loadPage(paging.page, start, end - start);
+    }
+    const failed = !have && paging.failedPage === paging.page;
+    // While a page loads, the one shown before stays, dimmed (at first the sensor's games).
+    let shown = have ? paging.games.list : this._games.length ? this._games : games.slice(0, size);
+    if (failed) shown = [];
+    return { shown, page: paging.page, pages, failed };
+  }
+
+  async _loadPage(page, offset, limit) {
+    const paging = this._paging;
+    const request = ++paging.request;
+    Object.assign(paging, { loading: true, stale: false, failedPage: -1 });
+    const message = { type: `${DOMAIN}/recommendations`, offset, limit };
+    const entryId = this._entryId();
+    if (entryId) message.entry_id = entryId;
+    let list = null;
+    try {
+      const result = await this._hass.callWS(message);
+      list = Array.isArray(result?.games) ? result.games : [];
+    } catch (err) {
+      list = null;
+    }
+    if (request !== this._paging.request) return;
+    this._paging.loading = false;
+    if (list) this._paging.games = { page, list };
+    else this._paging.failedPage = page;
+    this._render();
+  }
+
+  _turn(step, fromBottom) {
+    const paging = this._paging;
+    paging.page = Math.max(0, paging.page + step);
+    paging.failedPage = -1;
+    this._focusPager = { bottom: fromBottom, step };
+    this._render();
+    this._list.scrollLeft = 0;
+    // From the bottom buttons the new page starts above: back to the top of the card.
+    if (fromBottom && this._card.getBoundingClientRect().top < 0) {
+      this._card.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  _renderPager(page, pages, T) {
+    const P = T.pager;
+    for (const pager of this._pagers) {
+      const bottom = pager.classList.contains("bottom");
+      const html = pages < 2
+        ? ""
+        : `<span class="page"${bottom ? "" : ' aria-live="polite"'}>` +
+          `${esc(fill(P.page, { page: page + 1, pages }))}</span>` +
+          `<button type="button" data-step="-1" aria-label="${esc(P.previous)}"` +
+          `${page === 0 ? " disabled" : ""}><ha-icon icon="mdi:chevron-left"></ha-icon></button>` +
+          `<button type="button" data-step="1" aria-label="${esc(P.next)}"` +
+          `${page >= pages - 1 ? " disabled" : ""}><ha-icon icon="mdi:chevron-right"></ha-icon></button>`;
+      pager.hidden = !html;
+      // Rewritten only when it changes, so a button keeps its focus.
+      if (pager._html !== html) {
+        pager.innerHTML = html;
+        pager._html = html;
+      }
+      const focus = this._focusPager;
+      if (focus && focus.bottom === bottom && html) {
+        const buttons = [...pager.querySelectorAll("button[data-step]")];
+        const wanted = buttons.find((b) => Number(b.dataset.step) === focus.step && !b.disabled)
+          || buttons.find((b) => !b.disabled);
+        wanted?.focus({ preventScroll: true });
+      }
+    }
+    this._focusPager = null;
+  }
+
   _reminderEntity() {
     // The reminders sensor of the card's entry; looked up again when the registry changes.
     const lookup = this._reminderLookup;
@@ -1284,13 +1780,20 @@ class XboxGamePassGamesCard extends HTMLElement {
   }
 
   _reminded() {
-    // { game id: [platforms] } of the reminders sensor, with the answer of the last change.
+    // { game id: [platforms with a reminder] } of every watched game, from the watchlist
+    // sensor, with the answer of the last change.
     const games = this._hass?.states[this._reminderEntity()]?.attributes?.games;
     const reminded = {};
     for (const game of Array.isArray(games) ? games : []) reminded[game.id] = game.reminders || [];
     const override = this._remind.override;
-    if (override) reminded[override.id] = override.platforms;
+    if (override?.watched === false) delete reminded[override.id];
+    else if (override) reminded[override.id] = override.platforms;
     return reminded;
+  }
+
+  _plan() {
+    // The plan of the entry, which the watchlist sensor tells.
+    return this._hass?.states[this._reminderEntity()]?.attributes?.plan || "";
   }
 
   _remindContext() {
@@ -1303,10 +1806,13 @@ class XboxGamePassGamesCard extends HTMLElement {
     if (!this._current || !this._dialog?.open) return;
     const block = this._dialog.querySelector(".remind");
     if (!block) return;
-    const focused = this.shadowRoot.activeElement?.dataset?.platform;
+    const active = this.shadowRoot.activeElement?.dataset || {};
     const { game, kind } = this._current;
     block.innerHTML = remindHtml(game, kind, texts(this._hass), this._remindContext());
-    if (focused) block.querySelector(`[data-platform="${focused}"]`)?.focus({ preventScroll: true });
+    const again = active.platform
+      ? block.querySelector(`[data-platform="${active.platform}"]`)
+      : active.action === "watch" ? block.querySelector('[data-action="watch"]') : null;
+    again?.focus({ preventScroll: true });
   }
 
   async _loadRemindStatus() {
@@ -1340,13 +1846,40 @@ class XboxGamePassGamesCard extends HTMLElement {
     if (entryId) message.entry_id = entryId;
     try {
       const result = await this._hass.callWS(message);
-      this._remind.override = { id: game.id, platforms: result.reminders || [] };
+      // A reminder puts the game on the watchlist; taking it away leaves it there.
+      this._remind.override = {
+        id: game.id, platforms: result.reminders || [], watched: result.watched !== false,
+      };
     } catch (err) {
       this._remind.error = err?.code === "not_coming"
         ? fill(T.remind.notComing, { platform: T.platform[platform] || platform })
         : T.remind.failed;
     }
     this._remind.pending = this._remind.pending.filter((p) => p !== platform);
+    if (this._current?.game !== game) return;
+    this._render();
+    this._renderRemind();
+  }
+
+  async _toggleWatch() {
+    const game = this._current?.game;
+    if (!game || this._remind.pending.includes("watch")) return;
+    const enabled = !(game.id in this._reminded());
+    this._remind.pending = [...this._remind.pending, "watch"];
+    this._remind.error = "";
+    this._renderRemind();
+    const message = { type: `${DOMAIN}/set_watch`, game_id: game.id, enabled };
+    const entryId = this._entryId();
+    if (entryId) message.entry_id = entryId;
+    try {
+      const result = await this._hass.callWS(message);
+      this._remind.override = {
+        id: game.id, platforms: result.reminders || [], watched: Boolean(result.watched),
+      };
+    } catch (err) {
+      this._remind.error = texts(this._hass).watch.failed;
+    }
+    this._remind.pending = this._remind.pending.filter((p) => p !== "watch");
     if (this._current?.game !== game) return;
     this._render();
     this._renderRemind();
@@ -1363,13 +1896,20 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._list.className = `games ${layout}`;
     if (!stateObj || stateObj.state === "unavailable" || !Array.isArray(stateObj.attributes.games)) {
       this._games = [];
+      this._renderPager(0, 1, T);
       this._list.innerHTML = `<p class="empty">${esc(T.unavailable)}</p>`;
       return;
     }
-    const limit = Number(this._config.limit) || 0;
-    const games = stateObj.attributes.games;
-    this._games = limit > 0 ? games.slice(0, limit) : games;
     const kind = this._kind();
+    const { shown, page, pages, failed } = this._page(stateObj, stateObj.attributes.games, kind);
+    this._games = shown;
+    this._list.classList.toggle("loading", this._paging.loading);
+    this._list.setAttribute("aria-busy", String(this._paging.loading));
+    this._renderPager(page, pages, T);
+    if (failed) {
+      this._list.innerHTML = `<p class="empty">${esc(T.pager.failed)}</p>`;
+      return;
+    }
     if (!this._games.length) {
       const weeks = stateObj.attributes.window_weeks ?? "";
       this._list.innerHTML = `<p class="empty">${esc(fill(T.emptyList[kind], { weeks }))}</p>`;
@@ -1378,6 +1918,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._list.innerHTML = listHtml(this._games, kind, T, this._hass, {
       showPlatforms: this._showPlatforms(),
       reminded: this._reminded(),
+      plan: this._plan(),
     });
   }
 
@@ -1389,9 +1930,8 @@ class XboxGamePassGamesCard extends HTMLElement {
     const cached = detailsCache.get(game.id);
     this._renderDialog(cached || null, cached ? "done" : "loading");
     if (!this._dialog.open) this._dialog.showModal();
-    if (remindPlatforms(game, this._current.kind, this._reminded()).length) {
-      this._loadRemindStatus().then(() => this._renderRemind());
-    }
+    // Every game can be watched: the status says whether anything sends the messages.
+    this._loadRemindStatus().then(() => this._renderRemind());
     if (cached) return;
     const message = { type: `${DOMAIN}/game_details`, game_id: game.id };
     const info = gamePassInfo(this._hass, this._config.entity);
@@ -1495,6 +2035,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     const action = button.dataset.action;
     if (action === "close") this._dialog.close();
     else if (action === "remind") this._toggleReminder(button.dataset.platform);
+    else if (action === "watch") this._toggleWatch();
     else if (action === "navigate") {
       // A page of Home Assistant itself: navigate inside the app, without a reload.
       ev.preventDefault();
@@ -1503,6 +2044,7 @@ class XboxGamePassGamesCard extends HTMLElement {
       window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
     } else if (action === "prev") this._step(-1);
     else if (action === "next") this._step(1);
+    else if (action === "play") this._playTrailer(button);
     else if (action === "more") {
       const text = this._dialog.querySelector(".description");
       const open = text.classList.toggle("clamped") === false;
@@ -1525,6 +2067,8 @@ class XboxGamePassGamesCard extends HTMLElement {
   }
 
   async _attachTrailers() {
+    // hls.js loads with the dialog, so that a tap on play starts the trailer at once; the
+    // trailers themselves load only when they are played.
     const videos = [...this._dialog.querySelectorAll("video[data-hls]")];
     if (!videos.length) return;
     let Hls;
@@ -1534,33 +2078,43 @@ class XboxGamePassGamesCard extends HTMLElement {
       videos.forEach((video) => this._trailerFailed(video));
       return;
     }
-    for (const video of videos) {
-      // The dialog may have closed or changed while hls.js was loading.
-      if (!video.isConnected) continue;
-      if (!Hls.isSupported()) {
-        this._trailerFailed(video);
-        continue;
-      }
-      // Only the playlists load now; the video itself loads once it is played.
-      const hls = new Hls({ autoStartLoad: false, capLevelToPlayerSize: true, enableWorker: false });
-      let started = false;
-      const start = () => {
-        if (started) return;
-        started = true;
-        hls.startLoad();
-      };
-      video.addEventListener("play", start);
-      video.addEventListener("seeking", start);
-      hls.on(Hls.Events.ERROR, (event, data) => {
-        if (!data.fatal) return;
-        hls.destroy();
-        this._players.delete(hls);
-        this._trailerFailed(video);
-      });
-      hls.loadSource(video.dataset.hls);
-      hls.attachMedia(video);
-      this._players.add(hls);
+    if (!Hls.isSupported()) videos.forEach((video) => this._trailerFailed(video));
+  }
+
+  async _playTrailer(button) {
+    const video = button.closest(".slide")?.querySelector("video[data-hls]");
+    if (!video || video.dataset.started) return;
+    video.dataset.started = "true";
+    video.controls = true;
+    // The button had the focus: hand it to the video, so keys keep working in the dialog.
+    const focused = this.shadowRoot.activeElement === button;
+    button.remove();
+    if (focused) video.focus({ preventScroll: true });
+    let Hls;
+    try {
+      Hls = await loadHls();
+    } catch (err) {
+      this._trailerFailed(video);
+      return;
     }
+    // The dialog may have closed or changed while hls.js was loading.
+    if (!video.isConnected) return;
+    if (!Hls.isSupported()) {
+      this._trailerFailed(video);
+      return;
+    }
+    const hls = new Hls({ capLevelToPlayerSize: true, enableWorker: false });
+    hls.on(Hls.Events.ERROR, (event, data) => {
+      if (!data.fatal) return;
+      hls.destroy();
+      this._players.delete(hls);
+      this._trailerFailed(video);
+    });
+    hls.loadSource(video.dataset.hls);
+    hls.attachMedia(video);
+    this._players.add(hls);
+    // The tap allows sound; should a browser still refuse, its own play button is there now.
+    video.play().catch(() => {});
   }
 
   _stopTrailers() {
@@ -1572,6 +2126,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     const slide = video.closest(".slide");
     if (!slide || slide.querySelector(".slide-note")) return;
     video.controls = false;
+    slide.querySelector(".play")?.remove();
     const note = document.createElement("p");
     note.className = "slide-note";
     note.textContent = texts(this._hass).details.trailerFailed;
@@ -1615,6 +2170,7 @@ class XboxGamePassGamesCard extends HTMLElement {
               },
             },
             { name: "limit", selector: { number: { min: 1, max: 50, mode: "box" } } },
+            { name: "page_size", selector: { number: { min: 1, max: 50, mode: "box" } } },
           ],
         },
         { name: "show_platforms", selector: { boolean: {} } },
@@ -1625,9 +2181,75 @@ class XboxGamePassGamesCard extends HTMLElement {
   }
 }
 
+/* --- footer card: links to support the project ---------------------------------- */
+
+// Octicons' heart-fill (MIT, GitHub Inc.), as on the button of the README.
+const HEART =
+  "M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 " +
+  "10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 " +
+  "1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 " +
+  "1-3.433 2.48 20.11 20.11 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z";
+
+function supportHtml(T) {
+  // The two buttons of the README, drawn here: the dashboard loads nothing from other sites.
+  const link = (key, icon) =>
+    `<a class="sponsor ${key}" href="${SUPPORT_LINKS[key]}" target="_blank" ` +
+    `rel="noreferrer noopener">${icon}${esc(T.support[key])}</a>`;
+  return (
+    `<div class="support">` +
+    link("github", `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${HEART}"/></svg>`) +
+    link("kofi", `<ha-icon icon="mdi:coffee" aria-hidden="true"></ha-icon>`) +
+    `</div>`
+  );
+}
+
+const SUPPORT_STYLE = `
+  :host { display: block; }
+  .support {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 10px 12px; padding: 18px 8px 6px; border-top: 1px solid var(--divider-color);
+  }
+  .sponsor {
+    box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px;
+    height: 30px; padding: 0 14px 0 12px; border-radius: 8px; white-space: nowrap;
+    color: #202020; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial,
+      sans-serif;
+  }
+  .sponsor:hover { filter: brightness(1.07); }
+  .sponsor:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .github { background: #ea4aaa; }
+  .github svg { width: 19px; height: 19px; fill: #fff; }
+  .kofi { background: #72a4f2; }
+  .kofi ha-icon { --mdc-icon-size: 20px; color: #fff; }
+`;
+
+class XboxGamePassSupportCard extends HTMLElement {
+  setConfig(config) {
+    this._config = config || {};
+  }
+
+  set hass(hass) {
+    const T = texts(hass);
+    if (this._texts === T) return; // drawn once per language
+    this._texts = T;
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this.shadowRoot.innerHTML = `<style>${SUPPORT_STYLE}</style>${supportHtml(T)}`;
+  }
+
+  getCardSize() {
+    return 1;
+  }
+
+  getGridOptions() {
+    return { columns: "full", rows: "auto" };
+  }
+}
+
 // Building blocks, for the tests of this file.
 XboxGamePassGamesCard.render = {
-  listHtml, dialogHtml, detailParts, statusText, remindHtml, remindPlatforms, sized, esc, texts,
+  listHtml, dialogHtml, detailParts, statusText, remindHtml, remindPlatforms, neededPlan, sized,
+  esc, texts, supportHtml,
 };
 
 /* --- registration ---------------------------------------------------------------- */
@@ -1643,6 +2265,11 @@ if (!customElements.get(CARD_TYPE)) {
     preview: true,
     documentationURL: "https://github.com/DarthSonic/ha-game-pass#dashboard",
   });
+}
+
+if (!customElements.get(SUPPORT_TYPE)) {
+  // Not in the card picker: it is the footer of the dashboard.
+  customElements.define(SUPPORT_TYPE, XboxGamePassSupportCard);
 }
 
 if (!customElements.get("ll-strategy-dashboard-xbox-game-pass")) {

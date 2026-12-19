@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import GamePassConfigEntry
-from .const import EVENT_TYPES, PLATFORM_ALL
+from .const import EVENT_TYPES, PERSONAL_EVENTS, PLATFORM_ALL
 from .coordinator import GamePassCoordinator
 from .entity import NEWS_KEY, GamePassEntity, news_entity_id
 
@@ -29,7 +29,11 @@ async def async_setup_entry(
 
 
 class GamePassEvent(GamePassEntity, EventEntity):
-    """Fires 'added', 'announced', 'leaving' or 'reminder' with the games of one check."""
+    """Fires the news of one check: 'added', 'announced' or 'leaving' games.
+
+    'reminder' (a watched game arrived) and 'watchlist' (a watched game leaves) are for
+    games someone picked.
+    """
 
     _attr_event_types = EVENT_TYPES
     _unrecorded_attributes = frozenset({"games"})
@@ -57,11 +61,14 @@ class GamePassEvent(GamePassEntity, EventEntity):
             **extra,
         }
         reminded = extra.get("reminder_platform")
-        if reminded and self.game_pass_platform == PLATFORM_ALL:
-            # The same reminder also arrives on the platform's own entity; with its id
-            # an automation that listens to both can send it once.
-            data["platform_entity_id"] = news_entity_id(
-                self.hass, self.coordinator.config_entry.entry_id, reminded
-            )
+        if self.game_pass_platform == PLATFORM_ALL and event_type in PERSONAL_EVENTS:
+            # The same news also arrives on the entities of its platforms; with their ids
+            # an automation that listens to them as well can send it once.
+            entry_id = self.coordinator.config_entry.entry_id
+            platforms = extra.get("reminder_platforms") or ([reminded] if reminded else [])
+            ids = {p: news_entity_id(self.hass, entry_id, p) for p in platforms}
+            data["platform_entities"] = {p: i for p, i in ids.items() if i}
+            if reminded:
+                data["platform_entity_id"] = news_entity_id(self.hass, entry_id, reminded)
         self._trigger_event(event_type, data)
         self.async_write_ha_state()

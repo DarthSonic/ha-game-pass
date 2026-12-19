@@ -40,6 +40,10 @@ class Client:
             enabled=enabled,
         )
 
+    async def watch(self, game_id: str, enabled: bool = True) -> dict[str, Any]:
+        """Put a game on the watchlist or take it off."""
+        return await self.send(type="xbox_game_pass/set_watch", game_id=game_id, enabled=enabled)
+
     async def status(self) -> dict[str, Any]:
         """Who sends reminders."""
         answer = await self.send(type="xbox_game_pass/reminder_status")
@@ -78,7 +82,7 @@ async def test_reminder_fires_once_on_its_platform(
 
     answer = await client.remind(ARMATUS, "pc")
     assert answer["success"], answer
-    assert answer["result"] == {"game_id": ARMATUS, "reminders": ["pc"]}
+    assert answer["result"] == {"game_id": ARMATUS, "reminders": ["pc"], "watched": True}
     reminders = state(hass, entry, "sensor", "all", "reminders")
     assert reminders.state == "1"
     game = reminders.attributes["games"][0]
@@ -113,14 +117,20 @@ async def test_reminder_fires_once_on_its_platform(
         hass, entry, "event", "pc", "game_news"
     )
     assert state(hass, entry, "event", "console", "game_news").state == STATE_UNKNOWN
-    assert state(hass, entry, "sensor", "all", "reminders").state == "0"
+    # The game stays on the watchlist, without the reminder.
+    watched = state(hass, entry, "sensor", "all", "reminders")
+    assert watched.state == "1"
+    assert watched.attributes["games"][0]["reminders"] == []
+    assert watched.attributes["games"][0]["watch"] == "available"
 
     # Fired once: neither the next check nor a restart sends it again.
     fired = pc_event.state
     await refresh(hass, entry)
     await reload(hass, entry)
     assert state(hass, entry, "event", "pc", "game_news").state == fired
-    assert state(hass, entry, "sensor", "all", "reminders").state == "0"
+    assert (
+        state(hass, entry, "sensor", "all", "reminders").attributes["games"][0]["reminders"] == []
+    )
 
 
 async def test_reminder_of_a_game_that_arrived_while_offline(
@@ -199,7 +209,10 @@ async def test_ea_play_reminder_waits_for_the_date(
     event = state(hass, entry, "event", "ea_play", "game_news")
     assert event.attributes["event_type"] == "reminder"
     assert event.attributes["titles"] == ["EA Future"]
-    assert state(hass, entry, "sensor", "all", "reminders").state == "0"
+    games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
+    assert [(g["title"], g["reminders"], g["watch"]) for g in games] == [
+        ("EA Future", [], "available")
+    ]
 
 
 async def test_set_reminder_checks_the_request(
@@ -225,13 +238,15 @@ async def test_set_reminder_checks_the_request(
     assert (await client.remind(ARMATUS, "pc"))["result"]["reminders"] == ["console", "pc"]
     # Twice is the same as once.
     assert (await client.remind(ARMATUS, "pc"))["result"]["reminders"] == ["console", "pc"]
-    assert state(hass, entry, "sensor", "all", "reminders").state == "2"
+    # One game on the watchlist, with two reminders.
+    assert state(hass, entry, "sensor", "all", "reminders").state == "1"
     games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
     assert [g["reminders"] for g in games] == [["console", "pc"]]
 
     assert (await client.remind(ARMATUS, "console", False))["result"]["reminders"] == ["pc"]
     assert (await client.remind(NEW_GAME, "console", False))["result"]["reminders"] == []
-    assert state(hass, entry, "sensor", "all", "reminders").state == "1"
+    games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
+    assert [g["reminders"] for g in games] == [["pc"]]
 
 
 async def test_reminder_of_a_game_that_is_no_longer_announced(
@@ -253,8 +268,12 @@ async def test_reminder_of_a_game_that_is_no_longer_announced(
     games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
     assert games[0]["title"] == "Armatus"
     assert games[0]["not_coming"] is True
+    assert games[0]["watch"] == "gone"
     assert games[0]["reminders"] == ["console"]
     assert (await client.remind(ARMATUS, "console", False))["result"]["reminders"] == []
+    games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
+    assert [(g["title"], g["reminders"]) for g in games] == [("Armatus", [])]
+    assert (await client.watch(ARMATUS, False))["result"]["watched"] is False
     assert state(hass, entry, "sensor", "all", "reminders").attributes["games"] == []
 
 
@@ -274,9 +293,13 @@ async def test_reminder_of_an_unknown_game_can_be_removed(
 
     assert not entry.runtime_data.has_game(ARMATUS)
     assert (await client.remind(ARMATUS, "console", False))["result"]["reminders"] == []
+    games = state(hass, entry, "sensor", "all", "reminders").attributes["games"]
+    assert [(g["title"], g["reminders"]) for g in games] == [("Armatus", [])]
+    assert (await client.watch(ARMATUS, False))["result"]["watched"] is False
     assert state(hass, entry, "sensor", "all", "reminders").state == "0"
     # Setting one needs the game.
     assert (await client.remind(ARMATUS, "console"))["error"]["code"] == "not_found"
+    assert (await client.watch(ARMATUS))["error"]["code"] == "not_found"
 
 
 async def test_reminder_status_without_automation(
@@ -290,5 +313,7 @@ async def test_reminder_status_without_automation(
     client = await client_for(hass, hass_ws_client)
     assert await client.status() == {
         "listening": {"console": False, "pc": False, "ea_play": False},
+        "watchlist": {"console": False, "pc": False, "ea_play": False},
+        "watch_days": 3,
         "outdated": False,
     }

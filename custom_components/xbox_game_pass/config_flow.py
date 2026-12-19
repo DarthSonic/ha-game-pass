@@ -36,6 +36,7 @@ from .const import (
     CONF_WINDOW_WEEKS,
     DEFAULT_CATALOG_DETAILS,
     DEFAULT_INCLUDE_DLC,
+    DEFAULT_PLATFORMS,
     DEFAULT_SCAN_INTERVAL_HOURS,
     DEFAULT_TIER,
     DEFAULT_WINDOW_WEEKS,
@@ -58,11 +59,20 @@ def _tier_selector() -> SelectSelector:
     )
 
 
-def _default_platforms(tier: str, selected: list[str] | None = None) -> list[str]:
-    """The chosen platforms the plan includes, else all of the plan's platforms."""
-    if selected and (kept := tier_platforms(tier, selected)):
-        return kept
-    return list(TIER_PLATFORMS[tier])
+def _default_platforms(
+    tier: str, selected: list[str] | None = None, before: str | None = None
+) -> list[str]:
+    """The platforms ticked in the form for a plan.
+
+    Chosen platforms the plan includes stay chosen, and those the plan adds to what the
+    plan before offered are ticked too. An entry from before 0.3 has no plan stored; it
+    was offered console, PC and EA Play, so Ultimate ticks Ubisoft+ Classics for it.
+    """
+    if not selected:
+        return list(TIER_PLATFORMS[tier])
+    offered = TIER_PLATFORMS.get(before or "", DEFAULT_PLATFORMS)
+    added = [p for p in TIER_PLATFORMS[tier] if p not in offered]
+    return tier_platforms(tier, [*selected, *added]) or list(TIER_PLATFORMS[tier])
 
 
 class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -176,7 +186,9 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
             {
                 probatio.Required(
                     CONF_PLATFORMS,
-                    default=_default_platforms(tier, options.get(CONF_PLATFORMS)),
+                    default=_default_platforms(
+                        tier, options.get(CONF_PLATFORMS), options.get(CONF_TIER)
+                    ),
                 ): SelectSelector(
                     SelectSelectorConfig(
                         options=list(TIER_PLATFORMS[tier]),

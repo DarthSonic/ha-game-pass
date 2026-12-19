@@ -18,9 +18,6 @@
         }
       }
     },
-    "number": {
-      "min_rating": { "default": "mdi:star-half-full" }
-    },
     "select": {
       "genre_filter": { "default": "mdi:tag-multiple-outline" },
       "platform_filter": { "default": "mdi:devices" }

@@ -7,7 +7,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, PLATFORM_PC, TIER_ESSENTIAL, TIER_PREMIUM
 from .coordinator import GamePassCoordinator, PlatformView
 
 # Key of the event entities that fire the news of a platform.
@@ -30,6 +30,17 @@ STORE_PAGES = {
 }
 
 
+def device_key(platform: str, tier: str) -> str:
+    """The translation key of a platform's device name.
+
+    The PC games of Premium and Essential are not PC Game Pass, so their device is
+    called "Game Pass PC".
+    """
+    if platform == PLATFORM_PC and tier in (TIER_PREMIUM, TIER_ESSENTIAL):
+        return "plan_pc"
+    return platform
+
+
 class GamePassEntity(CoordinatorEntity[GamePassCoordinator]):
     """An entity of one Game Pass platform, or of all platforms together."""
 
@@ -44,7 +55,7 @@ class GamePassEntity(CoordinatorEntity[GamePassCoordinator]):
         self._attr_translation_key = key
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{entry_id}_{platform}")},
-            translation_key=platform,
+            translation_key=device_key(platform, coordinator.tier),
             entry_type=DeviceEntryType.SERVICE,
             manufacturer="Microsoft",
             model=coordinator.client.market,

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from custom_components.xbox_game_pass.models import Game, image_url, parse_game
+from custom_components.xbox_game_pass.tiers import TIER_PASS
 
 from .conftest import load_fixture
 
@@ -193,6 +194,27 @@ def test_plans_of_a_game() -> None:
     )
     assert parsed is not None
     assert parsed.tiers(now) == ["ultimate"]
+    # The pass of PC Game Pass on a game the store has for consoles only does not count.
+    passes = {
+        TIER_PASS["ultimate"]: {"EntryDateUTC": "2027-01-15T00:00:00Z"},
+        TIER_PASS["pc_game_pass"]: {"EntryDateUTC": "2027-01-15T00:00:00Z"},
+    }
+    console_only = parse_game(
+        "TEST",
+        {
+            "ProductTitle": "Console only",
+            "AvailablePlatforms": ["XboxSeriesX"],
+            "PassMetadataByPassProductId": passes,
+        },
+        None,
+    )
+    assert console_only is not None
+    assert console_only.tiers(now) == ["ultimate"]
+    unknown = parse_game(
+        "TEST", {"ProductTitle": "Unknown", "PassMetadataByPassProductId": passes}, None
+    )
+    assert unknown is not None
+    assert unknown.tiers(now) == ["ultimate", "pc_game_pass"]  # no platforms known: as told
     # After the exit date the game is no longer in the plan.
     later = datetime(2027, 1, 2, tzinfo=UTC)
     assert "premium" in game("9NHMR19TS1M0").tiers(now)

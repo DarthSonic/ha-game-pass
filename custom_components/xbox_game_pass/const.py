@@ -27,7 +27,7 @@ SOURCE_PLATFORMS: Final = (PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY, PLAT
 
 # For entries without stored platforms. New entries get all platforms of their plan;
 # Ubisoft+ Classics came in 0.3 and is not added to older entries on its own, so they
-# get no news of it out of the blue.
+# get no news of it out of the blue. Their options tick it once Ultimate is chosen there.
 DEFAULT_PLATFORMS: Final = [PLATFORM_CONSOLE, PLATFORM_PC, PLATFORM_EA_PLAY]
 
 # Game Pass plans. Ultimate holds everything; it is the default and what 0.2 showed.
@@ -73,7 +73,36 @@ EVENT_ANNOUNCED: Final = "announced"
 EVENT_LEAVING: Final = "leaving"
 # A game someone asked to be reminded of arrived on the platform of the reminder.
 EVENT_REMINDER: Final = "reminder"
-EVENT_TYPES: Final = [EVENT_ADDED, EVENT_ANNOUNCED, EVENT_LEAVING, EVENT_REMINDER]
+# A game on the watchlist is leaving: when Microsoft announces it, and once more a few
+# days before (the "stage" of the event says which).
+EVENT_WATCHLIST: Final = "watchlist"
+EVENT_TYPES: Final = [
+    EVENT_ADDED,
+    EVENT_ANNOUNCED,
+    EVENT_LEAVING,
+    EVENT_REMINDER,
+    EVENT_WATCHLIST,
+]
+# Events for games someone picked: sent on the platform's entity and on the one of all
+# platforms, and never left out by the cloud filter of the blueprint.
+PERSONAL_EVENTS: Final = (EVENT_REMINDER, EVENT_WATCHLIST)
+STAGE_ANNOUNCED: Final = "announced"
+STAGE_FINAL: Final = "final"
+
+# The watchlist: keys of its entities and its settings.
+WATCHLIST_KEY: Final = "watchlist"
+WATCH_INSTALLED_KEY: Final = "watch_installed"
+WATCH_DAYS_KEY: Final = "watch_days"
+DEFAULT_WATCH_DAYS: Final = 3
+# Installed games go on the watchlist unless that is switched off; without the Xbox
+# integration the switch finds no console and does nothing.
+DEFAULT_WATCH_INSTALLED: Final = True
+MAX_WATCH_DAYS: Final = 14
+# The Xbox integration lists the games installed on a console in this folder.
+XBOX_DOMAIN: Final = "xbox"
+XBOX_GAMES_FOLDER: Final = "Game"
+# The installed games are read at most this often.
+INSTALLED_SYNC_INTERVAL: Final = timedelta(minutes=15)
 
 # The notification blueprint. A copy ships with the integration, so that a repair can
 # replace an older imported copy; tests keep it equal to the one in blueprints/.
@@ -83,7 +112,7 @@ BLUEPRINT_SOURCE_URL: Final = (
     "blueprints/automation/xbox_game_pass/game_pass_news.yaml"
 )
 # Inputs a copy of the blueprint needs to handle everything the integration sends.
-BLUEPRINT_REQUIRED_INPUTS: Final = ("reminders",)
+BLUEPRINT_REQUIRED_INPUTS: Final = ("reminders", "watchlist")
 ISSUE_BLUEPRINT_OUTDATED: Final = "blueprint_outdated"
 
 FILTER_ALL: Final = "all"
@@ -153,5 +182,39 @@ CALENDAR_TEXT: Final[dict[str, dict[str, str]]] = {
         "genres": "Genres",
         "platforms": "Plattformen",
         "store": "Store",
+    },
+}
+
+# Descriptions of the watchlist's to-do items, which are plain text as well.
+WATCH_TEXT: Final[dict[str, dict[str, str]]] = {
+    "en": {
+        "coming": "Coming to Game Pass on {date}",
+        "coming_tba": "Coming to Game Pass, date to be announced",
+        "available": "On Game Pass",
+        "leaving": "Leaving Game Pass on {date}",
+        "leaving_soon": "Leaving Game Pass soon",
+        "gone": "Not on Game Pass",
+        "price": "price {price}",
+        "installed": "installed",
+        "date": "%b %d, %Y",
+        "console": "Console",
+        "pc": "PC",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics",
+    },
+    "de": {
+        "coming": "Kommt am {date} in den Game Pass",
+        "coming_tba": "Kommt in den Game Pass, Termin offen",
+        "available": "Im Game Pass",
+        "leaving": "Verlässt den Game Pass am {date}",
+        "leaving_soon": "Verlässt bald den Game Pass",
+        "gone": "Nicht im Game Pass",
+        "price": "Preis {price}",
+        "installed": "installiert",
+        "date": "%d.%m.%Y",
+        "console": "Konsole",
+        "pc": "PC",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics",
     },
 }

@@ -11,7 +11,7 @@ from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import Event, HomeAssistant
+from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
@@ -21,7 +21,14 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
-from .const import CLOUD_FILTER_KEY, DOMAIN, PLATFORM_ALL, STRATEGY_FILE, STRATEGY_URL
+from .const import (
+    CLOUD_FILTER_KEY,
+    DOMAIN,
+    PLATFORM_ALL,
+    STRATEGY_FILE,
+    STRATEGY_URL,
+    WATCH_INSTALLED_KEY,
+)
 from .coordinator import STORE_VERSION, GamePassCoordinator
 from .notifications import async_check_blueprints
 from .websocket import async_register_websocket_commands
@@ -35,6 +42,7 @@ PLATFORMS = [
     Platform.SELECT,
     Platform.SENSOR,
     Platform.SWITCH,
+    Platform.TODO,
 ]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -87,6 +95,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: GamePassConfigEntry) -> 
     entry.runtime_data = coordinator
     _async_remove_stale(hass, entry, coordinator)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # The consoles of the Xbox integration are there once Home Assistant has started.
+    @callback
+    def start_installed_sync(_: HomeAssistant) -> None:
+        coordinator.async_start_installed_sync()
+
+    entry.async_on_unload(async_at_started(hass, start_installed_sync))
     return True
 
 
@@ -96,18 +111,27 @@ def _async_remove_stale(
     """Remove the devices of platforms that are no longer chosen or in the plan.
 
     Their entities would otherwise stay as unavailable, for example the console after
-    a change to PC Game Pass; the cloud filter goes with a plan without cloud gaming.
+    a change to PC Game Pass; the cloud filter goes with a plan without cloud gaming,
+    the filling of the watchlist from the consoles without the console catalog. The
+    minimum rating of 0.3 is gone: the recommendations rank by a weighted rating, and a
+    floor could only cut the end of a list that starts with the best.
     """
     devices = dr.async_get(hass)
     wanted = {(DOMAIN, f"{entry.entry_id}_{p}") for p in coordinator.view_platforms}
     for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
         if not device.identifiers & wanted:
             devices.async_remove_device(device.id)
-    if not coordinator.has_cloud:
-        entities = er.async_get(hass)
-        unique_id = f"{entry.entry_id}_{PLATFORM_ALL}_{CLOUD_FILTER_KEY}"
-        if entity_id := entities.async_get_entity_id("switch", DOMAIN, unique_id):
+    entities = er.async_get(hass)
+    for key, kept in (
+        (CLOUD_FILTER_KEY, coordinator.has_cloud),
+        (WATCH_INSTALLED_KEY, coordinator.can_watch_installed),
+    ):
+        unique_id = f"{entry.entry_id}_{PLATFORM_ALL}_{key}"
+        if not kept and (entity_id := entities.async_get_entity_id("switch", DOMAIN, unique_id)):
             entities.async_remove(entity_id)
+    unique_id = f"{entry.entry_id}_{PLATFORM_ALL}_min_rating"
+    if entity_id := entities.async_get_entity_id("number", DOMAIN, unique_id):
+        entities.async_remove(entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: GamePassConfigEntry) -> bool:
