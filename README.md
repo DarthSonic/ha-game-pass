@@ -11,7 +11,7 @@ integration of Home Assistant, your own Xbox.
 [![Open your Home Assistant instance and start setting up Xbox Game Pass.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox_game_pass)
 [![Open your Home Assistant instance and import the notification blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FDarthSonic%2Fha-game-pass%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxbox_game_pass%2Fgame_pass_news.yaml)
 
-![The dashboard's Coming & going view: games coming to Game Pass with their dates and Day One marks, and games leaving with the days left](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/dashboard.jpg)
+![The dashboard's Coming & going view: games coming to Game Pass with their dates and Day One marks, the watchlist, and games leaving with the days left, each tagged with the plan it needs](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/dashboard.jpg)
 
 > [!TIP]
 > **Free and open source.** If the integration tells you in time what comes to Game Pass and what
@@ -320,7 +320,7 @@ A theme can change the colours with these variables: `xgp-essential-color`, `xgp
 the tags are a little darker than in the details, so they stand back; `xgp-tag-brightness` sets how
 much (default `0.8`, `1` for full colour).
 
-![The details of a game: trailer, rating, platforms, developer, size, age rating, store price and description](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/details.jpg)
+![The details of a game: trailer and screenshots, the Watch button and arrival reminders per platform, rating, platforms, plans, developer, size, age rating and description](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/details.jpg)
 
 ![On a phone: the list of new games, and the details of one game filling the screen](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/phone.jpg)
 
@@ -346,7 +346,7 @@ sites; `sponsor: false` leaves the footer out.
 
 With `layout: grid` the lists become grids of covers, here the *Discover* view:
 
-![The Discover view as cover grids: recommendations and the most popular games on console and on PC](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/grid.jpg)
+![The Discover view as cover grids: the recommendations across the whole width, 20 a page with buttons to page on, and below them the most popular games on console and on PC](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/grid.jpg)
 
 ### Game list card
 
