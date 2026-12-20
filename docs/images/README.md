@@ -6,5 +6,5 @@ show the cards the integration draws itself; Home Assistant's own cards (the fil
 statistics) are left out. Game titles, covers, screenshots and texts belong to their owners, as the
 store shows them.
 
-`social-preview.jpg` (1280 × 640, from 18 December 2026) is the repository's preview picture for links
+`social-preview.jpg` (1280 × 640, from the same catalog) is the repository's preview picture for links
 (*Settings → General → Social preview*).
