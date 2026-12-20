@@ -57,39 +57,43 @@ triggers:
       - "what are the new games (on|in) [the] [xbox] (game pass|gamepass)"
       - "(new|latest) games (on|in) [the] [xbox] (game pass|gamepass)"
       - "what (came|was added) to [the] [xbox] (game pass|gamepass) [recently]"
+      - "are there [any] new games (on|in) [the] [xbox] (game pass|gamepass)"
+      - "(which|what) games are new (on|in) [the] [xbox] (game pass|gamepass)"
+      - "(anything|something) new (on|in) [the] [xbox] (game pass|gamepass)"
       - "was ist neu (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
-      - "(was gibt es|was gibts|gibt es) [was] neues (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "(was gibt es|was gibts) [was] neues (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
       - "welche spiele sind neu (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
       - "(neue|neuen) spiele (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
       - "was kam neu (in den|auf den|zu|zum) [xbox] (game pass|gamepass)"
-      - "quoi de neuf (dans|sur) le [xbox] (game pass|gamepass)"
-      - "qu'est-ce qu'il y a de nouveau (dans|sur) le [xbox] (game pass|gamepass)"
-      - "quelles sont les nouveautés (du|dans le|sur le) [xbox] (game pass|gamepass)"
-      - "quels sont les nouveaux jeux (du|dans le|sur le) [xbox] (game pass|gamepass)"
-      - "[les] nouveautés (du|dans le|sur le) [xbox] (game pass|gamepass)"
-      - "y a-t-il du nouveau (dans|sur) le [xbox] (game pass|gamepass)"
+      - "quoi de neuf (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "qu'est-ce qu'il y a de nouveau (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "quelles sont les nouveautés (du|de|dans [le]|sur [le]) [xbox] (game pass|gamepass)"
+      - "quels sont les nouveaux jeux (du|de|dans [le]|sur [le]) [xbox] (game pass|gamepass)"
+      - "[les] nouveautés (du|de|dans [le]|sur [le]) [xbox] (game pass|gamepass)"
       - "(qué|que) hay [de] nuevo en [el] [xbox] (game pass|gamepass)"
       - "(qué|que) (juegos nuevos|novedades) hay en [el] [xbox] (game pass|gamepass)"
       - "(cuáles|cuales) son los juegos nuevos (de|del|en|en el) [xbox] (game pass|gamepass)"
       - "novedades (de|del|en|en el) [xbox] (game pass|gamepass)"
       - "(cosa|che cosa|che) c'è di nuovo (nel|sul|su) [xbox] (game pass|gamepass)"
-      - "quali sono le novità (del|nel|sul) [xbox] (game pass|gamepass)"
-      - "quali sono i nuovi giochi (del|nel|sul) [xbox] (game pass|gamepass)"
+      - "quali sono le novità (del|di|nel|sul|su) [xbox] (game pass|gamepass)"
+      - "quali sono i nuovi giochi (del|di|nel|sul|su) [xbox] (game pass|gamepass)"
       - "quali giochi nuovi ci sono (nel|sul|su) [xbox] (game pass|gamepass)"
-      - "novità (del|nel|sul) [xbox] (game pass|gamepass)"
+      - "novità (del|di|nel|sul|su) [xbox] (game pass|gamepass)"
   - trigger: conversation
     id: coming
     command:
-      - "(what's|whats|what is) coming to [the] [xbox] (game pass|gamepass) [soon]"
-      - "(which|what) games are coming to [the] [xbox] (game pass|gamepass) [soon]"
+      - "(what's|whats|what is) coming [soon] to [the] [xbox] (game pass|gamepass) [soon]"
+      - "(which|what) games are coming [soon] to [the] [xbox] (game pass|gamepass) [soon]"
+      - "are there [any] [new] games coming [soon] to [the] [xbox] (game pass|gamepass) [soon]"
       - "was kommt [bald|demnächst] (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
       - "welche spiele kommen [bald|demnächst] (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
       - "was erscheint [bald|demnächst] (im|bei|auf [dem]|für [den]) [xbox] (game pass|gamepass)"
-      - "qu'est-ce qui arrive [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
-      - "quels jeux arrivent [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
-      - "quels sont les prochains jeux (du|dans le|sur le) [xbox] (game pass|gamepass)"
+      - "qu'est-ce qui arrive [bientôt] (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "quels jeux arrivent [bientôt] (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "quels sont les prochains jeux (du|de|dans [le]|sur [le]) [xbox] (game pass|gamepass)"
+      - "est-ce que (des|de nouveaux) jeux arrivent [bientôt] (dans|sur) [le] [xbox] (game pass|gamepass)"
       - "(qué|que) (llega|viene) [pronto] (a|al) [xbox] (game pass|gamepass)"
-      - "(qué|que) juegos (llegan|vienen) [pronto] (a|al) [xbox] (game pass|gamepass)"
+      - "(qué|que) juegos [nuevos] (llegan|vienen) [pronto] (a|al) [xbox] (game pass|gamepass)"
       - "(qué|que) va a llegar (a|al) [xbox] (game pass|gamepass)"
       - "(cosa|che cosa) (arriva|arriverà) [presto] (nel|sul|su) [xbox] (game pass|gamepass)"
       - "quali giochi (arrivano|arriveranno) [presto] (nel|sul|su) [xbox] (game pass|gamepass)"
@@ -100,36 +104,62 @@ triggers:
       - "(what's|whats|what is) leaving [the] [xbox] (game pass|gamepass) [soon]"
       - "(which|what) games are leaving [the] [xbox] (game pass|gamepass) [soon]"
       - "what leaves [the] [xbox] (game pass|gamepass) [soon]"
+      - "is [there] (anything|something) leaving [the] [xbox] (game pass|gamepass) [soon]"
+      - "are [there] [any] games leaving [the] [xbox] (game pass|gamepass) [soon]"
       - "was verlässt [bald] [den] [xbox] (game pass|gamepass)"
       - "welche spiele verlassen [bald] [den] [xbox] (game pass|gamepass)"
       - "was (fliegt|geht) [bald] (aus [dem]|vom) [xbox] (game pass|gamepass)"
       - "welche spiele (fliegen|gehen) [bald] (aus [dem]|vom) [xbox] (game pass|gamepass)"
-      - "qu'est-ce qui (quitte [bientôt] le|part [bientôt] du) [xbox] (game pass|gamepass)"
-      - "quels jeux (quittent [bientôt]|vont quitter) le [xbox] (game pass|gamepass)"
+      - "qu'est-ce qui (quitte [bientôt] [le]|part [bientôt] (du|de)) [xbox] (game pass|gamepass)"
+      - "quels jeux (quittent [bientôt]|vont quitter) [le] [xbox] (game pass|gamepass)"
+      - "est-ce que (quelque chose (quitte|va quitter)|des jeux (quittent|vont quitter)) [bientôt] [le] [xbox] (game pass|gamepass)"
+      - "(y a-t-il|est-ce qu'il y a|il y a) des jeux qui (quittent|vont quitter) [bientôt] [le] [xbox] (game pass|gamepass)"
       - "(qué|que) (sale|se va) [pronto] (de|del) [xbox] (game pass|gamepass)"
       - "(qué|que) juegos (salen|se van) [pronto] (de|del) [xbox] (game pass|gamepass)"
-      - "(cosa|che cosa) (lascia [presto] il|esce [presto] dal) [xbox] (game pass|gamepass)"
-      - "quali giochi (lasciano [presto] il|escono [presto] dal) [xbox] (game pass|gamepass)"
+      - "(sale|se va) (algo|algún juego) [pronto] (de|del) [xbox] (game pass|gamepass)"
+      - "hay juegos que (salen|se van) [pronto] (de|del) [xbox] (game pass|gamepass)"
+      - "(cosa|che cosa) (lascia [presto] [il]|esce [presto] (dal|da)) [xbox] (game pass|gamepass)"
+      - "quali giochi (lasciano [presto] [il]|escono [presto] (dal|da)) [xbox] (game pass|gamepass)"
+      - "(qualcosa|qualche gioco) (lascia [presto] [il]|esce [presto] (dal|da)) [xbox] (game pass|gamepass)"
+      - "ci sono giochi che (lasciano [presto] [il]|escono [presto] (dal|da)) [xbox] (game pass|gamepass)"
   - trigger: conversation
     id: search
+    # Within this trigger the first sentence that fits gives the title, so the longer
+    # ones come first: "is there {title} on" before "is {title} on".
     command:
+      - "is there {title} coming [soon] to [the] [xbox] (game pass|gamepass) [soon]"
+      - "is there {title} (on|in) [the] [xbox] (game pass|gamepass)"
+      - "is {title} (available|playable) (on|in|with) [the] [xbox] (game pass|gamepass)"
       - "is {title} (on|in|included in) [the] [xbox] (game pass|gamepass)"
-      - "is {title} coming to [the] [xbox] (game pass|gamepass)"
+      - "is {title} coming [soon] to [the] [xbox] (game pass|gamepass) [soon]"
       - "can i play {title} (on|with) [the] [xbox] (game pass|gamepass)"
+      - "does [the] [xbox] (game pass|gamepass) (have|include) {title}"
       - "ist {title} (im|in|bei|auf [dem]) [xbox] (game pass|gamepass) [enthalten|dabei]"
       - "gibt es {title} (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
       - "kann ich {title} (im|mit [dem]|bei|auf [dem]) [xbox] (game pass|gamepass) spielen"
       - "kommt {title} (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
-      - "est-ce que {title} est (dans|sur) le [xbox] (game pass|gamepass)"
-      - "{title} est-il (dans|sur) le [xbox] (game pass|gamepass)"
-      - "est-ce que je peux jouer à {title} (avec|dans|sur) le [xbox] (game pass|gamepass)"
-      - "est-ce que {title} arrive (dans|sur) le [xbox] (game pass|gamepass)"
+      - "est-ce qu'il y a {title} (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "y a-t-il {title} (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "il y a {title} (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "est-ce que {title} est disponible (dans|sur|avec) [le] [xbox] (game pass|gamepass)"
+      - "est-ce que {title} est (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "{title} est-il disponible (dans|sur|avec) [le] [xbox] (game pass|gamepass)"
+      - "{title} est-il (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "est-ce que je peux jouer à {title} (avec|dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "est-ce que {title} arrive [bientôt] (dans|sur) [le] [xbox] (game pass|gamepass)"
+      - "hay {title} en [el] [xbox] (game pass|gamepass)"
+      - "(está|esta) {title} disponible en [el] [xbox] (game pass|gamepass)"
       - "(está|esta) {title} en [el] [xbox] (game pass|gamepass)"
+      - "{title} (está|esta) disponible en [el] [xbox] (game pass|gamepass)"
       - "{title} (está|esta) en [el] [xbox] (game pass|gamepass)"
       - "puedo jugar (a|al) {title} (en|con) [el] [xbox] (game pass|gamepass)"
-      - "(llega|viene) {title} (a|al) [xbox] (game pass|gamepass)"
+      - "(llega|llegan|viene|vienen) {title} (a|al) [xbox] (game pass|gamepass)"
+      - "c'è {title} (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "ci sono {title} (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "(arriva|arrivano) {title} (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "{title} è disponibile (nel|sul|su|con [il]) [xbox] (game pass|gamepass)"
       - "{title} è (nel|sul|su) [xbox] (game pass|gamepass)"
-      - "posso giocare a {title} (con il|col|nel|sul|su) [xbox] (game pass|gamepass)"
+      - "posso giocare a {title} (con [il]|col|nel|sul|su) [xbox] (game pass|gamepass)"
 
 conditions:
   # Asked in Assist, not run by hand in the editor.
@@ -139,12 +169,34 @@ conditions:
 variables:
   platform: !input platform
   games: !input games
-  # What was asked. "Gibt es {title} im Game Pass" also catches "Gibt es was Neues im Game
-  # Pass"; a "title" like that asks for the new games, with "bald" for the coming ones.
+  # The game asked about, without a "bald" or "soon" before or after it.
+  game_title: >-
+    {%- set slot = trigger.slots.title | default('') | string | trim if trigger.id == 'search' else '' -%}
+    {%- set soon = '(bald|demnächst|soon|bientôt|pronto|presto)' -%}
+    {{ slot | regex_replace('^' ~ soon ~ ' +', '', ignorecase=True)
+            | regex_replace(' +' ~ soon ~ '$', '', ignorecase=True) }}
+  # What was asked. The sentences for one game also catch "Is there anything new on Game
+  # Pass?", "Gibt es was Neues im Game Pass?" or "¿Llega algo nuevo a Game Pass?". A
+  # "title" like that asks for the new games, or for the coming ones when the question has
+  # a word like "coming", "kommt", "bald", "arrive", "llega" or "arriva". In German any
+  # title that ends in "Neues" counts; in the other languages only the whole title does,
+  # so a game like "New Vegas" is still searched.
   question: >-
-    {%- set title = trigger.slots.title | default('') | string | lower | trim if trigger.id == 'search' else '' -%}
-    {%- if title is search('(^| )(neues|neue spiele|neue games|neuigkeiten|neuheiten)$') -%}
-      {{ 'coming' if title is search('(^| )(bald|demnächst)( |$)') else 'new' }}
+    {%- set asked = game_title | lower -%}
+    {%- set other = [
+      '(there )?(anything|something)( new)?', '(there )?(any )?new games',
+      'du nouveau', 'quelque chose( de nouveau)?', 'quoi de neuf',
+      '(des |de )?(nouveaux jeux|jeux nouveaux)', '(des )?nouveautés',
+      'algo( (de )?nuevo)?', '(algún )?juego nuevo', '(algunos )?(juegos nuevos|nuevos juegos)',
+      'novedades',
+      'qualcosa( di nuovo)?', 'di nuovo', '(dei )?(giochi nuovi|nuovi giochi)', '(delle )?novità',
+      '(giochi |novità )?in arrivo'
+    ] | join('|') -%}
+    {%- if trigger.id == 'search' and (asked is search('(^| )(neues|neue spiele|neue games|neuigkeiten|neuheiten)$')
+                                       or asked is search('^(' ~ other ~ ')$')) -%}
+      {%- set words = trigger.sentence | default('') | lower | regex_replace('[¿¡?!.,;:]', ' ') -%}
+      {%- set coming = '(coming|soon|kommt|kommen|bald|demnächst|arrive|arrivent|bientôt|llega|llegan|viene|vienen|pronto|arriva|arrivano|arrivo|presto)' -%}
+      {{ 'coming' if words is search('(^| )' ~ coming ~ '( |$)') else 'new' }}
     {%- else -%}
       {{ trigger.id }}
     {%- endif -%}
@@ -275,7 +327,7 @@ actions:
           - action: xbox_game_pass.search
             continue_on_error: true
             data:
-              title: "{{ trigger.slots.title }}"
+              title: "{{ game_title }}"
             response_variable: result
       - conditions: "{{ question in ['new', 'coming', 'leaving'] }}"
         sequence:
