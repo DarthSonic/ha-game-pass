@@ -453,7 +453,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         self._store.async_delay_save(self._data_to_save, 15)
         self._schedule_precise_refresh(data)
         # Premium and Essential find their leaving games in the catalog's dates.
-        if self.catalog_details or self.tier in NARROWED_TIERS:
+        if self.loads_catalog:
             self._start_catalog_task(catalog_only - set(priority))
         return data
 
@@ -523,6 +523,16 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
                 self._games[gid] = game
                 if complete:
                     self._fetched[gid] = now
+
+    @property
+    def loads_catalog(self) -> bool:
+        """True when the details of the whole catalog are loaded, not only of the lists."""
+        return self.catalog_details or self.tier in NARROWED_TIERS
+
+    @property
+    def catalog_loading(self) -> bool:
+        """True while the details of the catalog are loaded in the background."""
+        return self._catalog_task is not None and not self._catalog_task.done()
 
     def _start_catalog_task(self, ids: set[str]) -> None:
         stale = sorted(gid for gid in ids if self._needs_details(gid))
@@ -829,24 +839,30 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
 
     def watch_state(self, item: WatchItem, data: GamePassData | None = None) -> WatchState:
         """Whether a watched game is coming, there, leaving or gone, and since when."""
+        return self.game_state(item.game_id, self.watch_platforms(item), data)
+
+    def game_state(
+        self, game_id: str, platforms: list[str] | None = None, data: GamePassData | None = None
+    ) -> WatchState:
+        """Whether a game is coming, there, leaving or gone on the platforms (all chosen ones)."""
         data = data or self.data
-        game = self._games.get(item.game_id)
+        game = self._games.get(game_id)
         if data is None:
             return WatchState(STATUS_GONE)
         now = dt_util.utcnow()
         coming: list[Entry] = []
         leaving: list[Entry] = []
         present: list[str] = []
-        for platform in self.watch_platforms(item):
+        for platform in self.platforms if platforms is None else platforms:
             view = data.views.get(platform)
             if view is None:
                 continue
-            found_coming = next((e for e in view.coming if e.game.id == item.game_id), None)
-            found_leaving = next((e for e in view.leaving if e.game.id == item.game_id), None)
+            found_coming = next((e for e in view.coming if e.game.id == game_id), None)
+            found_leaving = next((e for e in view.leaving if e.game.id == game_id), None)
             # Listed ahead of its date it is not there yet; without details it counts.
             listed = (
-                item.game_id in view.catalog_ids or any(e.game.id == item.game_id for e in view.new)
-            ) and (game is None or self._has_arrived(item.game_id, platform, now))
+                game_id in view.catalog_ids or any(e.game.id == game_id for e in view.new)
+            ) and (game is None or self.has_arrived(game_id, platform, now))
             if found_leaving is not None:
                 leaving.append(found_leaving)
             if found_coming is not None:
@@ -995,9 +1011,9 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         await self._async_watch_changed()
         return item
 
-    async def async_add_watch_by_title(self, title: str) -> WatchItem:
-        """Put the game of this title on the watchlist (from the to-do list or Assist)."""
-        candidates = [
+    def known_games(self) -> list[Game]:
+        """The games of the chosen catalogs, also the announced and leaving ones."""
+        return [
             self._games[gid]
             for gid in dict.fromkeys(
                 gid
@@ -1007,7 +1023,10 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             )
             if gid in self._games
         ]
-        game = find_game(title, candidates)
+
+    async def async_add_watch_by_title(self, title: str) -> WatchItem:
+        """Put the game of this title on the watchlist (from the to-do list or Assist)."""
+        game = find_game(title, self.known_games())
         item = await self.async_set_watch(game.id, True) if game is not None else None
         if item is None:
             raise ReminderError("no_match")
@@ -1081,7 +1100,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             self._schedule_precise_refresh(self.data)
         await self._async_watch_changed()
 
-    def _has_arrived(self, game_id: str, platform: str, now: datetime) -> bool:
+    def has_arrived(self, game_id: str, platform: str, now: datetime) -> bool:
         """True when a game is playable with the pass of a platform.
 
         On console and PC a game in the "recently added" list has arrived. One in the
@@ -1155,7 +1174,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             for platform in list(item.arrival):
                 if platform not in self.platforms:
                     continue
-                if self._has_arrived(item.game_id, platform, now):
+                if self.has_arrived(item.game_id, platform, now):
                     due[platform].append(
                         Entry(
                             game,

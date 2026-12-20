@@ -43,14 +43,16 @@
           "window_weeks": "Neue Spiele der letzten Wochen",
           "include_dlc": "Erweiterungen und Season Passes mitzählen",
           "scan_interval": "Prüfen alle",
-          "catalog_details": "Details des ganzen Katalogs laden"
+          "catalog_details": "Details des ganzen Katalogs laden",
+          "llm_tools": "Werkzeuge für KI-Agenten in Assist"
         },
         "data_description": {
           "platforms": "Angeboten werden nur die Plattformen deines Abos. Je Plattform entsteht ein Gerät mit Sensoren, Kalender und Ereignis-Entität, dazu eines für alle Plattformen zusammen.",
           "window_weeks": "Wie weit die Sensoren für neue Spiele zurückschauen. Microsoft führt etwa die letzten acht Wochen.",
           "include_dlc": "Die Listen von Microsoft enthalten auch Erweiterungen zu Game-Pass-Spielen. Sie sind standardmäßig ausgeblendet.",
           "scan_interval": "Stunden zwischen zwei Prüfungen. Kurz nach einem bekannten Start- oder Endtermin wird zusätzlich geprüft.",
-          "catalog_details": "Nötig für den Genre-Filter und Empfehlungen aus dem ganzen Katalog. Wird einmal am Tag im Hintergrund geladen; bei Premium und Essential immer, weil dort die Abgänge herkommen."
+          "catalog_details": "Nötig für den Genre-Filter, die Empfehlungen und die Suchseite über den ganzen Katalog. Wird einmal am Tag im Hintergrund geladen; bei Premium und Essential immer, weil dort die Abgänge herkommen.",
+          "llm_tools": "Damit kann ein KI-Gesprächsagent (zum Beispiel OpenAI oder Google) Fragen zum Game Pass beantworten und Spiele auf deine Merkliste setzen. Die Werkzeuge gehen bei jeder Anfrage an den Agenten mit und machen sie etwas länger; der eingebaute Agent von Home Assistant nutzt sie nicht. Ausgeschaltet fallen nur diese Werkzeuge weg; ob ein Agent die Merkliste als To-do-Liste sieht, legt ihre Freigabe für Assist fest."
         }
       }
     },
@@ -73,6 +75,18 @@
         "pc_game_pass": "PC Game Pass",
         "premium": "Game Pass Premium",
         "essential": "Game Pass Essential"
+      }
+    },
+    "list": {
+      "options": { "new": "Neu", "coming": "Kommt", "leaving": "Geht" }
+    },
+    "platform": {
+      "options": {
+        "all": "Alle Plattformen",
+        "console": "Game Pass auf der Konsole",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
       }
     }
   },
@@ -167,7 +181,9 @@
     },
     "watch_rename": {
       "message": "Der Titel eines gemerkten Spiels lässt sich nicht ändern."
-    }
+    },
+    "no_entry": { "message": "Xbox Game Pass ist nicht eingerichtet oder noch nicht geladen." },
+    "platform_not_chosen": { "message": "Die Plattform {platform} ist in diesem Game-Pass-Eintrag nicht gewählt." }
   },
   "issues": {
     "blueprint_outdated": {
@@ -182,6 +198,38 @@
         "abort": {
           "update_failed": "Das Blueprint konnte nicht ersetzt werden: {error}"
         }
+      }
+    }
+  },
+  "services": {
+    "get_games": {
+      "name": "Spiele abfragen",
+      "description": "Nennt die neuen, angekündigten oder auslaufenden Spiele einer Plattform, für eine gesprochene oder geschriebene Antwort.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Eintrag",
+          "description": "Der Game-Pass-Eintrag, der gefragt wird. Ohne Angabe der erste."
+        },
+        "list": { "name": "Liste", "description": "Welche Spiele." },
+        "platform": {
+          "name": "Plattform",
+          "description": "Eine gewählte Plattform oder alle zusammen."
+        },
+        "limit": {
+          "name": "Anzahl der Spiele",
+          "description": "Höchstens so viele Spiele; die Antwort nennt auch, wie viele es sind."
+        }
+      }
+    },
+    "search": {
+      "name": "Spiel suchen",
+      "description": "Sagt, ob ein Spiel im Game Pass ist, kommt oder geht, auf welchen Plattformen und mit welchem Abo.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Eintrag",
+          "description": "Der Game-Pass-Eintrag, der gefragt wird. Ohne Angabe der erste."
+        },
+        "title": { "name": "Titel", "description": "Der Titel des Spiels oder sein Anfang." }
       }
     }
   }

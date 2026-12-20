@@ -130,6 +130,8 @@ def from_reminders(raw: Iterable[Any]) -> dict[str, WatchItem]:
 
 _MARKS = re.compile(r"[™®©]")
 _NON_WORD = re.compile(r"[\W_]+")
+# The end of a normalized title of a PC product: "… (PC)", "… for PC", "… - PC".
+_PC_MARK = re.compile(r"(?:\s+for)?\s+pc$")
 
 
 def normalize_title(title: str) -> str:
@@ -138,11 +140,28 @@ def normalize_title(title: str) -> str:
     return _NON_WORD.sub(" ", text).strip()
 
 
+def same_game_key(title: str) -> str:
+    """A normalized title without the PC mark: products with the same key are one game.
+
+    Microsoft lists some games twice, as a console and a PC product ("… (PC)") or once
+    more for Ubisoft+ Classics under the same title.
+    """
+    return _PC_MARK.sub("", normalize_title(title))
+
+
+def _one_per_game(games: Iterable[Game]) -> list[Game]:
+    """The first product of every game, in the given order."""
+    first: dict[str, Game] = {}
+    for game in games:
+        first.setdefault(same_game_key(game.title), game)
+    return list(first.values())
+
+
 def find_game(title: str, games: Iterable[Game]) -> Game | None:
-    """The game of a typed title: the same title, else the one title that starts so.
+    """The game of a typed title: the same title, else the one game whose title starts so.
 
     Games come before their add-ons, and the order of the given games decides between
-    two of the same title.
+    two products of the same game.
     """
     wanted = normalize_title(title)
     if not wanted:
@@ -155,12 +174,33 @@ def find_game(title: str, games: Iterable[Game]) -> Game | None:
         lambda name: name.startswith(f"{wanted} "),
         lambda name: f" {wanted} " in f" {name} ",
     ):
-        matches = {g.id: g for g in ordered if not g.is_dlc and test(normalize_title(g.title))}
+        matches = _one_per_game(
+            g for g in ordered if not g.is_dlc and test(normalize_title(g.title))
+        )
         if len(matches) == 1:
-            return next(iter(matches.values()))
+            return matches[0]
         if matches:
             return None
     return None
+
+
+def similar_games(title: str, games: Iterable[Game]) -> list[Game]:
+    """The games whose titles start with a typed title, else contain it: the choices
+    when find_game finds no single game. Add-ons are left out, and a game sold as two
+    products counts once.
+    """
+    wanted = normalize_title(title)
+    if not wanted:
+        return []
+    candidates = [g for g in games if not g.is_dlc]
+    for test in (
+        lambda name: name.startswith(wanted),
+        lambda name: wanted in name,
+    ):
+        matches = _one_per_game(g for g in candidates if test(normalize_title(g.title)))
+        if matches:
+            return matches
+    return []
 
 
 def to_reminders(items: Iterable[WatchItem]) -> list[dict[str, Any]]:

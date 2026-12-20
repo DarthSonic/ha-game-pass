@@ -40,5 +40,9 @@
       "recommendations": { "default": "mdi:thumb-up-outline" },
       "reminders": { "default": "mdi:bell-outline" }
     }
+  },
+  "services": {
+    "get_games": { "service": "mdi:format-list-bulleted" },
+    "search": { "service": "mdi:magnify" }
   }
 }

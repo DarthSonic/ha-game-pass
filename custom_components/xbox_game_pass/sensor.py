@@ -17,12 +17,12 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.util import dt as dt_util
 
 from . import GamePassConfigEntry
 from .const import PLATFORM_ALL, PLATFORM_CONSOLE, PLATFORM_PC, SOURCE_PLATFORMS
 from .coordinator import Entry, GamePassCoordinator, PlatformView
 from .entity import GamePassEntity
+from .search import days_left
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -37,9 +37,7 @@ UNRECORDED = frozenset({"games"})
 
 
 def _days_left(entry: Entry) -> int | None:
-    if entry.exit is None:
-        return None
-    return max((dt_util.as_local(entry.exit).date() - dt_util.now().date()).days, 0)
+    return None if entry.exit is None else days_left(entry.exit)
 
 
 def _first(entries: list[Entry], attr: str) -> Entry | None:

@@ -14,6 +14,7 @@
  *                                 and Discover take three at most: equal parts of the width)
  *   layout: grid                  game lists as cover grids instead of lists
  *   sponsor: false                leave out the footer with the links to support the project
+ *   search: false                 leave out the search page
  *
  * Game list card:
  *   type: custom:xbox-game-pass-games
@@ -32,6 +33,14 @@
  * game is put on the watchlist and, when it is announced, gets a reminder per platform. In the
  * lists a bookmark marks watched games and a bell reminded ones; a tag says which plan a game
  * needs.
+ *
+ * Search card:
+ *   type: custom:xbox-game-pass-search
+ *   entity: sensor.game_pass_overall_recommendations   a sensor of the Game Pass entry
+ *   layout: list | grid
+ *   title: Search
+ * Searches the whole catalog by title, developer and publisher, with filters that each take
+ * several values. What is chosen is kept in the browser, per device.
  */
 
 const DOMAIN = "xbox_game_pass";
@@ -39,6 +48,7 @@ const PLATFORMS = ["console", "pc", "ea_play", "ubisoft", "all"];
 const SOURCE_PLATFORMS = ["console", "pc", "ea_play", "ubisoft"];
 const MAX_GAMERS = 6;
 const CARD_TYPE = "xbox-game-pass-games";
+const SEARCH_TYPE = "xbox-game-pass-search";
 const SUPPORT_TYPE = "xbox-game-pass-support";
 const SUPPORT_LINKS = {
   github: "https://github.com/sponsors/DarthSonic",
@@ -103,7 +113,7 @@ const REPAIRS_PATH = "/config/repairs";
 const TEXT = {
   en: {
     title: "Xbox Game Pass",
-    views: { new: "New", upcoming: "Coming & going", discover: "Discover", xbox: "My Xbox" },
+    views: { new: "New", upcoming: "Coming & going", discover: "Discover", xbox: "My Xbox", search: "Search" },
     platform: {
       console: "Console", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "All",
     },
@@ -122,10 +132,12 @@ const TEXT = {
     reminders: "Watchlist",
     emptyList: {
       new: "No new games in the last {weeks} weeks.",
+      newOne: "No new games in the last week.",
       coming: "Nothing announced right now.",
       leaving: "No game is leaving soon.",
       popular: "No list right now.",
       recommendations: "No game matches these filters.",
+      search: "No game fits this search and these filters.",
       reminders:
         "Nothing on your watchlist yet. Open a game and tap “Watch”, or let the watchlist " +
         "add the games installed on your console.",
@@ -181,6 +193,7 @@ const TEXT = {
     tba: "date to be announced",
     dayOne: "Day One",
     daysLeft: "{n} days left",
+    oneDayLeft: "1 day left",
     lastDay: "last day",
     until: "until",
     cloud: "Cloud",
@@ -202,6 +215,7 @@ const TEXT = {
       price: "Store price",
       rating: "Rating",
       ratings: "{n} ratings",
+      ratingsOne: "1 rating",
       store: "Open in the Store",
       close: "Close",
       previous: "Previous",
@@ -217,6 +231,7 @@ const TEXT = {
     },
     form: {
       entity: "Game list (sensor)",
+      anchor: "Sensor of the Game Pass entry",
       layout: "Layout",
       list: "List",
       grid: "Covers",
@@ -239,10 +254,39 @@ const TEXT = {
     fitsNone: "No size known for the new console games.",
     playtimeHint:
       "Tip: a *History stats* helper on the 'In game' sensor counts your hours per day or week.",
+    search: {
+      label: "Search the catalog",
+      placeholder: "Title, developer or publisher",
+      clear: "Clear the search",
+      filters: "Filters",
+      reset: "Reset filters",
+      remove: "Remove filter {value}",
+      sort: "Sort by",
+      sorts: { title: "Title", rating: "Rating", added: "Latest on Game Pass", released: "Release date" },
+      groups: {
+        platform: "Platform", status: "Status", plan: "Plan", genre: "Genre", year: "Release year",
+        flags: "Features",
+      },
+      available: "Playable now",
+      free: "Free",
+      noRating: "No rating",
+      narrow: "Narrow the list",
+      showAll: "Show all {n}",
+      showFewer: "Show fewer",
+      showResults: "Show results ({n})",
+      results: "{n} games",
+      resultsOne: "1 game",
+      partialOff:
+        "Only the games of the lists are found: the option “Load details of the whole catalog” " +
+        "of the integration is off.",
+      partialLoading:
+        "The details of the catalog are still loading; in a few minutes the search finds more games.",
+      failed: "The search is not available right now.",
+    },
   },
   de: {
     title: "Xbox Game Pass",
-    views: { new: "Neu", upcoming: "Kommt & geht", discover: "Entdecken", xbox: "Meine Xbox" },
+    views: { new: "Neu", upcoming: "Kommt & geht", discover: "Entdecken", xbox: "Meine Xbox", search: "Suche" },
     platform: {
       console: "Konsole", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "Alle",
     },
@@ -260,10 +304,12 @@ const TEXT = {
     reminders: "Merkliste",
     emptyList: {
       new: "Keine neuen Spiele in den letzten {weeks} Wochen.",
+      newOne: "Keine neuen Spiele in der letzten Woche.",
       coming: "Gerade ist nichts angekündigt.",
       leaving: "Kein Spiel verlässt bald den Game Pass.",
       popular: "Gerade keine Liste.",
       recommendations: "Kein Spiel passt zu diesen Filtern.",
+      search: "Kein Spiel passt zu dieser Suche und diesen Filtern.",
       reminders:
         "Noch nichts auf der Merkliste. Öffne ein Spiel und tippe auf „Merken“, oder lass die " +
         "Merkliste die auf deiner Konsole installierten Spiele übernehmen.",
@@ -320,6 +366,7 @@ const TEXT = {
     tba: "Termin offen",
     dayOne: "Day One",
     daysLeft: "noch {n} Tage",
+    oneDayLeft: "noch 1 Tag",
     lastDay: "letzter Tag",
     until: "bis",
     cloud: "Cloud",
@@ -341,6 +388,7 @@ const TEXT = {
       price: "Store-Preis",
       rating: "Wertung",
       ratings: "{n} Bewertungen",
+      ratingsOne: "1 Bewertung",
       store: "Im Store öffnen",
       close: "Schließen",
       previous: "Zurück",
@@ -356,6 +404,7 @@ const TEXT = {
     },
     form: {
       entity: "Spieleliste (Sensor)",
+      anchor: "Sensor des Game-Pass-Eintrags",
       layout: "Darstellung",
       list: "Liste",
       grid: "Cover",
@@ -378,6 +427,565 @@ const TEXT = {
     fitsNone: "Für die neuen Konsolenspiele ist keine Größe bekannt.",
     playtimeHint:
       "Tipp: Ein Helfer *Verlaufsstatistik* auf dem Sensor „Im Spiel“ zählt deine Stunden pro Tag oder Woche.",
+    search: {
+      label: "Katalog durchsuchen",
+      placeholder: "Titel, Entwickler oder Publisher",
+      clear: "Suche leeren",
+      filters: "Filter",
+      reset: "Filter zurücksetzen",
+      remove: "Filter {value} entfernen",
+      sort: "Sortieren nach",
+      sorts: { title: "Titel", rating: "Wertung", added: "Neueste im Game Pass", released: "Erscheinungsdatum" },
+      groups: {
+        platform: "Plattform", status: "Status", plan: "Abo", genre: "Genre", year: "Erscheinungsjahr",
+        flags: "Merkmale",
+      },
+      available: "Jetzt spielbar",
+      free: "Kostenlos",
+      noRating: "Ohne Wertung",
+      narrow: "Liste eingrenzen",
+      showAll: "Alle {n} zeigen",
+      showFewer: "Weniger zeigen",
+      showResults: "Ergebnisse zeigen ({n})",
+      results: "{n} Spiele",
+      resultsOne: "1 Spiel",
+      partialOff:
+        "Gefunden werden nur die Spiele der Listen: Die Option „Details des ganzen Katalogs laden“ " +
+        "der Integration ist aus.",
+      partialLoading:
+        "Die Details des Katalogs werden noch geladen; in einigen Minuten findet die Suche mehr Spiele.",
+      failed: "Die Suche ist gerade nicht verfügbar.",
+    },
+  },
+  fr: {
+    title: "Xbox Game Pass",
+    views: { new: "Nouveautés", upcoming: "Arrivées et départs", discover: "Découvrir", xbox: "Ma Xbox", search: "Recherche" },
+    platform: {
+      console: "Console", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "Toutes",
+    },
+    newOn: "Nouveautés : {platform}",
+    coming: "Bientôt disponibles",
+    leaving: "Quittent bientôt le Game Pass",
+    filters: "Filtres des recommandations",
+    recommendations: "Recommandations",
+    popular: "Les plus populaires : {platform}",
+    catalog: "Catalogue",
+    value: "Valeur des nouveaux jeux",
+    nextArrival: "Prochain",
+    nextDeparture: "Départ",
+    newBadge: "Nouveau",
+    reminders: "Liste de suivi",
+    emptyList: {
+      new: "Aucun nouveau jeu ces {weeks} dernières semaines.",
+      newOne: "Aucun nouveau jeu la semaine dernière.",
+      coming: "Rien n'est annoncé pour le moment.",
+      leaving: "Aucun jeu ne quitte bientôt le Game Pass.",
+      popular: "Pas de liste pour le moment.",
+      recommendations: "Aucun jeu ne correspond à ces filtres.",
+      search: "Aucun jeu ne correspond à cette recherche et à ces filtres.",
+      reminders:
+        "Votre liste de suivi est vide. Ouvrez un jeu et appuyez sur « Suivre », ou laissez la " +
+        "liste reprendre les jeux installés sur votre console.",
+    },
+    notComing: "n'est plus annoncé",
+    watch: {
+      add: "Suivre",
+      added: "Suivi",
+      failed: "Impossible de modifier la liste de suivi.",
+      available: "dans le Game Pass",
+      availableStatus: "Dans le Game Pass",
+      gone: "plus dans le Game Pass",
+      goneStatus: "Plus dans le Game Pass",
+      installed: "installé",
+      done: "terminé",
+      note: "Vous recevez un message dès que Microsoft annonce son départ du Game Pass, et {n} jours avant.",
+      noteOne: "Vous recevez un message dès que Microsoft annonce son départ du Game Pass, et la veille.",
+      noteNone: "Vous recevez un message dès que Microsoft annonce son départ du Game Pass.",
+      missing:
+        "Les messages de la liste de suivi sont envoyés par une automatisation créée à partir du " +
+        "blueprint « Xbox Game Pass – news notification ». Aucune ne les envoie encore.",
+    },
+    plan: {
+      essential: "dès Essential",
+      premium: "dès Premium",
+      pc_game_pass: "dès PC Game Pass",
+      both: "Ultimate / PC Game Pass",
+      ultimate: "Ultimate uniquement",
+    },
+    remind: {
+      label: "Me rappeler à son arrivée :",
+      failed: "Impossible d'enregistrer le rappel.",
+      notComing: "Ce jeu n'est plus annoncé sur {platform}.",
+      missing:
+        "Les rappels sont envoyés par une automatisation créée à partir du blueprint « Xbox Game " +
+        "Pass – news notification », aux mêmes destinataires que les autres nouveautés. Aucune " +
+        "n'écoute encore {platforms}.",
+      missingAll:
+        "Les rappels sont envoyés par une automatisation créée à partir du blueprint « Xbox Game " +
+        "Pass – news notification », aux mêmes destinataires que les autres nouveautés. Il n'en " +
+        "existe pas encore.",
+      setup: "Importer le blueprint et en créer une",
+      outdated:
+        "Votre notification Game Pass utilise un ancien blueprint qui n'envoie pas de rappels. " +
+        "Une réparation le met à jour.",
+      repairs: "Ouvrir les réparations",
+    },
+    unavailable: "La liste de jeux n'est pas disponible pour le moment.",
+    pager: {
+      page: "Page {page} sur {pages}",
+      previous: "Page précédente",
+      next: "Page suivante",
+      failed: "Impossible de charger cette page.",
+    },
+    tba: "date à venir",
+    dayOne: "Day One",
+    daysLeft: "encore {n} jours",
+    oneDayLeft: "encore 1 jour",
+    lastDay: "dernier jour",
+    until: "jusqu'au",
+    cloud: "Cloud",
+    stars: "{n} étoiles sur 5",
+    support: { github: "Me soutenir sur GitHub", kofi: "Me soutenir sur Ko-fi" },
+    details: {
+      since: "Dans le Game Pass depuis le {date}",
+      comes: "Arrive dans le Game Pass le {date}",
+      comesTba: "Arrive dans le Game Pass, date à venir",
+      leaves: "Quitte le Game Pass le {date}",
+      gamePass: "Game Pass",
+      plans: "Dans les abonnements",
+      developer: "Développeur",
+      publisher: "Éditeur",
+      released: "Sortie",
+      platforms: "Jouable sur",
+      size: "Taille",
+      age: "Classification",
+      price: "Prix dans le Store",
+      rating: "Note",
+      ratings: "{n} notes",
+      ratingsOne: "1 note",
+      store: "Ouvrir dans le Store",
+      close: "Fermer",
+      previous: "Précédent",
+      next: "Suivant",
+      more: "Afficher plus",
+      less: "Afficher moins",
+      loading: "Chargement des détails …",
+      failed: "Impossible de charger plus de détails pour le moment.",
+      screenshot: "Capture d'écran {n} sur {total}",
+      trailer: "Bande-annonce",
+      trailerFailed: "Cette bande-annonce ne peut pas être lue ici.",
+      play: "Lire {title}",
+    },
+    form: {
+      entity: "Liste de jeux (capteur)",
+      anchor: "Capteur de l'entrée Game Pass",
+      layout: "Disposition",
+      list: "Liste",
+      grid: "Jaquettes",
+      limit: "Nombre maximal de jeux",
+      page_size: "Jeux par page (les autres sur les pages suivantes)",
+      show_platforms: "Afficher les plateformes Game Pass",
+      title: "Titre",
+    },
+    setup:
+      "L'intégration Xbox Game Pass n'a pas encore d'entités. " +
+      "[La configurer](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox_game_pass), " +
+      "puis rechargez cette page.",
+    gamer: "Joueur",
+    consoleDevice: "Console",
+    playing: "Joue actuellement",
+    playtime: "En jeu (7 derniers jours)",
+    gamerscore: "Gamerscore (30 jours)",
+    storage: "Espace libre",
+    fits: "Nouveaux jeux console et votre espace libre",
+    fitsNone: "Aucune taille connue pour les nouveaux jeux console.",
+    playtimeHint:
+      "Astuce : une entrée *Statistiques d'historique* sur le capteur « En jeu » compte vos heures par jour ou par semaine.",
+    search: {
+      label: "Rechercher dans le catalogue",
+      placeholder: "Titre, développeur ou éditeur",
+      clear: "Effacer la recherche",
+      filters: "Filtres",
+      reset: "Réinitialiser les filtres",
+      remove: "Retirer le filtre {value}",
+      sort: "Trier par",
+      sorts: {
+        title: "Titre", rating: "Note", added: "Derniers ajouts au Game Pass", released: "Date de sortie",
+      },
+      groups: {
+        platform: "Plateforme", status: "Statut", plan: "Abonnement", genre: "Genre",
+        year: "Année de sortie", flags: "Caractéristiques",
+      },
+      available: "Jouable maintenant",
+      free: "Gratuit",
+      noRating: "Sans note",
+      narrow: "Filtrer la liste",
+      showAll: "Afficher les {n}",
+      showFewer: "Afficher moins",
+      showResults: "Voir les résultats ({n})",
+      results: "{n} jeux",
+      resultsOne: "1 jeu",
+      partialOff:
+        "Seuls les jeux des listes sont trouvés : l'option « Charger les détails de tout le catalogue » " +
+        "de l'intégration est désactivée.",
+      partialLoading:
+        "Les détails du catalogue sont encore en cours de chargement ; dans quelques minutes, la " +
+        "recherche trouvera plus de jeux.",
+      failed: "La recherche n'est pas disponible pour le moment.",
+    },
+  },
+  es: {
+    title: "Xbox Game Pass",
+    views: { new: "Novedades", upcoming: "Llegadas y salidas", discover: "Descubrir", xbox: "Mi Xbox", search: "Buscar" },
+    platform: {
+      console: "Consola", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "Todas",
+    },
+    newOn: "Novedades: {platform}",
+    coming: "Próximamente",
+    leaving: "Salen pronto de Game Pass",
+    filters: "Filtros de las recomendaciones",
+    recommendations: "Recomendaciones",
+    popular: "Más populares: {platform}",
+    catalog: "Catálogo",
+    value: "Valor de los juegos nuevos",
+    nextArrival: "Próximo",
+    nextDeparture: "Salida",
+    newBadge: "Nuevo",
+    reminders: "Lista de seguimiento",
+    emptyList: {
+      new: "No hay juegos nuevos en las últimas {weeks} semanas.",
+      newOne: "No hay juegos nuevos en la última semana.",
+      coming: "Ahora mismo no hay nada anunciado.",
+      leaving: "Ningún juego sale pronto de Game Pass.",
+      popular: "Ahora mismo no hay lista.",
+      recommendations: "Ningún juego coincide con estos filtros.",
+      search: "Ningún juego coincide con esta búsqueda y estos filtros.",
+      reminders:
+        "Tu lista de seguimiento está vacía. Abre un juego y pulsa «Seguir», o deja que la lista " +
+        "añada los juegos instalados en tu consola.",
+    },
+    notComing: "ya no está anunciado",
+    watch: {
+      add: "Seguir",
+      added: "Siguiendo",
+      failed: "No se ha podido cambiar la lista de seguimiento.",
+      available: "en Game Pass",
+      availableStatus: "En Game Pass",
+      gone: "ya no está en Game Pass",
+      goneStatus: "Ya no está en Game Pass",
+      installed: "instalado",
+      done: "hecho",
+      note: "Recibirás un mensaje cuando Microsoft anuncie que sale de Game Pass, y {n} días antes.",
+      noteOne: "Recibirás un mensaje cuando Microsoft anuncie que sale de Game Pass, y un día antes.",
+      noteNone: "Recibirás un mensaje cuando Microsoft anuncie que sale de Game Pass.",
+      missing:
+        "Los mensajes de la lista de seguimiento los envía una automatización creada con el " +
+        "blueprint «Xbox Game Pass – news notification». Todavía ninguna los envía.",
+    },
+    plan: {
+      essential: "desde Essential",
+      premium: "desde Premium",
+      pc_game_pass: "desde PC Game Pass",
+      both: "Ultimate / PC Game Pass",
+      ultimate: "solo Ultimate",
+    },
+    remind: {
+      label: "Recordarme cuando llegue:",
+      failed: "No se ha podido guardar el recordatorio.",
+      notComing: "Este juego ya no está anunciado para {platform}.",
+      missing:
+        "Los recordatorios los envía una automatización creada con el blueprint «Xbox Game Pass – " +
+        "news notification», a los mismos destinos que las demás novedades. Todavía ninguna " +
+        "escucha {platforms}.",
+      missingAll:
+        "Los recordatorios los envía una automatización creada con el blueprint «Xbox Game Pass – " +
+        "news notification», a los mismos destinos que las demás novedades. Todavía no hay ninguna.",
+      setup: "Importar el blueprint y crear una",
+      outdated:
+        "Tu notificación de Game Pass usa un blueprint antiguo que no envía recordatorios. " +
+        "Una reparación lo actualiza.",
+      repairs: "Abrir reparaciones",
+    },
+    unavailable: "La lista de juegos no está disponible ahora mismo.",
+    pager: {
+      page: "Página {page} de {pages}",
+      previous: "Página anterior",
+      next: "Página siguiente",
+      failed: "No se ha podido cargar esta página.",
+    },
+    tba: "fecha por anunciar",
+    dayOne: "Day One",
+    daysLeft: "quedan {n} días",
+    oneDayLeft: "queda 1 día",
+    lastDay: "último día",
+    until: "hasta el",
+    cloud: "Cloud",
+    stars: "{n} de 5 estrellas",
+    support: { github: "Patrocíname en GitHub", kofi: "Apóyame en Ko-fi" },
+    details: {
+      since: "En Game Pass desde el {date}",
+      comes: "Llega a Game Pass el {date}",
+      comesTba: "Llega a Game Pass, fecha por anunciar",
+      leaves: "Sale de Game Pass el {date}",
+      gamePass: "Game Pass",
+      plans: "En los planes",
+      developer: "Desarrollador",
+      publisher: "Editor",
+      released: "Lanzamiento",
+      platforms: "Disponible en",
+      size: "Tamaño",
+      age: "Clasificación",
+      price: "Precio en la Store",
+      rating: "Valoración",
+      ratings: "{n} valoraciones",
+      ratingsOne: "1 valoración",
+      store: "Abrir en la Store",
+      close: "Cerrar",
+      previous: "Anterior",
+      next: "Siguiente",
+      more: "Mostrar más",
+      less: "Mostrar menos",
+      loading: "Cargando detalles …",
+      failed: "Ahora mismo no se han podido cargar más detalles.",
+      screenshot: "Captura {n} de {total}",
+      trailer: "Tráiler",
+      trailerFailed: "Este tráiler no se puede reproducir aquí.",
+      play: "Reproducir {title}",
+    },
+    form: {
+      entity: "Lista de juegos (sensor)",
+      anchor: "Sensor de la entrada de Game Pass",
+      layout: "Diseño",
+      list: "Lista",
+      grid: "Portadas",
+      limit: "Máximo de juegos",
+      page_size: "Juegos por página (el resto en las páginas siguientes)",
+      show_platforms: "Mostrar las plataformas de Game Pass",
+      title: "Título",
+    },
+    setup:
+      "La integración Xbox Game Pass aún no tiene entidades. " +
+      "[Configúrala](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox_game_pass) " +
+      "y después vuelve a cargar esta página.",
+    gamer: "Jugador",
+    consoleDevice: "Consola",
+    playing: "Jugando ahora",
+    playtime: "En el juego (últimos 7 días)",
+    gamerscore: "Gamerscore (30 días)",
+    storage: "Espacio libre",
+    fits: "Juegos nuevos de consola y tu espacio libre",
+    fitsNone: "No se conoce el tamaño de los juegos nuevos de consola.",
+    playtimeHint:
+      "Consejo: un ayudante *Estadísticas históricas* sobre el sensor «En el juego» cuenta tus horas por día o por semana.",
+    search: {
+      label: "Buscar en el catálogo",
+      placeholder: "Título, desarrollador o editor",
+      clear: "Borrar la búsqueda",
+      filters: "Filtros",
+      reset: "Restablecer los filtros",
+      remove: "Quitar el filtro {value}",
+      sort: "Ordenar por",
+      sorts: {
+        title: "Título", rating: "Valoración", added: "Últimos en Game Pass", released: "Fecha de lanzamiento",
+      },
+      groups: {
+        platform: "Plataforma", status: "Estado", plan: "Suscripción", genre: "Género",
+        year: "Año de lanzamiento", flags: "Características",
+      },
+      available: "Se puede jugar ya",
+      free: "Gratis",
+      noRating: "Sin valoración",
+      narrow: "Filtrar la lista",
+      showAll: "Mostrar los {n}",
+      showFewer: "Mostrar menos",
+      showResults: "Ver resultados ({n})",
+      results: "{n} juegos",
+      resultsOne: "1 juego",
+      partialOff:
+        "Solo se encuentran los juegos de las listas: la opción «Cargar los detalles de todo el " +
+        "catálogo» de la integración está desactivada.",
+      partialLoading:
+        "Los detalles del catálogo aún se están cargando; en unos minutos la búsqueda encontrará " +
+        "más juegos.",
+      failed: "La búsqueda no está disponible ahora mismo.",
+    },
+  },
+  it: {
+    title: "Xbox Game Pass",
+    views: { new: "Novità", upcoming: "Arrivi e partenze", discover: "Scopri", xbox: "La mia Xbox", search: "Cerca" },
+    platform: {
+      console: "Console", pc: "PC", ea_play: "EA Play", ubisoft: "Ubisoft+ Classics", all: "Tutte",
+    },
+    newOn: "Novità: {platform}",
+    coming: "In arrivo",
+    leaving: "Lasciano presto il Game Pass",
+    filters: "Filtri per i consigliati",
+    recommendations: "Consigliati",
+    popular: "I più popolari: {platform}",
+    catalog: "Catalogo",
+    value: "Valore dei nuovi giochi",
+    nextArrival: "Prossimo",
+    nextDeparture: "Uscita",
+    newBadge: "Nuovo",
+    reminders: "Giochi seguiti",
+    emptyList: {
+      new: "Nessun nuovo gioco nelle ultime {weeks} settimane.",
+      newOne: "Nessun nuovo gioco nell'ultima settimana.",
+      coming: "Al momento non c'è nulla di annunciato.",
+      leaving: "Nessun gioco lascia presto il Game Pass.",
+      popular: "Al momento nessuna lista.",
+      recommendations: "Nessun gioco corrisponde a questi filtri.",
+      search: "Nessun gioco corrisponde a questa ricerca e a questi filtri.",
+      reminders:
+        "Non segui ancora nessun gioco. Apri un gioco e tocca «Segui», oppure lascia che vengano " +
+        "aggiunti i giochi installati sulla tua console.",
+    },
+    notComing: "non più annunciato",
+    watch: {
+      add: "Segui",
+      added: "Seguito",
+      failed: "Impossibile modificare i giochi seguiti.",
+      available: "nel Game Pass",
+      availableStatus: "Nel Game Pass",
+      gone: "non più nel Game Pass",
+      goneStatus: "Non più nel Game Pass",
+      installed: "installato",
+      done: "fatto",
+      note: "Ricevi un messaggio quando Microsoft annuncia che lascia il Game Pass, e {n} giorni prima.",
+      noteOne: "Ricevi un messaggio quando Microsoft annuncia che lascia il Game Pass, e il giorno prima.",
+      noteNone: "Ricevi un messaggio quando Microsoft annuncia che lascia il Game Pass.",
+      missing:
+        "I messaggi sui giochi seguiti li invia un'automazione creata dal blueprint «Xbox Game " +
+        "Pass – news notification». Nessuna li invia ancora.",
+    },
+    plan: {
+      essential: "da Essential",
+      premium: "da Premium",
+      pc_game_pass: "da PC Game Pass",
+      both: "Ultimate / PC Game Pass",
+      ultimate: "solo Ultimate",
+    },
+    remind: {
+      label: "Ricordamelo all'arrivo:",
+      failed: "Impossibile salvare il promemoria.",
+      notComing: "Questo gioco non è più annunciato per {platform}.",
+      missing:
+        "I promemoria li invia un'automazione creata dal blueprint «Xbox Game Pass – news " +
+        "notification», alle stesse destinazioni delle altre novità. Nessuna ascolta ancora " +
+        "{platforms}.",
+      missingAll:
+        "I promemoria li invia un'automazione creata dal blueprint «Xbox Game Pass – news " +
+        "notification», alle stesse destinazioni delle altre novità. Non ne esiste ancora nessuna.",
+      setup: "Importa il blueprint e creane una",
+      outdated:
+        "La tua notifica Game Pass usa un blueprint precedente che non invia promemoria. " +
+        "Una riparazione lo aggiorna.",
+      repairs: "Apri riparazioni",
+    },
+    unavailable: "L'elenco dei giochi al momento non è disponibile.",
+    pager: {
+      page: "Pagina {page} di {pages}",
+      previous: "Pagina precedente",
+      next: "Pagina successiva",
+      failed: "Impossibile caricare questa pagina.",
+    },
+    tba: "data da annunciare",
+    dayOne: "Day One",
+    daysLeft: "ancora {n} giorni",
+    oneDayLeft: "ancora 1 giorno",
+    lastDay: "ultimo giorno",
+    until: "fino al",
+    cloud: "Cloud",
+    stars: "{n} stelle su 5",
+    support: { github: "Sponsorizzami su GitHub", kofi: "Sostienimi su Ko-fi" },
+    details: {
+      since: "Nel Game Pass dal {date}",
+      comes: "Arriva nel Game Pass il {date}",
+      comesTba: "Arriva nel Game Pass, data da annunciare",
+      leaves: "Lascia il Game Pass il {date}",
+      gamePass: "Game Pass",
+      plans: "Negli abbonamenti",
+      developer: "Sviluppatore",
+      publisher: "Editore",
+      released: "Data di uscita",
+      platforms: "Giocabile su",
+      size: "Dimensioni",
+      age: "Classificazione",
+      price: "Prezzo nello Store",
+      rating: "Valutazione",
+      ratings: "{n} valutazioni",
+      ratingsOne: "1 valutazione",
+      store: "Apri nello Store",
+      close: "Chiudi",
+      previous: "Precedente",
+      next: "Successivo",
+      more: "Mostra di più",
+      less: "Mostra di meno",
+      loading: "Caricamento dei dettagli …",
+      failed: "Al momento non è stato possibile caricare altri dettagli.",
+      screenshot: "Screenshot {n} di {total}",
+      trailer: "Trailer",
+      trailerFailed: "Questo trailer non può essere riprodotto qui.",
+      play: "Riproduci {title}",
+    },
+    form: {
+      entity: "Elenco giochi (sensore)",
+      anchor: "Sensore della voce Game Pass",
+      layout: "Layout",
+      list: "Elenco",
+      grid: "Copertine",
+      limit: "Numero massimo di giochi",
+      page_size: "Giochi per pagina (il resto nelle pagine successive)",
+      show_platforms: "Mostra le piattaforme Game Pass",
+      title: "Titolo",
+    },
+    setup:
+      "L'integrazione Xbox Game Pass non ha ancora entità. " +
+      "[Configurala](https://my.home-assistant.io/redirect/config_flow_start/?domain=xbox_game_pass), " +
+      "poi ricarica questa pagina.",
+    gamer: "Giocatore",
+    consoleDevice: "Console",
+    playing: "Sta giocando",
+    playtime: "In gioco (ultimi 7 giorni)",
+    gamerscore: "Gamerscore (30 giorni)",
+    storage: "Spazio libero",
+    fits: "Nuovi giochi console e il tuo spazio libero",
+    fitsNone: "Nessuna dimensione nota per i nuovi giochi console.",
+    playtimeHint:
+      "Suggerimento: un aiutante *Statistiche storiche* sul sensore «In game» conta le tue ore al giorno o alla settimana.",
+    search: {
+      label: "Cerca nel catalogo",
+      placeholder: "Titolo, sviluppatore o editore",
+      clear: "Cancella la ricerca",
+      filters: "Filtri",
+      reset: "Azzera i filtri",
+      remove: "Rimuovi il filtro {value}",
+      sort: "Ordina per",
+      sorts: {
+        title: "Titolo", rating: "Valutazione", added: "Ultimi arrivi nel Game Pass",
+        released: "Data di uscita",
+      },
+      groups: {
+        platform: "Piattaforma", status: "Stato", plan: "Abbonamento", genre: "Genere",
+        year: "Anno di uscita", flags: "Caratteristiche",
+      },
+      available: "Giocabile ora",
+      free: "Gratis",
+      noRating: "Senza valutazione",
+      narrow: "Filtra l'elenco",
+      showAll: "Mostra tutti i {n}",
+      showFewer: "Mostra meno",
+      showResults: "Mostra risultati ({n})",
+      results: "{n} giochi",
+      resultsOne: "1 gioco",
+      partialOff:
+        "Vengono trovati solo i giochi degli elenchi: l'opzione «Carica i dettagli di tutto il " +
+        "catalogo» dell'integrazione è disattivata.",
+      partialLoading:
+        "I dettagli del catalogo sono ancora in caricamento; tra qualche minuto la ricerca troverà " +
+        "più giochi.",
+      failed: "La ricerca al momento non è disponibile.",
+    },
   },
 };
 
@@ -466,6 +1074,17 @@ function heading(text, icon, badges = []) {
 
 function markdown(content) {
   return { type: "markdown", content };
+}
+
+// A Jinja expression of a Markdown card whose text stays text: brackets and tags in a
+// catalog title would make a link or an image of their own, and an address in it a link
+// (":" and "." of "https://…" and "www.…"). As entities they show as such.
+function markdownText(expression) {
+  return (
+    `${expression} | replace('&', '&amp;') | replace('<', '&lt;') | replace('>', '&gt;')` +
+    ` | replace('[', '&#91;') | replace(']', '&#93;') | replace(':', '&#58;')` +
+    ` | replace('.', '&#46;')`
+  );
 }
 
 function gamesCard(
@@ -674,6 +1293,25 @@ function discoverView(gp, T, platforms, options) {
   };
 }
 
+function searchView(gp, T, options) {
+  // One card as wide as the view: the filters beside the games, or above them on a phone.
+  // Its sensor tells when the data changed; the recommendations also count the catalog's
+  // details, which load later.
+  const all = gp.all || {};
+  const entity = all.recommendations || all.new_games;
+  if (!entity) return null;
+  const card = { type: `custom:${SEARCH_TYPE}`, entity, grid_options: { columns: "full" } };
+  if (options.layout === "grid") card.layout = "grid";
+  return {
+    title: T.views.search,
+    path: "search",
+    icon: "mdi:magnify",
+    type: "sections",
+    max_columns: options.maxColumns,
+    sections: [section([card], options.maxColumns)],
+  };
+}
+
 function storageCheck(hass, gp, free, T) {
   const games = gp.console?.new_games || gp.all?.new_games;
   if (!games) return null;
@@ -689,7 +1327,7 @@ function storageCheck(hass, gp, free, T) {
       T.fitsNone,
       `{%- else %}`,
       `{%- for g in sized %}`,
-      `{{ '✅' if g.size_gb <= free else '❌' }} {{ g.title }} ({{ g.size_gb }} GB)<br>`,
+      `{{ '✅' if g.size_gb <= free else '❌' }} {{ ${markdownText("g.title")} }} ({{ g.size_gb }} GB)<br>`,
       `{%- endfor %}`,
       `{%- endif %}`,
     ].join("\n"),
@@ -786,6 +1424,10 @@ class XboxGamePassDashboardStrategy extends HTMLElement {
         const xbox = xboxView(hass, gp, T, options);
         if (xbox) views.push(xbox);
       }
+      if (config.search !== false) {
+        const search = searchView(gp, T, options);
+        if (search) views.push(search);
+      }
     }
     if (config.sponsor !== false) {
       for (const view of views) view.sections.push(supportSection(view.max_columns || 4));
@@ -838,7 +1480,8 @@ function formatNumber(value, hass, digits = 1) {
 
 function daysText(game, T) {
   if (game.days_left === null || game.days_left === undefined) return "";
-  return game.days_left <= 0 ? T.lastDay : fill(T.daysLeft, { n: game.days_left });
+  if (game.days_left <= 0) return T.lastDay;
+  return game.days_left === 1 ? T.oneDayLeft : fill(T.daysLeft, { n: game.days_left });
 }
 
 function platformNames(platforms, T) {
@@ -915,7 +1558,9 @@ function tagRow(game, T, plan) {
 }
 
 function watchMode(game, kind) {
-  // How the line under a title reads: by the list, or on the watchlist by the game's state.
+  // How the line under a title reads: by the list, or on the watchlist and in the search by
+  // the game's state (there a game simply in the catalog says nothing more).
+  if (kind === "search") return game.status && game.status !== "available" ? game.status : "search";
   if (kind !== "reminders") return kind;
   if (game.watch) return game.watch;
   return game.not_coming ? "gone" : "coming"; // a list of reminders of 0.3
@@ -940,6 +1585,10 @@ function detailParts(game, kind, T, hass, showPlatforms, reminded = {}) {
     parts.push("🔖");
   }
   if (kind === "reminders" && game.completed) parts.push(`✓ ${esc(T.watch.done)}`);
+  // In the search the list does not tell what a date means: the state comes first.
+  if (kind === "search" && (mode === "new" || mode === "coming")) {
+    parts.push(`<b>${esc(mode === "new" ? T.newBadge : T.coming)}</b>`);
+  }
   if (mode === "new" && game.date) {
     parts.push(date(game.date));
   } else if (mode === "coming") {
@@ -1176,9 +1825,9 @@ function dialogHtml(game, details, state, ctx) {
           .join("")}</span>`
       : "";
   if (game.rating) {
-    const count = game.rating_count
-      ? ` (${esc(fill(D.ratings, { n: formatNumber(game.rating_count, hass, 0) }))})`
-      : "";
+    const ratings =
+      game.rating_count === 1 ? D.ratingsOne : fill(D.ratings, { n: formatNumber(game.rating_count, hass, 0) });
+    const count = game.rating_count ? ` (${esc(ratings)})` : "";
     factHtml(D.rating, `${ratingHtml(game.rating, hass, T)}${count}`);
   }
   if (showPlatforms && game.game_pass?.length) {
@@ -1571,13 +2220,22 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._build();
   }
 
+  _template() {
+    return (
+      `<style>${CARD_STYLE}</style><ha-card><div class="pager top" hidden></div>` +
+      `<div class="games"></div><div class="pager bottom" hidden></div></ha-card>` +
+      `<dialog aria-labelledby="xgp-title"></dialog>`
+    );
+  }
+
+  _wire() {
+    // More parts of a card built on this one.
+  }
+
   _build() {
     if (this.shadowRoot) return;
     this.attachShadow({ mode: "open" });
-    this.shadowRoot.innerHTML =
-      `<style>${CARD_STYLE}</style><ha-card><div class="pager top" hidden></div>` +
-      `<div class="games"></div><div class="pager bottom" hidden></div></ha-card>` +
-      `<dialog aria-labelledby="xgp-title"></dialog>`;
+    this.shadowRoot.innerHTML = this._template();
     this._list = this.shadowRoot.querySelector(".games");
     this._card = this.shadowRoot.querySelector("ha-card");
     this._pagers = [...this.shadowRoot.querySelectorAll(".pager")];
@@ -1597,6 +2255,7 @@ class XboxGamePassGamesCard extends HTMLElement {
     this._dialog.addEventListener("click", (ev) => this._onDialogClick(ev));
     this._dialog.addEventListener("keydown", (ev) => this._onDialogKey(ev));
     this._dialog.addEventListener("close", () => this._onDialogClose());
+    this._wire();
     this._render();
   }
 
@@ -1912,7 +2571,8 @@ class XboxGamePassGamesCard extends HTMLElement {
     }
     if (!this._games.length) {
       const weeks = stateObj.attributes.window_weeks ?? "";
-      this._list.innerHTML = `<p class="empty">${esc(fill(T.emptyList[kind], { weeks }))}</p>`;
+      const empty = kind === "new" && Number(weeks) === 1 ? T.emptyList.newOne : T.emptyList[kind];
+      this._list.innerHTML = `<p class="empty">${esc(fill(empty, { weeks }))}</p>`;
       return;
     }
     this._list.innerHTML = listHtml(this._games, kind, T, this._hass, {
@@ -2181,6 +2841,814 @@ class XboxGamePassGamesCard extends HTMLElement {
   }
 }
 
+/* --- search card: the whole catalog, with filters ----------------------------------- */
+
+// Home Assistant filters and counts (websocket command search_catalog); the card keeps what
+// was chosen in this browser, so every device has its own search.
+const SEARCH_PAGE = 20;
+const SEARCH_DELAY = 300;
+const SEARCH_MAX_QUERY = 100;
+const SEARCH_SORTS = ["title", "rating", "added", "released"];
+const SEARCH_GROUPS = [
+  "platform", "status", "plan", "genre", "device", "publisher", "developer", "year", "age",
+  "rating", "size", "price", "flags",
+];
+// Open at first: the filters a search most often starts with.
+const SEARCH_OPEN = ["platform", "status", "genre"];
+// A filter with more values than this lists the first ones; a box narrows the list.
+const SEARCH_SHOWN = 12;
+const SIZE_LABELS = { s: "< 10 GB", m: "10–50 GB", l: "50–100 GB", xl: "≥ 100 GB" };
+
+function groupTitle(group, T) {
+  const D = T.details;
+  const fromDetails = {
+    device: D.platforms, publisher: D.publisher, developer: D.developer, age: D.age,
+    rating: D.rating, size: D.size, price: D.price,
+  };
+  return T.search.groups[group] || fromDetails[group] || group;
+}
+
+function formatMoney(value, currency, hass) {
+  if (value === undefined || value === null) return "";
+  const digits = Number.isInteger(Number(value)) ? 0 : 2;
+  if (currency) {
+    try {
+      return Number(value).toLocaleString(languageOf(hass), {
+        style: "currency", currency, minimumFractionDigits: 0, maximumFractionDigits: digits,
+      });
+    } catch (err) {
+      // An unknown currency code: the number alone.
+    }
+  }
+  return formatNumber(value, hass, digits);
+}
+
+function priceLabel(value, T, hass, { price_limits: limits = [], currency } = {}) {
+  if (value === "free") return T.search.free;
+  const band = Number(value);
+  if (!limits.length || Number.isNaN(band)) return value;
+  const money = (v) => formatMoney(v, currency, hass);
+  if (band <= 0) return `< ${money(limits[0])}`;
+  if (band >= limits.length) return `≥ ${money(limits[limits.length - 1])}`;
+  return `${money(limits[band - 1])}–${money(limits[band])}`;
+}
+
+function facetLabel(group, value, T, hass, facets = {}) {
+  // How a value of a filter reads; the values themselves are keys or Microsoft's names.
+  const S = T.search;
+  if (group === "platform") return T.platform[value] || value;
+  if (group === "plan") return T.plan[value] || TIER_NAMES[value] || value;
+  if (group === "device") return DEVICE_NAMES[value] || value;
+  if (group === "size") return SIZE_LABELS[value] || value;
+  if (group === "price") return priceLabel(value, T, hass, facets);
+  if (group === "status") {
+    return { available: S.available, new: T.newBadge, leaving: T.leaving, coming: T.coming }[value]
+      || value;
+  }
+  if (group === "flags") {
+    return { cloud: T.cloud, day_one: T.dayOne, watched: T.reminders }[value] || value;
+  }
+  if (group === "rating") {
+    const n = (v) => formatNumber(v, hass);
+    if (value === "none") return S.noRating;
+    if (value === "low") return `★ < ${n(3)}`;
+    const from = Number(value);
+    return `★ ${n(from)}–${n(from >= 4.5 ? 5 : from >= 4 ? 4.5 : 4)}`;
+  }
+  return value;
+}
+
+function facetOptions(group, facets, state, T, hass) {
+  // The buttons of one filter, and the button that shows all of a long one. Values are
+  // addressed by their place in the answer, never by their text.
+  const values = facets.facets?.[group] || [];
+  const chosen = new Set(state.filters[group] || []);
+  const many = values.length > SEARCH_SHOWN;
+  const narrow = (state.narrow[group] || "").trim().toLocaleLowerCase();
+  let shown = values.map(([value, n], index) => ({ value, n, index }));
+  if (many) {
+    // A long filter leaves out the values no game would show, unless they are chosen.
+    shown = shown.filter((v) => v.n > 0 || chosen.has(v.value));
+    if (narrow) {
+      shown = shown.filter((v) =>
+        facetLabel(group, v.value, T, hass, facets).toLocaleLowerCase().includes(narrow));
+    }
+  }
+  const total = shown.length;
+  const expanded = Boolean(state.expanded[group]) || Boolean(narrow);
+  if (many && !expanded && total > SEARCH_SHOWN) {
+    shown = [
+      ...shown.slice(0, SEARCH_SHOWN),
+      ...shown.slice(SEARCH_SHOWN).filter((v) => chosen.has(v.value)),
+    ];
+  }
+  const options = shown
+    .map(({ value, n, index }) => {
+      const on = chosen.has(value);
+      return (
+        `<button type="button" class="opt" data-group="${group}" data-index="${index}" ` +
+        `aria-pressed="${on}"${!on && n === 0 ? " disabled" : ""}>` +
+        `<span class="label">${esc(facetLabel(group, value, T, hass, facets))}</span>` +
+        `<span class="n">${esc(formatNumber(n, hass, 0))}</span></button>`
+      );
+    })
+    .join("");
+  const more = many && !narrow && total > SEARCH_SHOWN
+    ? `<button type="button" class="more" data-group="${group}">` +
+      `${esc(expanded ? T.search.showFewer : fill(T.search.showAll, { n: total }))}</button>`
+    : "";
+  return { options, more };
+}
+
+function facetsHtml(facets, state, T, hass) {
+  // Every filter as a group that opens and closes; a long one has a box to narrow it.
+  return SEARCH_GROUPS.filter((group) => facets.facets?.[group]?.length)
+    .map((group) => {
+      const count = (state.filters[group] || []).length;
+      const open = state.open[group] ?? (SEARCH_OPEN.includes(group) || count > 0);
+      const { options, more } = facetOptions(group, facets, state, T, hass);
+      const box = facets.facets[group].length > SEARCH_SHOWN
+        ? `<input type="search" class="narrow" data-group="${group}" autocomplete="off" ` +
+          `placeholder="${esc(T.search.narrow)}" aria-label="${esc(T.search.narrow)}" ` +
+          `value="${esc(state.narrow[group] || "")}">`
+        : "";
+      return (
+        `<details class="group" data-group="${group}"${open ? " open" : ""}>` +
+        `<summary data-group="${group}"><span>${esc(groupTitle(group, T))}</span>` +
+        (count ? `<span class="badge">${count}</span>` : "") +
+        `</summary><div class="group-body">${box}<div class="opts">${options}</div>` +
+        `<div class="more-slot">${more}</div></div></details>`
+      );
+    })
+    .join("");
+}
+
+function activeItems(filters) {
+  // The chosen values, filter by filter, in the order of the filters.
+  const items = [];
+  for (const group of SEARCH_GROUPS) {
+    for (const value of filters[group] || []) items.push({ group, value });
+  }
+  return items;
+}
+
+function activeHtml(items, facets, T, hass) {
+  if (!items.length) return "";
+  return (
+    items
+      .map((item, index) => {
+        const label = facetLabel(item.group, item.value, T, hass, facets);
+        return (
+          `<button type="button" class="chosen" data-active="${index}" ` +
+          `title="${esc(groupTitle(item.group, T))}" ` +
+          `aria-label="${esc(fill(T.search.remove, { value: label }))}">` +
+          `<span>${esc(label)}</span><ha-icon icon="mdi:close" aria-hidden="true"></ha-icon></button>`
+        );
+      })
+      .join("") + `<button type="button" class="reset">${esc(T.search.reset)}</button>`
+  );
+}
+
+const SEARCH_STYLE = `
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 12px 4px; }
+  .query {
+    flex: 1 1 260px; display: flex; align-items: center; gap: 6px; min-height: 44px;
+    padding: 0 4px 0 12px; border-radius: 22px; border: 1px solid var(--divider-color);
+    color: var(--secondary-text-color);
+  }
+  .query:focus-within { border-color: var(--primary-color); }
+  .query input {
+    all: unset; flex: 1; min-width: 0; padding: 10px 0; color: var(--primary-text-color);
+  }
+  .query input::placeholder { color: var(--secondary-text-color); }
+  .query input::-webkit-search-cancel-button { display: none; }
+  .query button.clear, .chosen, .reset, .more {
+    all: unset; box-sizing: border-box; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .query button.clear {
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+    border-radius: 50%; color: var(--primary-text-color);
+  }
+  .query button.clear[hidden] { display: none; }
+  .query button.clear:hover { background: var(--secondary-background-color); }
+  .sort {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0;
+    color: var(--secondary-text-color); font-size: 0.9em;
+  }
+  /* A phone: filters and order share the row below the text; the select says what it is. */
+  @container (max-width: 479px) {
+    .sort-label {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  .sort select {
+    min-width: 0; max-width: 100%;
+    font: inherit; font-size: 1em; color: var(--primary-text-color); min-height: 40px; padding: 6px 10px;
+    border-radius: 10px; border: 1px solid var(--divider-color);
+    background: var(--card-background-color, var(--ha-card-background, transparent));
+  }
+  button.toggle.panel-toggle[aria-expanded="true"] {
+    background: var(--secondary-background-color); border-color: var(--primary-color);
+  }
+  .badge {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; font-size: 0.75em;
+    font-weight: 600; background: var(--primary-color); color: var(--text-primary-color, #fff);
+  }
+  .badge[hidden] { display: none; }
+  .active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 12px 0; }
+  .active[hidden] { display: none; }
+  .chosen {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 2px 6px 2px 12px;
+    border-radius: 16px; font-size: 0.88em; background: var(--primary-color);
+    color: var(--text-primary-color, #fff); max-width: 100%;
+  }
+  .chosen span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chosen ha-icon { --mdc-icon-size: 16px; flex: none; }
+  .reset, .more { color: var(--primary-color); font-weight: 500; font-size: 0.9em; padding: 6px 6px; }
+  .partial { margin: 8px 12px 0; color: var(--secondary-text-color); font-size: 0.9em; line-height: 1.4; }
+  .partial[hidden] { display: none; }
+  .layout { padding: 4px 4px 8px; }
+  .facets { display: none; padding: 4px 8px 8px; }
+  .layout.open .facets { display: block; }
+  .group { border-bottom: 1px solid var(--divider-color); }
+  .group summary {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+    cursor: pointer; font-weight: 500; list-style: none; -webkit-tap-highlight-color: transparent;
+  }
+  .group summary::-webkit-details-marker { display: none; }
+  .group summary::after {
+    content: ""; margin-left: auto; width: 7px; height: 7px; border: solid var(--secondary-text-color);
+    border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+  }
+  .group[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .group summary:focus-visible { outline: 2px solid var(--primary-color); border-radius: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 8px; }
+  .opt {
+    all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
+    max-width: 100%; min-height: 34px; padding: 4px 12px; border-radius: 17px; cursor: pointer;
+    border: 1px solid var(--divider-color); font-size: 0.9em; color: var(--primary-text-color);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:hover { background: var(--secondary-background-color); }
+  .opt .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .opt .n { color: var(--secondary-text-color); font-size: 0.85em; font-variant-numeric: tabular-nums; }
+  .opt[aria-pressed="true"] {
+    background: var(--primary-color); border-color: var(--primary-color);
+    color: var(--text-primary-color, #fff);
+  }
+  .opt[aria-pressed="true"] .n { color: inherit; opacity: 0.85; }
+  .opt[disabled] { opacity: 0.45; cursor: default; background: none; }
+  .opt:focus-visible, .chosen:focus-visible, .reset:focus-visible, .more:focus-visible,
+  .query button.clear:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .more { display: inline-block; padding: 0 0 10px; }
+  .narrow {
+    box-sizing: border-box; width: 100%; margin: 0 0 8px; padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--divider-color); background: transparent; color: var(--primary-text-color);
+    font: inherit; font-size: 0.9em;
+  }
+  .narrow:focus { outline: none; border-color: var(--primary-color); }
+  .apply {
+    all: unset; box-sizing: border-box; display: block; width: 100%; margin: 12px 0 4px;
+    padding: 10px 16px; border-radius: 20px; text-align: center; cursor: pointer; font-weight: 500;
+    background: var(--primary-color); color: var(--text-primary-color, #fff);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .apply:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .apply:empty { display: none; }
+  .results { min-width: 0; container-type: inline-size; }
+  .head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 44px; padding: 0 8px 0 12px;
+  }
+  .head .pager { padding: 0; }
+  .count { color: var(--secondary-text-color); font-size: 0.9em; font-variant-numeric: tabular-nums; }
+  /* Wide cards: the filters stand in a column beside the games, always open. */
+  @container (min-width: 860px) {
+    .layout {
+      display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 0 12px; align-items: start;
+    }
+    .facets { display: block; }
+    button.toggle.panel-toggle, .apply { display: none; }
+  }
+`;
+
+class XboxGamePassSearchCard extends XboxGamePassGamesCard {
+  constructor() {
+    super();
+    this._search = {
+      query: "", filters: {}, sort: "title", page: 0, open: {}, expanded: {}, narrow: {},
+      panel: false,
+    };
+    this._result = null;
+    this._facets = null;
+    this._request = 0;
+    this._loading = false;
+    this._failed = false;
+    this._timer = 0;
+    this._started = false;
+    this._sensors = [];
+    this._sensorIds = [];
+    this._sensorsFor = undefined;
+    this._storedFor = undefined;
+    this._active = [];
+  }
+
+  setConfig(config) {
+    if (!config || !config.entity) throw new Error("entity is required");
+    this._config = { layout: "list", ...config, kind: "search" };
+    // Another sensor may belong to another entry: its list and its search are found again.
+    this._sensorsFor = undefined;
+    this._render();
+  }
+
+  set hass(hass) {
+    const previous = this._hass;
+    this._hass = hass;
+    if (!this._config) return;
+    const language = !previous || languageOf(previous) !== languageOf(hass);
+    this._restore();
+    if (language) this._renderStatic();
+    // A sensor of the entry that changes may change the answer (the lists, the catalog, the
+    // watchlist): the search is asked again, on the page it is on.
+    const sensors = this._sensorStates();
+    const changed = !this._started || sensors.some((s, i) => s !== this._sensors[i]);
+    this._sensors = sensors;
+    const reminderObj = hass.states[this._reminderEntity()];
+    const reminders = reminderObj !== this._reminderObj;
+    if (reminders) this._remind.override = null;
+    if (changed) {
+      this._started = true;
+      this._fetch(true);
+    }
+    if (language || reminders) this._render();
+    if (reminders) this._renderRemind();
+  }
+
+  _sensorStates() {
+    // The states of the entry's sensors; their list is found again when the registry changes.
+    const hass = this._hass;
+    if (this._sensorsFor !== hass.entities) {
+      this._sensorsFor = hass.entities;
+      const entryId = this._entryId();
+      const gp = entryId ? gamePassEntities(hass, entryId) : null;
+      const ids = Object.values(gp || {})
+        .flatMap((keys) => Object.values(keys))
+        .filter((entityId) => entityId.startsWith("sensor."));
+      this._sensorIds = ids.length ? ids.sort() : [this._config.entity];
+      this._sensors = [];
+    }
+    return this._sensorIds.map((entityId) => hass.states[entityId]);
+  }
+
+  get hass() {
+    return this._hass;
+  }
+
+  getCardSize() {
+    return 12;
+  }
+
+  getGridOptions() {
+    return { columns: "full", min_columns: 6 };
+  }
+
+  _kind() {
+    return "search";
+  }
+
+  _showPlatforms() {
+    return Boolean(this._facets?.facets?.platform);
+  }
+
+  _template() {
+    return (
+      `<style>${CARD_STYLE}${SEARCH_STYLE}</style><ha-card>` +
+      `<div class="bar"><div class="query"><ha-icon icon="mdi:magnify" aria-hidden="true"></ha-icon>` +
+      `<input type="search" class="text" enterkeyhint="search" autocomplete="off" spellcheck="false" ` +
+      `maxlength="${SEARCH_MAX_QUERY}">` +
+      `<button type="button" class="clear" hidden><ha-icon icon="mdi:close"></ha-icon></button></div>` +
+      `<button type="button" class="toggle panel-toggle" aria-expanded="false" aria-controls="xgp-facets">` +
+      `<ha-icon icon="mdi:filter-variant"></ha-icon><span class="panel-label"></span>` +
+      `<span class="badge" hidden></span></button>` +
+      `<label class="sort"><span class="sort-label"></span><select></select></label></div>` +
+      `<div class="active" hidden></div><p class="partial" hidden></p>` +
+      `<div class="layout"><div class="facets" id="xgp-facets"><div class="groups"></div>` +
+      `<button type="button" class="apply"></button></div><div class="results">` +
+      `<div class="head"><span class="count" aria-live="polite"></span>` +
+      `<div class="pager top" hidden></div></div>` +
+      `<div class="games list"></div><div class="pager bottom" hidden></div></div></div>` +
+      `</ha-card><dialog aria-labelledby="xgp-title"></dialog>`
+    );
+  }
+
+  _wire() {
+    const root = this.shadowRoot;
+    this._text = root.querySelector("input.text");
+    this._clear = root.querySelector("button.clear");
+    this._sortSelect = root.querySelector(".sort select");
+    this._panelToggle = root.querySelector(".panel-toggle");
+    this._badge = root.querySelector(".panel-toggle .badge");
+    this._layout = root.querySelector(".layout");
+    this._facetsEl = root.querySelector(".facets .groups");
+    this._apply = root.querySelector("button.apply");
+    this._activeEl = root.querySelector(".active");
+    this._partialEl = root.querySelector(".partial");
+    this._countEl = root.querySelector(".count");
+    this._text.addEventListener("input", () => this._onText(false));
+    this._text.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter") return;
+      ev.preventDefault();
+      this._onText(true);
+    });
+    this._clear.addEventListener("click", () => {
+      this._text.value = "";
+      this._onText(true);
+      this._text.focus();
+    });
+    this._sortSelect.addEventListener("change", () => {
+      this._search.sort = this._sortSelect.value;
+      this._changed();
+    });
+    this._panelToggle.addEventListener("click", () => {
+      this._search.panel = !this._search.panel;
+      this._renderPanel();
+    });
+    // Below the filters on a narrow card: closes them and goes to the games.
+    this._apply.addEventListener("click", () => {
+      this._search.panel = false;
+      this._renderPanel();
+      this._panelToggle.focus({ preventScroll: true });
+      const top = this._card.getBoundingClientRect().top;
+      if (top < 0) this._card.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    this._facetsEl.addEventListener("click", (ev) => this._onFacetClick(ev));
+    this._facetsEl.addEventListener("input", (ev) => {
+      const box = ev.target.closest("input.narrow");
+      if (!box) return;
+      this._search.narrow[box.dataset.group] = box.value;
+      this._renderGroup(box.dataset.group);
+    });
+    // "toggle" does not bubble: caught on its way down.
+    this._facetsEl.addEventListener(
+      "toggle",
+      (ev) => {
+        const group = ev.target?.dataset?.group;
+        if (group && ev.target.tagName === "DETAILS") this._search.open[group] = ev.target.open;
+      },
+      true,
+    );
+    this._activeEl.addEventListener("click", (ev) => this._onActiveClick(ev));
+    this._renderStatic();
+    this._renderPanel();
+  }
+
+  /* --- what was chosen, kept per browser --- */
+
+  _storageKey() {
+    return `${DOMAIN}.search.${this._entryId() || ""}`;
+  }
+
+  _restore() {
+    const key = this._storageKey();
+    if (this._storedFor === key) return;
+    this._storedFor = key;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(key) || "null");
+      if (saved && typeof saved === "object") {
+        if (typeof saved.query === "string") this._search.query = saved.query.slice(0, SEARCH_MAX_QUERY);
+        if (SEARCH_SORTS.includes(saved.sort)) this._search.sort = saved.sort;
+        const filters = {};
+        for (const group of SEARCH_GROUPS) {
+          const values = saved.filters?.[group];
+          if (!Array.isArray(values)) continue;
+          const kept = values.filter((v) => typeof v === "string").slice(0, 100);
+          if (kept.length) filters[group] = kept;
+        }
+        this._search.filters = filters;
+      }
+    } catch (err) {
+      // No storage (a private window) or a broken entry: the search starts empty.
+    }
+    this._syncInputs();
+  }
+
+  _save() {
+    const { query, filters, sort } = this._search;
+    try {
+      window.localStorage.setItem(this._storageKey(), JSON.stringify({ query, filters, sort }));
+    } catch (err) {
+      // Without storage the search is kept only while the page is open.
+    }
+  }
+
+  /* --- changes --- */
+
+  _onText(now) {
+    const value = this._text.value.slice(0, SEARCH_MAX_QUERY);
+    this._clear.hidden = !value;
+    clearTimeout(this._timer);
+    const run = () => {
+      if (value === this._search.query) return;
+      this._search.query = value;
+      this._changed();
+    };
+    if (now) run();
+    else this._timer = setTimeout(run, SEARCH_DELAY);
+  }
+
+  _changed() {
+    // Other filters start on the first page.
+    this._search.page = 0;
+    this._save();
+    this._fetch(true);
+    this._renderActive();
+  }
+
+  _toggleValue(group, value) {
+    const values = new Set(this._search.filters[group] || []);
+    if (values.has(value)) values.delete(value);
+    else values.add(value);
+    const filters = { ...this._search.filters };
+    if (values.size) filters[group] = [...values];
+    else delete filters[group];
+    this._search.filters = filters;
+    // Pressed at once; the numbers follow with the answer.
+    this._renderFacets();
+    this._changed();
+  }
+
+  _onFacetClick(ev) {
+    const option = ev.target.closest("button.opt");
+    if (option) {
+      if (option.disabled) return;
+      const value = this._facets?.facets?.[option.dataset.group]?.[Number(option.dataset.index)];
+      if (value) this._toggleValue(option.dataset.group, value[0]);
+      return;
+    }
+    const more = ev.target.closest("button.more");
+    if (more) {
+      const group = more.dataset.group;
+      this._search.expanded[group] = !this._search.expanded[group];
+      this._renderGroup(group);
+    }
+  }
+
+  _onActiveClick(ev) {
+    if (ev.target.closest("button.reset")) {
+      this._search.filters = {};
+      this._renderFacets();
+      this._changed();
+      this._text.focus({ preventScroll: true });
+      return;
+    }
+    const chip = ev.target.closest("button[data-active]");
+    const item = chip ? this._active[Number(chip.dataset.active)] : null;
+    if (!item) return;
+    const index = Number(chip.dataset.active);
+    this._toggleValue(item.group, item.value);
+    // The focus goes to the next value that stays chosen, else to the text.
+    const chips = [...this._activeEl.querySelectorAll("button[data-active]")];
+    (chips[Math.min(index, chips.length - 1)] || this._text).focus({ preventScroll: true });
+  }
+
+  _turn(step, fromBottom) {
+    this._search.page = Math.max(0, this._search.page + step);
+    this._focusPager = { bottom: fromBottom, step };
+    this._fetch(false);
+    this._render();
+    this._list.scrollLeft = 0;
+    if (fromBottom && this._card.getBoundingClientRect().top < 0) {
+      this._card.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+  }
+
+  async _fetch(facets) {
+    if (!this._hass || !this._config) return;
+    const search = this._search;
+    const request = ++this._request;
+    this._loading = true;
+    this._renderLoading();
+    const filters = {};
+    for (const group of SEARCH_GROUPS) {
+      if (search.filters[group]?.length) filters[group] = search.filters[group];
+    }
+    const message = {
+      type: `${DOMAIN}/search_catalog`,
+      query: search.query,
+      filters,
+      sort: search.sort,
+      offset: search.page * SEARCH_PAGE,
+      limit: SEARCH_PAGE,
+      facets: Boolean(facets) || !this._facets,
+    };
+    const entryId = this._entryId();
+    if (entryId) message.entry_id = entryId;
+    let result = null;
+    try {
+      result = await this._hass.callWS(message);
+    } catch (err) {
+      result = null;
+    }
+    // A newer search is on its way: this answer is too old.
+    if (request !== this._request) return;
+    this._loading = false;
+    this._failed = !result;
+    if (result?.facets) {
+      this._facets = {
+        facets: result.facets, price_limits: result.price_limits || [], currency: result.currency,
+      };
+      this._renderFacets();
+    }
+    if (result && result.total > 0 && result.offset >= result.total) {
+      // The filters left fewer pages: to the last one.
+      search.page = Math.ceil(result.total / SEARCH_PAGE) - 1;
+      this._fetch(false);
+      return;
+    }
+    if (result) this._result = result;
+    this._render();
+  }
+
+  /* --- drawing --- */
+
+  _renderStatic() {
+    // The parts that only change with the language.
+    if (!this._text || !this._hass) return;
+    const S = texts(this._hass).search;
+    this._text.placeholder = S.placeholder;
+    this._text.setAttribute("aria-label", S.label);
+    this._clear.setAttribute("aria-label", S.clear);
+    this.shadowRoot.querySelector(".panel-label").textContent = S.filters;
+    this.shadowRoot.querySelector(".sort-label").textContent = S.sort;
+    this._sortSelect.innerHTML = SEARCH_SORTS.map(
+      (key) => `<option value="${key}">${esc(S.sorts[key])}</option>`,
+    ).join("");
+    this._syncInputs();
+    this._renderFacets();
+    this._renderActive();
+  }
+
+  _syncInputs() {
+    if (!this._text) return;
+    if (this.shadowRoot.activeElement !== this._text) this._text.value = this._search.query;
+    this._clear.hidden = !this._text.value;
+    this._sortSelect.value = this._search.sort;
+  }
+
+  _renderPanel() {
+    if (!this._layout) return;
+    this._layout.classList.toggle("open", this._search.panel);
+    this._panelToggle.setAttribute("aria-expanded", String(this._search.panel));
+  }
+
+  _focusInfo() {
+    // Which part of the filters has the focus, to give it back after they are drawn again.
+    const active = this.shadowRoot?.activeElement;
+    if (!active || !this._facetsEl?.contains(active)) return null;
+    return {
+      group: active.dataset.group || active.closest("details")?.dataset.group,
+      index: active.dataset.index,
+      part: active.classList.contains("narrow") ? "narrow"
+        : active.classList.contains("more") ? "more"
+        : active.tagName === "SUMMARY" ? "summary" : "opt",
+      start: active.selectionStart,
+      end: active.selectionEnd,
+    };
+  }
+
+  _restoreFocus(focus) {
+    if (!focus?.group) return;
+    const scope = this._facetsEl.querySelector(`details[data-group="${focus.group}"]`);
+    if (!scope) return;
+    let target = null;
+    if (focus.part === "narrow") target = scope.querySelector("input.narrow");
+    else if (focus.part === "more") target = scope.querySelector("button.more");
+    else if (focus.part === "opt") {
+      target = scope.querySelector(`button.opt[data-index="${Number(focus.index)}"]`);
+    }
+    target = target || scope.querySelector("summary");
+    target.focus({ preventScroll: true });
+    if (focus.part === "narrow" && typeof focus.start === "number") {
+      target.setSelectionRange(focus.start, focus.end);
+    }
+  }
+
+  _renderFacets() {
+    if (!this._facetsEl || !this._hass) return;
+    const focus = this._focusInfo();
+    this._facetsEl.innerHTML = this._facets
+      ? facetsHtml(this._facets, this._search, texts(this._hass), this._hass)
+      : "";
+    this._restoreFocus(focus);
+  }
+
+  _renderGroup(group) {
+    const scope = this._facetsEl?.querySelector(`details[data-group="${group}"]`);
+    if (!scope || !this._facets) return;
+    const focus = this._focusInfo();
+    const { options, more } = facetOptions(
+      group, this._facets, this._search, texts(this._hass), this._hass,
+    );
+    scope.querySelector(".opts").innerHTML = options;
+    scope.querySelector(".more-slot").innerHTML = more;
+    if (focus?.part !== "narrow") this._restoreFocus(focus);
+  }
+
+  _renderActive() {
+    if (!this._activeEl || !this._hass) return;
+    const T = texts(this._hass);
+    const items = activeItems(this._search.filters);
+    this._active = items;
+    this._badge.hidden = !items.length;
+    this._badge.textContent = String(items.length);
+    const html = activeHtml(items, this._facets || {}, T, this._hass);
+    this._activeEl.hidden = !html;
+    if (this._activeEl._html !== html) {
+      this._activeEl.innerHTML = html;
+      this._activeEl._html = html;
+    }
+  }
+
+  _renderLoading() {
+    if (!this._list) return;
+    this._list.classList.toggle("loading", this._loading);
+    this._list.setAttribute("aria-busy", String(this._loading));
+  }
+
+  _render() {
+    if (!this.shadowRoot || !this._config || !this._hass || !this._countEl) return;
+    const T = texts(this._hass);
+    this._reminderObj = this._hass.states[this._reminderEntity()];
+    this._card.header = this._config.title || "";
+    this._list.className = `games ${this._config.layout === "grid" ? "grid" : "list"}`;
+    this._renderLoading();
+    this._renderActive();
+    const result = this._result;
+    const partial = result?.partial;
+    this._partialEl.hidden = !partial;
+    this._partialEl.textContent =
+      partial === "off" ? T.search.partialOff : partial === "loading" ? T.search.partialLoading : "";
+    if (!result) {
+      this._games = [];
+      this._renderPager(0, 1, T);
+      this._countEl.textContent = "";
+      this._list.innerHTML = this._failed ? `<p class="empty">${esc(T.search.failed)}</p>` : "";
+      return;
+    }
+    const pages = Math.max(1, Math.ceil(result.total / SEARCH_PAGE));
+    const page = Math.min(this._search.page, pages - 1);
+    const total = formatNumber(result.total, this._hass, 0);
+    this._countEl.textContent = result.total === 1
+      ? T.search.resultsOne
+      : fill(T.search.results, { n: total });
+    this._apply.textContent = fill(T.search.showResults, { n: total });
+    this._renderPager(page, pages, T);
+    if (this._failed) {
+      this._games = [];
+      this._list.innerHTML = `<p class="empty">${esc(T.search.failed)}</p>`;
+      return;
+    }
+    this._games = result.games || [];
+    if (!this._games.length) {
+      this._list.innerHTML = `<p class="empty">${esc(T.emptyList.search)}</p>`;
+      return;
+    }
+    this._list.innerHTML = listHtml(this._games, "search", T, this._hass, {
+      showPlatforms: this._showPlatforms(),
+      reminded: this._reminded(),
+      plan: this._plan(),
+    });
+  }
+
+  static getStubConfig(hass) {
+    let entity = "";
+    for (const entityId of Object.keys(hass?.entities || {})) {
+      const info = gamePassInfo(hass, entityId);
+      if (info?.platform === "all" && info.key === "recommendations") entity = entityId;
+      else if (!entity && info?.platform === "all" && info.key === "new_games") entity = entityId;
+    }
+    return { entity };
+  }
+
+  static getConfigForm() {
+    const language = (document.documentElement.lang || "en").split("-")[0];
+    const F = (TEXT[language] || TEXT.en).form;
+    return {
+      schema: [
+        {
+          name: "entity",
+          required: true,
+          selector: { entity: { filter: { integration: DOMAIN, domain: "sensor" } } },
+        },
+        { name: "title", selector: { text: {} } },
+      ],
+      computeLabel: (schema) => (schema.name === "entity" ? F.anchor : F[schema.name]),
+    };
+  }
+}
+
 /* --- footer card: links to support the project ---------------------------------- */
 
 // Octicons' heart-fill (MIT, GitHub Inc.), as on the button of the README.
@@ -2249,7 +3717,9 @@ class XboxGamePassSupportCard extends HTMLElement {
 // Building blocks, for the tests of this file.
 XboxGamePassGamesCard.render = {
   listHtml, dialogHtml, detailParts, statusText, remindHtml, remindPlatforms, neededPlan, sized,
-  esc, texts, supportHtml,
+  esc, texts, supportHtml, daysText, languages: Object.keys(TEXT),
+  facetsHtml, facetOptions, facetLabel, activeHtml, activeItems, priceLabel, groupTitle,
+  searchGroups: SEARCH_GROUPS, searchSorts: SEARCH_SORTS,
 };
 
 /* --- registration ---------------------------------------------------------------- */
@@ -2263,6 +3733,19 @@ if (!customElements.get(CARD_TYPE)) {
     description:
       "A list or cover grid of Game Pass games; a click opens screenshots and details.",
     preview: true,
+    documentationURL: "https://github.com/DarthSonic/ha-game-pass#dashboard",
+  });
+}
+
+if (!customElements.get(SEARCH_TYPE)) {
+  customElements.define(SEARCH_TYPE, XboxGamePassSearchCard);
+  window.customCards = window.customCards || [];
+  window.customCards.push({
+    type: SEARCH_TYPE,
+    name: "Xbox Game Pass search",
+    description:
+      "Searches the whole Game Pass catalog by title, developer and publisher, with filters.",
+    preview: false,
     documentationURL: "https://github.com/DarthSonic/ha-game-pass#dashboard",
   });
 }

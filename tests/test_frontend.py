@@ -18,7 +18,9 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.template import Template
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from .conftest import FakeCatalog, make_entry
+from custom_components.xbox_game_pass.search import SEARCH_GROUPS, catalog_search
+
+from .conftest import FakeCatalog, make_entry, sigl
 from .test_init import entity_id as find_entity
 from .test_init import setup
 from .test_reminders import ARMATUS
@@ -98,14 +100,37 @@ DETAILS = {
 }
 
 
-def generate(hass: HomeAssistant, tmp_path: Path, language: str = "de", config: dict | None = None):
-    """Run the strategy and the card's HTML builders on the current registries and states."""
+def generate(
+    hass: HomeAssistant,
+    tmp_path: Path,
+    language: str = "de",
+    config: dict | None = None,
+    search: dict | None = None,
+):
+    """Run the strategy and the card's HTML builders on the current registries and states.
+
+    With search (an answer of search_catalog and the filters it was asked with) the search
+    card's builders run on it, too.
+    """
     snapshot = tmp_path / "hass.json"
     snapshot.write_text(json.dumps(hass_snapshot(hass, language), default=str), "utf-8")
     details = tmp_path / "details.json"
     details.write_text(json.dumps(DETAILS), "utf-8")
+    extra = []
+    if search is not None:
+        answer = tmp_path / "search.json"
+        answer.write_text(json.dumps(search, default=str), "utf-8")
+        extra.append(str(answer))
     result = subprocess.run(
-        [NODE, str(RUNNER), str(STRATEGY), str(snapshot), json.dumps(config or {}), str(details)],
+        [
+            NODE,
+            str(RUNNER),
+            str(STRATEGY),
+            str(snapshot),
+            json.dumps(config or {}),
+            str(details),
+            *extra,
+        ],
         capture_output=True,
         text=True,
         check=True,
@@ -195,6 +220,7 @@ async def test_dashboard_renders(
         "upcoming",
         "discover",
         "my-xbox",
+        "search",
     ]
     assert all(view["type"] == "sections" for view in dashboard["views"])
 
@@ -246,6 +272,38 @@ async def test_dashboard_renders(
     switch = find_entity(hass, entry, "switch", "all", "cloud_filter")
     cloud = [c for c in cards(dashboard) if c.get("entity") == switch]
     assert [c["features"] for c in cloud] == [[{"type": "toggle"}]]
+
+
+async def test_storage_check_keeps_titles_as_text(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """A title with a link or a tag of its own stays text in the Markdown of the check."""
+    catalog.add_product(
+        "9TESTGAME001",
+        like="9NJL0P4CT2NZ",
+        ProductTitle="Odd [Win](https://evil.example) <img src=x> & Co",
+        mobile={
+            "ConsoleComingSoonDate": "2026-12-18T08:00:00Z",
+            "ApproximateSizeInBytes": 5 * 1024**3,
+        },
+    )
+    new_list = sigl("console", "new")
+    catalog.set_ids(new_list, ["9TESTGAME001", *catalog.ids(new_list)])
+    await setup(hass, entry)
+    add_xbox(hass)
+    dashboard = generate(hass, tmp_path)["dashboard"]
+
+    checks = [
+        Template(card["content"], hass).async_render(parse_result=False)
+        for card in cards(dashboard)
+        if card["type"] == "markdown" and "size_gb" in card["content"]
+    ]
+    assert len(checks) == 1
+    assert (
+        "Odd &#91;Win&#93;(https&#58;//evil&#46;example) &lt;img src=x&gt; &amp; Co (5.0 GB)"
+        in checks[0]
+    )
+    assert "<img" not in checks[0]
 
 
 async def test_view_layouts(
@@ -517,11 +575,83 @@ async def test_dashboard_in_english_without_xbox(
     await setup(hass, entry)
     result = generate(hass, tmp_path, language="en", config={"layout": "grid"})
     dashboard = result["dashboard"]
-    assert [view["title"] for view in dashboard["views"]] == ["New", "Coming & going", "Discover"]
-    game_cards = [c for c in cards(dashboard) if c["type"] == "custom:xbox-game-pass-games"]
-    assert game_cards and all(card.get("layout") == "grid" for card in game_cards)
+    assert [view["title"] for view in dashboard["views"]] == [
+        "New",
+        "Coming & going",
+        "Discover",
+        "Search",
+    ]
+    game_cards = [
+        c
+        for c in cards(dashboard)
+        if c["type"] in {"custom:xbox-game-pass-games", "custom:xbox-game-pass-search"}
+    ]
+    assert len(game_cards) > 1 and all(card.get("layout") == "grid" for card in game_cards)
     text = "\n".join(item["html"] for item in result["lists"])
     assert "14 days left" in text
+
+
+@pytest.mark.parametrize(
+    ("language", "views", "watch"),
+    [
+        ("fr", ["Nouveautés", "Arrivées et départs", "Découvrir", "Recherche"], "Liste de suivi"),
+        ("es", ["Novedades", "Llegadas y salidas", "Descubrir", "Buscar"], "Lista de seguimiento"),
+        ("it", ["Novità", "Arrivi e partenze", "Scopri", "Cerca"], "Giochi seguiti"),
+        (
+            "es-419",
+            ["Novedades", "Llegadas y salidas", "Descubrir", "Buscar"],
+            "Lista de seguimiento",
+        ),
+    ],
+)
+async def test_dashboard_in_other_languages(
+    hass: HomeAssistant,
+    catalog: FakeCatalog,
+    entry: MockConfigEntry,
+    tmp_path: Path,
+    language: str,
+    views: list[str],
+    watch: str,
+) -> None:
+    """French, Spanish and Italian views; a regional language uses its base."""
+    await setup(hass, entry)
+    result = generate(hass, tmp_path, language=language)
+    assert [view["title"] for view in result["dashboard"]["views"]] == views
+    headings = json.dumps(result["dashboard"], ensure_ascii=False)
+    assert watch in headings
+
+
+async def test_texts_of_every_language(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """Every language has the English texts, with the same placeholders."""
+    await setup(hass, entry)
+    result = generate(hass, tmp_path, language="en")
+    texts = result["texts"]
+    assert set(texts) == {"en", "de", "fr", "es", "it"}
+
+    def flat(tree: Any, prefix: str = "") -> dict[str, str]:
+        if isinstance(tree, dict):
+            return {
+                k: v
+                for key, value in tree.items()
+                for k, v in flat(value, f"{prefix}{key}.").items()
+            }
+        return {prefix.rstrip("."): str(tree)}
+
+    english = flat(texts["en"])
+    for language in ("de", "fr", "es", "it"):
+        other = flat(texts[language])
+        assert set(other) == set(english), language
+        for key, text in english.items():
+            assert set(re.findall(r"\{(\w+)\}", other[key])) == set(
+                re.findall(r"\{(\w+)\}", text)
+            ), (
+                language,
+                key,
+            )
+    # One day left is said in the singular.
+    assert result["days"] == {"3": "3 days left", "1": "1 day left", "0": "last day"}
 
 
 async def test_dashboard_of_other_plans(
@@ -556,6 +686,106 @@ async def test_dashboard_before_setup(hass: HomeAssistant, tmp_path: Path) -> No
     assert "config_flow_start/?domain=xbox_game_pass" in markdown["content"]
 
 
+async def test_search_page(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
+) -> None:
+    """One card as wide as the view; filters with numbers, chips for the chosen values."""
+    await setup(hass, entry)
+    filters = {"platform": ["pc"], "genre": ["Shooter"], "rating": ["4", "4.5"]}
+    answer = catalog_search(entry.runtime_data, filters=filters)
+    assert answer["total"] > 0
+    whole = catalog_search(entry.runtime_data)
+    result = generate(hass, tmp_path, search={"answer": answer, "filters": filters, "whole": whole})
+    view = next(v for v in result["dashboard"]["views"] if v["path"] == "search")
+    assert (view["title"], view["icon"]) == ("Suche", "mdi:magnify")
+    main, footer = view["sections"]
+    assert main["column_span"] == view["max_columns"] == footer["column_span"]
+    (card,) = main["cards"]
+    assert card["type"] == "custom:xbox-game-pass-search"
+    assert card["grid_options"] == {"columns": "full"}
+    # Its sensor changes whenever the data does; the recommendations follow the details, too.
+    assert card["entity"] == find_entity(hass, entry, "sensor", "all", "recommendations")
+    grid = generate(hass, tmp_path, config={"layout": "grid", "search": True})["dashboard"]
+    assert next(c for c in cards(grid) if c["type"] == card["type"])["layout"] == "grid"
+    off = generate(hass, tmp_path, config={"search": False})["dashboard"]
+    assert "search" not in [v["path"] for v in off["views"]]
+
+    search = result["search"]
+    facets = search["facets"]
+    # Every filter that has values, as a group that opens; the first ones open.
+    groups = re.findall(r'<details class="group" data-group="(\w+)"( open)?>', facets)
+    assert [g for g, _ in groups] == [g for g in SEARCH_GROUPS if g in answer["facets"]]
+    opened = {g for g, is_open in groups if is_open}
+    assert {"platform", "status", "genre", "rating"} <= opened  # rating: a value is chosen
+    assert "publisher" not in opened
+    assert '<summary data-group="genre"><span>Genre</span><span class="badge">1</span>' in facets
+    # Values by their place in the answer, pressed when chosen, with their numbers.
+    genre = answer["facets"]["genre"]
+    shooter = next(i for i, (value, _) in enumerate(genre) if value == "Shooter")
+    assert re.search(
+        rf'<button type="button" class="opt" data-group="genre" data-index="{shooter}" '
+        rf'aria-pressed="true"><span class="label">Shooter</span><span class="n">'
+        rf"{genre[shooter][1]}</span></button>",
+        facets,
+    )
+    # A small filter shows a value no game has, but it cannot be pressed.
+    empty = [i for i, (_, n) in enumerate(answer["facets"]["status"]) if n == 0]
+    for index in empty:
+        assert f'data-group="status" data-index="{index}" aria-pressed="false" disabled' in facets
+    # The names of values as people read them.
+    labels = search["labels"]
+    assert labels["platform"] == ["Konsole", "PC", "EA Play"]
+    assert labels["status"][0] == "Jetzt spielbar"
+    assert "Day One" in " ".join(labels["flags"])
+    assert search["prices"][0] == "Kostenlos"
+    assert all("€" in label for label in search["prices"][1:])
+    assert search["titles"]["device"] == "Spielbar auf"
+
+    # With filters set, a long filter leaves out the values no game would show.
+    genres = facets.split('data-group="genre"', 1)[1].split("</details>", 1)[0]
+    shown = sum(1 for _, n in genre if n > 0)
+    assert genres.count('class="opt"') == shown < len(genre)
+
+    # A long filter shows the first twelve, a button for the rest, and a box to narrow it.
+    many = search["many"]
+    assert many, "no filter with more than twelve values in the fixtures"
+
+    def group_of(html: str) -> str:
+        return html.split(f'data-group="{many}"', 1)[1].split("</details>", 1)[0]
+
+    part = group_of(search["long"])
+    with_games = sum(1 for _, n in whole["facets"][many] if n > 0)
+    assert f'<input type="search" class="narrow" data-group="{many}"' in search["long"]
+    assert part.count('class="opt"') == 12
+    assert (
+        f'<button type="button" class="more" data-group="{many}">Alle {with_games} zeigen</button>'
+        in part
+    )
+    expanded = group_of(search["expanded"])
+    assert expanded.count('class="opt"') == with_games
+    assert ">Weniger zeigen</button>" in expanded
+    narrowed = group_of(search["narrowed"])
+    assert 0 < narrowed.count('class="opt"') < with_games
+    assert 'class="more"' not in narrowed
+    assert f'value="{search["narrow"]}"' in narrowed
+
+    # Closed when closed by hand, even with a value chosen.
+    assert '<details class="group" data-group="platform">' in search["closed"]
+
+    # A chip per chosen value, each to remove it, and one to remove all.
+    active = search["active"]
+    assert active.count('class="chosen"') == 4
+    assert 'aria-label="Filter PC entfernen"' in active
+    assert active.endswith('<button type="button" class="reset">Filter zurücksetzen</button>')
+
+    # The games like the other lists, with the platform tag.
+    games = search["games"]
+    assert len(re.findall(r'<button class="game[^"]*" type="button"', games)) == len(
+        answer["games"]
+    )
+    assert answer["games"][0]["title"].split(":")[0] in games
+
+
 FOOTER = {
     "type": "grid",
     "cards": [{"type": "custom:xbox-game-pass-support", "grid_options": {"columns": "full"}}],
@@ -579,7 +809,10 @@ async def test_support_footer(
     assert "Auf GitHub sponsern" in support and "Auf Ko-fi unterstützen" in support
     assert "<img" not in support  # drawn here, nothing loaded from other sites
     # The footer is not offered in the card picker.
-    assert [card["type"] for card in result["cards"]] == ["xbox-game-pass-games"]
+    assert [card["type"] for card in result["cards"]] == [
+        "xbox-game-pass-games",
+        "xbox-game-pass-search",
+    ]
 
     english = generate(hass, tmp_path, language="en")
     assert "Sponsor me on GitHub" in english["support"]

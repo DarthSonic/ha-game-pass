@@ -75,6 +75,12 @@ blueprint:
                   value: en
                 - label: Deutsch
                   value: de
+                - label: Français
+                  value: fr
+                - label: Español
+                  value: es
+                - label: Italiano
+                  value: it
         max_titles:
           name: Most game titles in one notification
           default: 5
@@ -298,6 +304,45 @@ variables:
         'tba': 'Termin offen', 'until': 'bis', 'and': 'und',
         'more': 'und {n} weitere', 'date': '%d.%m.',
         'days_left': 'noch {n} Tage', 'one_day_left': 'noch 1 Tag', 'last_day': 'letzter Tag'
+      },
+      'fr': {
+        'added': 'Nouveau dans le Game Pass', 'announced': 'Bientôt dans le Game Pass',
+        'leaving': 'Bientôt hors du Game Pass', 'reminder': 'Rappel : maintenant dans le Game Pass',
+        'watchlist': 'Liste de suivi : départ du Game Pass',
+        'watchlist_final': 'Liste de suivi : derniers jours dans le Game Pass',
+        'test': 'Test de la notification Game Pass',
+        'test_message': 'Les nouveautés des jeux du Game Pass arriveront ici.',
+        'console': 'Console', 'pc': 'PC', 'ea_play': 'EA Play',
+        'ubisoft': 'Ubisoft+ Classics', 'all': '',
+        'tba': 'date à venir', 'until': "jusqu'au", 'and': 'et',
+        'more': 'et {n} autres', 'date': '%d/%m',
+        'days_left': 'encore {n} jours', 'one_day_left': 'encore 1 jour', 'last_day': 'dernier jour'
+      },
+      'es': {
+        'added': 'Nuevo en Game Pass', 'announced': 'Próximamente en Game Pass',
+        'leaving': 'Pronto fuera de Game Pass', 'reminder': 'Recordatorio: ya en Game Pass',
+        'watchlist': 'Lista de seguimiento: salida de Game Pass',
+        'watchlist_final': 'Lista de seguimiento: últimos días en Game Pass',
+        'test': 'Prueba de la notificación de Game Pass',
+        'test_message': 'Aquí llegarán las novedades de los juegos de Game Pass.',
+        'console': 'Consola', 'pc': 'PC', 'ea_play': 'EA Play',
+        'ubisoft': 'Ubisoft+ Classics', 'all': '',
+        'tba': 'fecha por anunciar', 'until': 'hasta el', 'and': 'y',
+        'more': 'y {n} más', 'date': '%d/%m',
+        'days_left': 'quedan {n} días', 'one_day_left': 'queda 1 día', 'last_day': 'último día'
+      },
+      'it': {
+        'added': 'Novità nel Game Pass', 'announced': 'Presto nel Game Pass',
+        'leaving': 'Presto fuori dal Game Pass', 'reminder': 'Promemoria: ora nel Game Pass',
+        'watchlist': 'Giochi seguiti: uscita dal Game Pass',
+        'watchlist_final': 'Giochi seguiti: ultimi giorni nel Game Pass',
+        'test': 'Prova della notifica Game Pass',
+        'test_message': 'Qui arriveranno le novità sui giochi del Game Pass.',
+        'console': 'Console', 'pc': 'PC', 'ea_play': 'EA Play',
+        'ubisoft': 'Ubisoft+ Classics', 'all': '',
+        'tba': 'data da annunciare', 'until': 'fino al', 'and': 'e',
+        'more': 'e altri {n}', 'date': '%d/%m',
+        'days_left': 'ancora {n} giorni', 'one_day_left': 'ancora 1 giorno', 'last_day': 'ultimo giorno'
       }
     } -%}
     {{ all[language] if language in all else all['en'] }}
@@ -431,7 +476,7 @@ actions:
             {{ message }}
             {%- else -%}
             {%- for g in games %}
-            - [{{ g.title }}]({{ g.url }})
+            - [{{ g.title | replace("&", "&amp;") | replace("<", "&lt;") | replace(">", "&gt;") | replace("[", "&#91;") | replace("]", "&#93;") }}]({{ g.url }})
             {%- endfor %}
             {%- endif %}
           notification_id: "{{ tag }}"

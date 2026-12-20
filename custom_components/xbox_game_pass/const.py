@@ -15,6 +15,7 @@ CONF_INCLUDE_DLC: Final = "include_dlc"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_CATALOG_DETAILS: Final = "catalog_details"
 CONF_TIER: Final = "tier"
+CONF_LLM_TOOLS: Final = "llm_tools"
 
 PLATFORM_CONSOLE: Final = "console"
 PLATFORM_PC: Final = "pc"
@@ -44,6 +45,8 @@ DEFAULT_WINDOW_WEEKS: Final = 4
 DEFAULT_INCLUDE_DLC: Final = False
 DEFAULT_SCAN_INTERVAL_HOURS: Final = 6
 DEFAULT_CATALOG_DETAILS: Final = True
+# Tools for AI agents in Assist: on, they are part of every request to such an agent.
+DEFAULT_LLM_TOOLS: Final = True
 MIN_WINDOW_WEEKS: Final = 1
 MAX_WINDOW_WEEKS: Final = 12
 MIN_SCAN_INTERVAL_HOURS: Final = 1
@@ -183,6 +186,30 @@ CALENDAR_TEXT: Final[dict[str, dict[str, str]]] = {
         "platforms": "Plattformen",
         "store": "Store",
     },
+    "fr": {
+        "added": "Nouveau dans le Game Pass : {title}",
+        "coming": "Arrive dans le Game Pass : {title}",
+        "leaving": "Quitte le Game Pass : {title}",
+        "genres": "Genres",
+        "platforms": "Plateformes",
+        "store": "Store",
+    },
+    "es": {
+        "added": "Nuevo en Game Pass: {title}",
+        "coming": "Llega a Game Pass: {title}",
+        "leaving": "Sale de Game Pass: {title}",
+        "genres": "Géneros",
+        "platforms": "Plataformas",
+        "store": "Store",
+    },
+    "it": {
+        "added": "Novità nel Game Pass: {title}",
+        "coming": "In arrivo nel Game Pass: {title}",
+        "leaving": "Lascia il Game Pass: {title}",
+        "genres": "Generi",
+        "platforms": "Piattaforme",
+        "store": "Store",
+    },
 }
 
 # Descriptions of the watchlist's to-do items, which are plain text as well.
@@ -213,6 +240,51 @@ WATCH_TEXT: Final[dict[str, dict[str, str]]] = {
         "installed": "installiert",
         "date": "%d.%m.%Y",
         "console": "Konsole",
+        "pc": "PC",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics",
+    },
+    "fr": {
+        "coming": "Arrive dans le Game Pass le {date}",
+        "coming_tba": "Arrive dans le Game Pass, date à venir",
+        "available": "Dans le Game Pass",
+        "leaving": "Quitte le Game Pass le {date}",
+        "leaving_soon": "Quitte bientôt le Game Pass",
+        "gone": "Plus dans le Game Pass",
+        "price": "prix {price}",
+        "installed": "installé",
+        "date": "%d/%m/%Y",
+        "console": "Console",
+        "pc": "PC",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics",
+    },
+    "es": {
+        "coming": "Llega a Game Pass el {date}",
+        "coming_tba": "Llega a Game Pass, fecha por anunciar",
+        "available": "En Game Pass",
+        "leaving": "Sale de Game Pass el {date}",
+        "leaving_soon": "Sale pronto de Game Pass",
+        "gone": "No está en Game Pass",
+        "price": "precio {price}",
+        "installed": "instalado",
+        "date": "%d/%m/%Y",
+        "console": "Consola",
+        "pc": "PC",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics",
+    },
+    "it": {
+        "coming": "Arriva nel Game Pass il {date}",
+        "coming_tba": "Arriva nel Game Pass, data da annunciare",
+        "available": "Nel Game Pass",
+        "leaving": "Lascia il Game Pass il {date}",
+        "leaving_soon": "Lascia presto il Game Pass",
+        "gone": "Non è nel Game Pass",
+        "price": "prezzo {price}",
+        "installed": "installato",
+        "date": "%d/%m/%Y",
+        "console": "Console",
         "pc": "PC",
         "ea_play": "EA Play",
         "ubisoft": "Ubisoft+ Classics",

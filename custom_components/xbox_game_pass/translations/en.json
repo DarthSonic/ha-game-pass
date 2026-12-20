@@ -43,14 +43,16 @@
           "window_weeks": "New games of the last weeks",
           "include_dlc": "Include add-ons and season passes",
           "scan_interval": "Check every",
-          "catalog_details": "Load details of the whole catalog"
+          "catalog_details": "Load details of the whole catalog",
+          "llm_tools": "Tools for AI agents in Assist"
         },
         "data_description": {
           "platforms": "Only the platforms of your plan are offered. A device with sensors, a calendar and an event entity is created for each platform, and one for all platforms together.",
           "window_weeks": "How far back the 'new games' sensors look. Microsoft lists about the last eight weeks.",
           "include_dlc": "Microsoft's lists also contain add-ons of Game Pass games. They are left out by default.",
           "scan_interval": "Hours between two checks. A check is also run shortly after a known arrival or departure time.",
-          "catalog_details": "Needed for the genre filter and recommendations over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there."
+          "catalog_details": "Needed for the genre filter, the recommendations and the search page over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there.",
+          "llm_tools": "Lets an AI conversation agent (for example OpenAI or Google) answer Game Pass questions and put games on your watchlist. The tools go along with every request to the agent and make it a little longer; the built-in agent of Home Assistant does not use them. Switched off, only these tools go: whether an agent sees the watchlist as a to-do list is set by exposing it to Assist."
         }
       }
     },
@@ -73,6 +75,18 @@
         "pc_game_pass": "PC Game Pass",
         "premium": "Game Pass Premium",
         "essential": "Game Pass Essential"
+      }
+    },
+    "list": {
+      "options": { "new": "New", "coming": "Coming", "leaving": "Leaving" }
+    },
+    "platform": {
+      "options": {
+        "all": "All platforms",
+        "console": "Game Pass on console",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
       }
     }
   },
@@ -167,7 +181,9 @@
     },
     "watch_rename": {
       "message": "The title of a watched game cannot be changed."
-    }
+    },
+    "no_entry": { "message": "Xbox Game Pass is not set up or not loaded yet." },
+    "platform_not_chosen": { "message": "The platform {platform} is not chosen in this Game Pass entry." }
   },
   "issues": {
     "blueprint_outdated": {
@@ -182,6 +198,35 @@
         "abort": {
           "update_failed": "The blueprint could not be replaced: {error}"
         }
+      }
+    }
+  },
+  "services": {
+    "get_games": {
+      "name": "Get games",
+      "description": "Lists the new, announced or leaving games of a platform, for a spoken or written answer.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entry",
+          "description": "The Game Pass entry to ask. Without it, the first one."
+        },
+        "list": { "name": "List", "description": "Which games." },
+        "platform": { "name": "Platform", "description": "A chosen platform, or all together." },
+        "limit": {
+          "name": "Number of games",
+          "description": "At most this many games; the answer also says how many there are."
+        }
+      }
+    },
+    "search": {
+      "name": "Search a game",
+      "description": "Tells whether a game is on Game Pass, coming or leaving, on which platforms and with which plan.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entry",
+          "description": "The Game Pass entry to ask. Without it, the first one."
+        },
+        "title": { "name": "Title", "description": "The title of the game, or its beginning." }
       }
     }
   }

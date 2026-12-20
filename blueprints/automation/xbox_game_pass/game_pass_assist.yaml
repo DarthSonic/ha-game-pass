@@ -1,0 +1,345 @@
+blueprint:
+  name: Xbox Game Pass – Assist
+  description: >-
+    Lets you ask Assist about Game Pass: what is new, what is coming, what is leaving soon,
+    and whether a game is on Game Pass. It answers from the **Xbox Game Pass** integration,
+    for the plan and platforms you chose there.
+
+
+    Works with the built-in conversation agent of Home Assistant, on your own device, and
+    before an AI agent too. You can ask in English, German, French, Spanish or Italian; the
+    answer comes in the language of your Assist. For example: *What's new on Game Pass?*,
+    *What's leaving Game Pass?*, *Is Starfield on Game Pass?*, *Was kommt in den Game Pass?*,
+    *Quoi de neuf dans le Game Pass ?*, *¿Qué llega a Game Pass?*, *Cosa lascia il Game Pass?*
+  domain: automation
+  author: DarthSonic
+  source_url: https://github.com/DarthSonic/ha-game-pass/blob/main/blueprints/automation/xbox_game_pass/game_pass_assist.yaml
+  homeassistant:
+    min_version: "2026.11.0"
+  input:
+    platform:
+      name: Platform
+      description: >-
+        The platform the questions are about. "All platforms" combines the ones chosen in
+        the integration.
+      default: all
+      selector:
+        select:
+          options:
+            - label: All platforms
+              value: all
+            - label: Console
+              value: console
+            - label: PC
+              value: pc
+            - label: EA Play
+              value: ea_play
+            - label: Ubisoft+ Classics
+              value: ubisoft
+    games:
+      name: Games named in an answer
+      description: How many titles Assist names; it also says how many more there are.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: slider
+
+mode: parallel
+max: 5
+
+triggers:
+  - trigger: conversation
+    id: new
+    command:
+      - "(what's|whats|what is) new (on|in) [the] [xbox] (game pass|gamepass)"
+      - "what are the new games (on|in) [the] [xbox] (game pass|gamepass)"
+      - "(new|latest) games (on|in) [the] [xbox] (game pass|gamepass)"
+      - "what (came|was added) to [the] [xbox] (game pass|gamepass) [recently]"
+      - "was ist neu (im|in|bei) [xbox] (game pass|gamepass)"
+      - "(was gibt es|was gibts|gibt es) [was] neues (im|in|bei) [xbox] (game pass|gamepass)"
+      - "welche spiele sind neu (im|in) [xbox] (game pass|gamepass)"
+      - "(neue|neuen) spiele (im|in) [xbox] (game pass|gamepass)"
+      - "was kam neu in den [xbox] (game pass|gamepass)"
+      - "quoi de neuf (dans|sur) le [xbox] (game pass|gamepass)"
+      - "qu'est-ce qu'il y a de nouveau (dans|sur) le [xbox] (game pass|gamepass)"
+      - "quelles sont les nouveautés (du|dans le|sur le) [xbox] (game pass|gamepass)"
+      - "quels sont les nouveaux jeux (du|dans le|sur le) [xbox] (game pass|gamepass)"
+      - "[les] nouveautés (du|dans le|sur le) [xbox] (game pass|gamepass)"
+      - "y a-t-il du nouveau (dans|sur) le [xbox] (game pass|gamepass)"
+      - "(qué|que) hay [de] nuevo en [el] [xbox] (game pass|gamepass)"
+      - "(qué|que) (juegos nuevos|novedades) hay en [el] [xbox] (game pass|gamepass)"
+      - "(cuáles|cuales) son los juegos nuevos (de|del|en|en el) [xbox] (game pass|gamepass)"
+      - "novedades (de|del|en|en el) [xbox] (game pass|gamepass)"
+      - "(cosa|che cosa|che) c'è di nuovo (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "quali sono le novità (del|nel|sul) [xbox] (game pass|gamepass)"
+      - "quali sono i nuovi giochi (del|nel|sul) [xbox] (game pass|gamepass)"
+      - "quali giochi nuovi ci sono (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "novità (del|nel|sul) [xbox] (game pass|gamepass)"
+  - trigger: conversation
+    id: coming
+    command:
+      - "(what's|whats|what is) coming to [the] [xbox] (game pass|gamepass) [soon]"
+      - "(which|what) games are coming to [the] [xbox] (game pass|gamepass) [soon]"
+      - "was kommt [bald|demnächst] (in den|im|zum) [xbox] (game pass|gamepass)"
+      - "welche spiele kommen [bald|demnächst] (in den|im|zum) [xbox] (game pass|gamepass)"
+      - "was erscheint [bald|demnächst] (im|für den) [xbox] (game pass|gamepass)"
+      - "qu'est-ce qui arrive [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
+      - "quels jeux arrivent [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
+      - "quels sont les prochains jeux (du|dans le|sur le) [xbox] (game pass|gamepass)"
+      - "(qué|que) (llega|viene) [pronto] (a|al) [xbox] (game pass|gamepass)"
+      - "(qué|que) juegos (llegan|vienen) [pronto] (a|al) [xbox] (game pass|gamepass)"
+      - "(qué|que) va a llegar (a|al) [xbox] (game pass|gamepass)"
+      - "(cosa|che cosa) (arriva|arriverà) [presto] (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "quali giochi (arrivano|arriveranno) [presto] (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "(cosa|che cosa) sta per arrivare (nel|sul|su) [xbox] (game pass|gamepass)"
+  - trigger: conversation
+    id: leaving
+    command:
+      - "(what's|whats|what is) leaving [the] [xbox] (game pass|gamepass) [soon]"
+      - "(which|what) games are leaving [the] [xbox] (game pass|gamepass) [soon]"
+      - "what leaves [the] [xbox] (game pass|gamepass) [soon]"
+      - "was verlässt [bald] den [xbox] (game pass|gamepass)"
+      - "welche spiele verlassen [bald] den [xbox] (game pass|gamepass)"
+      - "was (fliegt|geht) [bald] aus dem [xbox] (game pass|gamepass)"
+      - "welche spiele (fliegen|gehen) [bald] aus dem [xbox] (game pass|gamepass)"
+      - "qu'est-ce qui (quitte [bientôt] le|part [bientôt] du) [xbox] (game pass|gamepass)"
+      - "quels jeux (quittent [bientôt]|vont quitter) le [xbox] (game pass|gamepass)"
+      - "(qué|que) (sale|se va) [pronto] (de|del) [xbox] (game pass|gamepass)"
+      - "(qué|que) juegos (salen|se van) [pronto] (de|del) [xbox] (game pass|gamepass)"
+      - "(cosa|che cosa) (lascia [presto] il|esce [presto] dal) [xbox] (game pass|gamepass)"
+      - "quali giochi (lasciano [presto] il|escono [presto] dal) [xbox] (game pass|gamepass)"
+  - trigger: conversation
+    id: search
+    command:
+      - "is {title} (on|in|included in) [the] [xbox] (game pass|gamepass)"
+      - "is {title} coming to [the] [xbox] (game pass|gamepass)"
+      - "can i play {title} (on|with) [the] [xbox] (game pass|gamepass)"
+      - "ist {title} (im|in) [xbox] (game pass|gamepass) [enthalten|dabei]"
+      - "kann ich {title} (im|mit [dem]) [xbox] (game pass|gamepass) spielen"
+      - "kommt {title} (in den|im) [xbox] (game pass|gamepass)"
+      - "est-ce que {title} est (dans|sur) le [xbox] (game pass|gamepass)"
+      - "{title} est-il (dans|sur) le [xbox] (game pass|gamepass)"
+      - "est-ce que je peux jouer à {title} (avec|dans|sur) le [xbox] (game pass|gamepass)"
+      - "est-ce que {title} arrive (dans|sur) le [xbox] (game pass|gamepass)"
+      - "(está|esta) {title} en [el] [xbox] (game pass|gamepass)"
+      - "{title} (está|esta) en [el] [xbox] (game pass|gamepass)"
+      - "puedo jugar (a|al) {title} (en|con) [el] [xbox] (game pass|gamepass)"
+      - "(llega|viene) {title} (a|al) [xbox] (game pass|gamepass)"
+      - "{title} è (nel|sul|su) [xbox] (game pass|gamepass)"
+      - "posso giocare a {title} (con il|col|nel|sul|su) [xbox] (game pass|gamepass)"
+
+conditions:
+  # Asked in Assist, not run by hand in the editor.
+  - condition: trigger
+    id: [new, coming, leaving, search]
+
+variables:
+  platform: !input platform
+  games: !input games
+  language: >-
+    {% set asked = trigger.user_input.language if trigger.user_input is defined else none %}
+    {{ (asked or 'en') | lower | regex_replace('[-_].*$', '') }}
+  texts: >-
+    {% set all = {
+      'en': {
+        'new': 'New on Game Pass: {games}.', 'coming': 'Coming to Game Pass: {games}.',
+        'leaving': 'Leaving Game Pass soon: {games}.',
+        'none_new': 'Nothing new has come to Game Pass lately.',
+        'none_coming': 'Nothing new is announced for Game Pass right now.',
+        'none_leaving': 'No game is leaving Game Pass soon.',
+        'more': 'And {n} more.', 'one_more': 'And one more.', 'and': 'and',
+        'dated': '{title} {on}', 'tba': '{title}, date to be announced',
+        'available': '{title} is on Game Pass, on {platforms}.',
+        'leaves': '{title} is on Game Pass, on {platforms}, but only until {until}.',
+        'comes': '{title} comes to Game Pass {on}, for {platforms}.',
+        'comes_tba': '{title} comes to Game Pass, for {platforms}; the date is not known yet.',
+        'gone': '{title} is not on Game Pass right now.',
+        'not_found': "I can't find a game called {query} on Game Pass.",
+        'several': 'Several games match: {games}.',
+        'failed': "Game Pass can't be asked right now.",
+        'on': 'on {d}', 'until': '{d}', 'day': '{m} {n}', 'first': '1',
+        'months': ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                   'August', 'September', 'October', 'November', 'December'],
+        'platforms': {'console': 'console', 'pc': 'PC', 'ea_play': 'EA Play',
+                      'ubisoft': 'Ubisoft+ Classics'}
+      },
+      'de': {
+        'new': 'Neu im Game Pass: {games}.', 'coming': 'Bald im Game Pass: {games}.',
+        'leaving': 'Verlassen bald den Game Pass: {games}.',
+        'none_new': 'Zuletzt ist nichts Neues in den Game Pass gekommen.',
+        'none_coming': 'Gerade ist nichts Neues für den Game Pass angekündigt.',
+        'none_leaving': 'Gerade verlässt kein Spiel bald den Game Pass.',
+        'more': 'Dazu {n} weitere.', 'one_more': 'Dazu ein weiteres.', 'and': 'und',
+        'dated': '{title} {on}', 'tba': '{title}, Datum noch offen',
+        'available': '{title} ist im Game Pass, auf {platforms}.',
+        'leaves': '{title} ist im Game Pass, auf {platforms}, aber nur noch bis {until}.',
+        'comes': '{title} kommt {on} in den Game Pass, auf {platforms}.',
+        'comes_tba': '{title} kommt in den Game Pass, auf {platforms}; das Datum steht noch nicht fest.',
+        'gone': '{title} ist gerade nicht im Game Pass.',
+        'not_found': 'Ich finde kein Spiel namens {query} im Game Pass.',
+        'several': 'Dazu passen mehrere Spiele: {games}.',
+        'failed': 'Der Game Pass lässt sich gerade nicht abfragen.',
+        'on': 'am {d}', 'until': 'zum {d}', 'day': '{n}. {m}', 'first': '1',
+        'months': ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
+                   'August', 'September', 'Oktober', 'November', 'Dezember'],
+        'platforms': {'console': 'Konsole', 'pc': 'PC', 'ea_play': 'EA Play',
+                      'ubisoft': 'Ubisoft+ Classics'}
+      },
+      'fr': {
+        'new': 'Nouveau dans le Game Pass : {games}.',
+        'coming': 'Bientôt dans le Game Pass : {games}.',
+        'leaving': 'Quittent bientôt le Game Pass : {games}.',
+        'none_new': "Rien de nouveau n'est arrivé dans le Game Pass ces derniers temps.",
+        'none_coming': "Rien de nouveau n'est annoncé pour le Game Pass en ce moment.",
+        'none_leaving': 'Aucun jeu ne quitte bientôt le Game Pass.',
+        'more': 'Et {n} autres.', 'one_more': 'Et un autre.', 'and': 'et',
+        'dated': '{title} {on}', 'tba': '{title}, date à venir',
+        'available': '{title} est dans le Game Pass, sur {platforms}.',
+        'leaves': "{title} est dans le Game Pass, sur {platforms}, mais seulement jusqu'{until}.",
+        'comes': '{title} arrive dans le Game Pass {on}, sur {platforms}.',
+        'comes_tba': "{title} arrive dans le Game Pass, sur {platforms} ; la date n'est pas encore connue.",
+        'gone': "{title} n'est pas dans le Game Pass en ce moment.",
+        'not_found': 'Je ne trouve aucun jeu nommé {query} dans le Game Pass.',
+        'several': 'Plusieurs jeux correspondent : {games}.',
+        'failed': "Le Game Pass ne peut pas être interrogé en ce moment.",
+        'on': 'le {d}', 'until': 'au {d}', 'day': '{n} {m}', 'first': '1er',
+        'months': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
+                   'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+        'platforms': {'console': 'console', 'pc': 'PC', 'ea_play': 'EA Play',
+                      'ubisoft': 'Ubisoft+ Classics'}
+      },
+      'es': {
+        'new': 'Novedades en Game Pass: {games}.', 'coming': 'Llegan a Game Pass: {games}.',
+        'leaving': 'Salen pronto de Game Pass: {games}.',
+        'none_new': 'Últimamente no ha llegado nada nuevo a Game Pass.',
+        'none_coming': 'Ahora mismo no hay nada nuevo anunciado para Game Pass.',
+        'none_leaving': 'Ningún juego sale pronto de Game Pass.',
+        'more': 'Y {n} más.', 'one_more': 'Y uno más.', 'and': 'y',
+        'dated': '{title} {on}', 'tba': '{title}, fecha por anunciar',
+        'available': '{title} está en Game Pass, en {platforms}.',
+        'leaves': '{title} está en Game Pass, en {platforms}, pero solo hasta {until}.',
+        'comes': '{title} llega a Game Pass {on}, en {platforms}.',
+        'comes_tba': '{title} llega a Game Pass, en {platforms}; aún no se sabe la fecha.',
+        'gone': '{title} no está en Game Pass ahora mismo.',
+        'not_found': 'No encuentro ningún juego llamado {query} en Game Pass.',
+        'several': 'Coinciden varios juegos: {games}.',
+        'failed': 'Ahora mismo no se puede consultar Game Pass.',
+        'on': 'el {d}', 'until': 'el {d}', 'day': '{n} de {m}', 'first': '1',
+        'months': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+                   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+        'platforms': {'console': 'consola', 'pc': 'PC', 'ea_play': 'EA Play',
+                      'ubisoft': 'Ubisoft+ Classics'}
+      },
+      'it': {
+        'new': 'Novità nel Game Pass: {games}.', 'coming': 'In arrivo nel Game Pass: {games}.',
+        'leaving': 'Lasciano presto il Game Pass: {games}.',
+        'none_new': 'Ultimamente non è arrivato nulla di nuovo nel Game Pass.',
+        'none_coming': 'Al momento non è annunciato nulla di nuovo per il Game Pass.',
+        'none_leaving': 'Nessun gioco lascia presto il Game Pass.',
+        'more': 'E altri {n}.', 'one_more': 'E un altro.', 'and': 'e',
+        'dated': '{title} {on}', 'tba': '{title}, data da annunciare',
+        'available': '{title} è nel Game Pass, su {platforms}.',
+        'leaves': '{title} è nel Game Pass, su {platforms}, ma solo fino {until}.',
+        'comes': '{title} arriva nel Game Pass {on}, su {platforms}.',
+        'comes_tba': '{title} arriva nel Game Pass, su {platforms}; la data non è ancora nota.',
+        'gone': '{title} al momento non è nel Game Pass.',
+        'not_found': 'Non trovo nessun gioco chiamato {query} nel Game Pass.',
+        'several': 'Corrispondono diversi giochi: {games}.',
+        'failed': 'Al momento non è possibile interrogare il Game Pass.',
+        'on': 'il {d}', 'until': 'al {d}', 'on_v': "l'{d}", 'until_v': "all'{d}",
+        'day': '{n} {m}', 'first': '1º',
+        'months': ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+                   'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+        'platforms': {'console': 'console', 'pc': 'PC', 'ea_play': 'EA Play',
+                      'ubisoft': 'Ubisoft+ Classics'}
+      }
+    } -%}
+    {{ all[language] if language in all else all['en'] }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: search
+        sequence:
+          - action: xbox_game_pass.search
+            continue_on_error: true
+            data:
+              title: "{{ trigger.slots.title }}"
+            response_variable: result
+      - conditions:
+          - condition: trigger
+            id: [new, coming, leaving]
+        sequence:
+          - action: xbox_game_pass.get_games
+            continue_on_error: true
+            data:
+              list: "{{ trigger.id }}"
+              platform: "{{ platform }}"
+              limit: "{{ games }}"
+            response_variable: result
+  - variables:
+      answer: >-
+        {%- set t = texts -%}
+        {%- macro day(iso, form) -%}
+          {%- set d = as_datetime(iso) | as_local -%}
+          {%- set n = t.first if d.day == 1 else d.day | string -%}
+          {%- set text = t.day | replace('{n}', n) | replace('{m}', t.months[d.month - 1]) -%}
+          {%- set key = form ~ '_v' if (form ~ '_v') in t and d.day in [8, 11] else form -%}
+          {{- t[key] | replace('{d}', text) -}}
+        {%- endmacro -%}
+        {%- macro names(items) -%}
+          {%- if items | count < 2 -%}{{ items | join('') }}
+          {%- else -%}{{ items[:-1] | join(', ') }} {{ t['and'] }} {{ items[-1] }}{%- endif -%}
+        {%- endmacro -%}
+        {%- macro more(total, shown) -%}
+          {%- set n = total - shown -%}
+          {%- if n == 1 %} {{ t.one_more }}{% elif n > 1 %} {{ t.more | replace('{n}', n | string) }}{% endif -%}
+        {%- endmacro -%}
+        {%- if result is not defined or result is none or result is not mapping -%}
+          {{ t.failed }}
+        {%- elif trigger.id == 'search' -%}
+          {%- set ns = namespace(where=[]) -%}
+          {%- for p in result.game_pass | default([]) -%}
+            {%- set ns.where = ns.where + [t.platforms[p]] -%}
+          {%- endfor -%}
+          {%- set where = names(ns.where) -%}
+          {%- if result.found -%}
+            {%- set title = result.title -%}
+            {%- if result.status == 'leaving' and result.exit -%}
+              {{ t.leaves | replace('{title}', title) | replace('{platforms}', where) | replace('{until}', day(result.exit, 'until')) }}
+            {%- elif result.status in ['available', 'leaving'] -%}
+              {{ t.available | replace('{title}', title) | replace('{platforms}', where) }}
+            {%- elif result.status == 'coming' and result.date -%}
+              {{ t.comes | replace('{title}', title) | replace('{platforms}', where) | replace('{on}', day(result.date, 'on')) }}
+            {%- elif result.status == 'coming' -%}
+              {{ t.comes_tba | replace('{title}', title) | replace('{platforms}', where) }}
+            {%- else -%}
+              {{ t.gone | replace('{title}', title) }}
+            {%- endif -%}
+          {%- elif result.matches | default([]) | count > 0 -%}
+            {{ t.several | replace('{games}', names(result.matches)) }}{{ more(result.total_matches, result.matches | count) }}
+          {%- else -%}
+            {{ t.not_found | replace('{query}', result.query) }}
+          {%- endif -%}
+        {%- elif result.total == 0 -%}
+          {{ t['none_' ~ trigger.id] }}
+        {%- else -%}
+          {%- set ns = namespace(items=[]) -%}
+          {%- for game in result.games -%}
+            {%- if trigger.id == 'new' -%}
+              {%- set ns.items = ns.items + [game.title] -%}
+            {%- elif trigger.id == 'coming' and not game.date -%}
+              {%- set ns.items = ns.items + [t.tba | replace('{title}', game.title)] -%}
+            {%- else -%}
+              {%- set iso = game.exit if trigger.id == 'leaving' else game.date -%}
+              {%- set ns.items = ns.items + [t.dated | replace('{title}', game.title) | replace('{on}', day(iso, 'on')) if iso else game.title] -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {{ t[trigger.id] | replace('{games}', names(ns.items)) }}{{ more(result.total, result.games | count) }}
+        {%- endif -%}
+  # No second full stop after a title that ends in one, like "Club Plus!."
+  - set_conversation_response: >-
+      {{ answer | regex_replace('([.!?])[.]( |$)', '\\1\\2') }}

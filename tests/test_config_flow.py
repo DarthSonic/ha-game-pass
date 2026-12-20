@@ -103,6 +103,7 @@ async def test_options_flow(hass: HomeAssistant, catalog: FakeCatalog) -> None:
         "include_dlc": True,
         "scan_interval": 3.0,
         "catalog_details": False,
+        "llm_tools": False,
     }
     result = await hass.config_entries.options.async_configure(result["flow_id"], values)
     assert result["errors"] == {"platforms": "no_platform"}
@@ -119,6 +120,7 @@ async def test_options_flow(hass: HomeAssistant, catalog: FakeCatalog) -> None:
         "include_dlc": True,
         "scan_interval": 3,
         "catalog_details": False,
+        "llm_tools": False,
     }
     assert entry.runtime_data.window_weeks == 6
 

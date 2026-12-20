@@ -1,0 +1,46 @@
+get_games:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: xbox_game_pass
+    list:
+      required: true
+      example: new
+      selector:
+        select:
+          translation_key: list
+          options:
+            - new
+            - coming
+            - leaving
+    platform:
+      default: all
+      selector:
+        select:
+          translation_key: platform
+          options:
+            - all
+            - console
+            - pc
+            - ea_play
+            - ubisoft
+    limit:
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 50
+          mode: box
+
+search:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: xbox_game_pass
+    title:
+      required: true
+      example: Starfield
+      selector:
+        text:

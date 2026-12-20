@@ -1,9 +1,10 @@
 // Runs the dashboard strategy and the game card's HTML builders outside a browser.
 // Usage: node render_strategy.mjs <strategy.js> <hass.json> [config-json] [details.json]
+//        [search.json]
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const [, , strategyPath, hassPath, configJson, detailsPath] = process.argv;
+const [, , strategyPath, hassPath, configJson, detailsPath, searchPath] = process.argv;
 const elements = {};
 const context = {
   HTMLElement: class {},
@@ -160,8 +161,46 @@ for (const view of dashboard.views) {
   }
 }
 
+// The search card on an answer of search_catalog: its filters, the chosen values and the games.
+let search = null;
+if (searchPath) {
+  // answer: asked with filters; whole: asked without any, for the long filters.
+  const { answer, filters, whole } = JSON.parse(readFileSync(searchPath, "utf8"));
+  const facetsOf = (a) => ({ facets: a.facets, price_limits: a.price_limits, currency: a.currency });
+  const facets = facetsOf(answer);
+  const all = facetsOf(whole);
+  const state = (extra = {}) => ({
+    filters, open: {}, expanded: {}, narrow: {}, ...extra,
+  });
+  const unfiltered = (extra = {}) => ({ ...state(extra), filters: {} });
+  const many = R.searchGroups.find(
+    (group) => (whole.facets[group] || []).filter(([, n]) => n > 0).length > 12,
+  );
+  const narrow = many ? whole.facets[many][0][0].slice(0, 4) : "";
+  search = {
+    many,
+    facets: R.facetsHtml(facets, state(), T, hass),
+    long: many ? R.facetsHtml(all, unfiltered(), T, hass) : "",
+    expanded: many ? R.facetsHtml(all, unfiltered({ expanded: { [many]: true } }), T, hass) : "",
+    narrowed: many ? R.facetsHtml(all, unfiltered({ narrow: { [many]: narrow } }), T, hass) : "",
+    narrow,
+    closed: R.facetsHtml(facets, state({ open: { platform: false } }), T, hass),
+    active: R.activeHtml(R.activeItems(filters), facets, T, hass),
+    games: R.listHtml(answer.games, "search", T, hass, { showPlatforms: true, reminded, plan }),
+    prices: ["free", "0", "1", "2", "3"].map((value) => R.priceLabel(value, T, hass, facets)),
+    labels: Object.fromEntries(
+      R.searchGroups.map((group) => [
+        group,
+        (answer.facets[group] || []).map(([value]) => R.facetLabel(group, value, T, hass, facets)),
+      ]),
+    ),
+    titles: Object.fromEntries(R.searchGroups.map((group) => [group, R.groupTitle(group, T)])),
+  };
+}
+
 process.stdout.write(
   JSON.stringify({
+    search,
     dashboard,
     suggestion: Strategy.getCreateSuggestions(hass),
     registered: context.customStrategies,
@@ -174,5 +213,8 @@ process.stdout.write(
     plans,
     plan,
     support: R.supportHtml(T),
+    // Every language's texts, and the days left of a game in its last days.
+    texts: Object.fromEntries(R.languages.map((language) => [language, R.texts({ language })])),
+    days: Object.fromEntries([3, 1, 0].map((n) => [n, R.daysText({ days_left: n }, T)])),
   }),
 );

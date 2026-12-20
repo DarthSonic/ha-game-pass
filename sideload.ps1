@@ -1,4 +1,4 @@
-# sideload.ps1 - copy the integration and the blueprint to a Home Assistant for a test before a release.
+# sideload.ps1 - copy the integration and the blueprints to a Home Assistant for a test before a release.
 #
 # The Marketplace installs from releases. To try a change first, this packs the integration and the
 # blueprint, copies them over SSH (OpenSSH is part of Windows) and unpacks them under /config.
@@ -6,8 +6,8 @@
 #
 # Needs: the "Advanced SSH & Web Terminal" app (or any SSH access to the config folder).
 # Usage: pwsh -File .\sideload.ps1 -HaHost homeassistant.local -HaUser root [-KeyFile <path>]
-# -SkipBlueprint copies only the integration and leaves the blueprint there as it is, for example
-# to try the repair that updates an old blueprint.
+# -SkipBlueprint copies only the integration and leaves the blueprints there as they are, for
+# example to try the repair that updates an old notification blueprint.
 
 param(
     [string]$HaHost = "homeassistant.local",
@@ -29,8 +29,11 @@ if (Test-Path $KeyFile) {
 }
 
 $component = "custom_components/xbox_game_pass"
-$blueprint = "blueprints/automation/xbox_game_pass/game_pass_news.yaml"
-[string[]]$paths = if ($SkipBlueprint) { $component } else { $component, $blueprint }
+$blueprints = @(
+    "blueprints/automation/xbox_game_pass/game_pass_news.yaml",
+    "blueprints/automation/xbox_game_pass/game_pass_assist.yaml"
+)
+[string[]]$paths = if ($SkipBlueprint) { $component } else { @($component) + $blueprints }
 foreach ($path in $paths) {
     if (-not (Test-Path (Join-Path $PSScriptRoot $path))) { throw "Not found: $path" }
 }

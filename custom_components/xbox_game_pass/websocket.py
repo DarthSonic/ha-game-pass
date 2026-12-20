@@ -1,4 +1,6 @@
-"""Websocket commands of the dashboard: details of a game, the watchlist and reminders."""
+"""Websocket commands of the dashboard: details of a game, the watchlist, reminders,
+the pages of the recommendations and the search page.
+"""
 
 from __future__ import annotations
 
@@ -11,6 +13,7 @@ from homeassistant.core import HomeAssistant, callback
 from .const import DOMAIN, EVENT_WATCHLIST, SOURCE_PLATFORMS
 from .coordinator import RECOMMENDATIONS_LIMIT, ReminderError
 from .notifications import async_outdated_blueprints, reminder_listeners
+from .search import DEFAULT_SORT, MAX_QUERY, SEARCH_GROUPS, SORTS, catalog_search
 
 if TYPE_CHECKING:
     from .coordinator import GamePassCoordinator
@@ -20,8 +23,13 @@ COMMAND_SET_REMINDER = f"{DOMAIN}/set_reminder"
 COMMAND_SET_WATCH = f"{DOMAIN}/set_watch"
 COMMAND_REMINDER_STATUS = f"{DOMAIN}/reminder_status"
 COMMAND_RECOMMENDATIONS = f"{DOMAIN}/recommendations"
-# Most games of one page of recommendations.
+COMMAND_SEARCH_CATALOG = f"{DOMAIN}/search_catalog"
+# Most games of one page of recommendations or of the search.
 MAX_PAGE = 50
+SEARCH_PAGE = 20
+# Most values chosen in one filter of the search, and their length.
+MAX_VALUES = 100
+MAX_VALUE = 200
 
 
 @callback
@@ -32,6 +40,7 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_set_watch)
     websocket_api.async_register_command(hass, ws_reminder_status)
     websocket_api.async_register_command(hass, ws_recommendations)
+    websocket_api.async_register_command(hass, ws_search_catalog)
 
 
 def _coordinators(hass: HomeAssistant, msg: dict[str, Any]) -> list[GamePassCoordinator]:
@@ -162,6 +171,49 @@ def ws_recommendations(
             "offset": msg["offset"],
             "games": [coordinator.attributes(e) for e in entries],
         },
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): COMMAND_SEARCH_CATALOG,
+        probatio.Optional("query", default=""): probatio.All(str, probatio.Length(max=MAX_QUERY)),
+        probatio.Optional("filters", default={}): {
+            probatio.Optional(group): probatio.All(
+                [probatio.All(str, probatio.Length(max=MAX_VALUE))],
+                probatio.Length(max=MAX_VALUES),
+            )
+            for group in SEARCH_GROUPS
+        },
+        probatio.Optional("sort", default=DEFAULT_SORT): probatio.In(SORTS),
+        probatio.Optional("offset", default=0): probatio.All(int, probatio.Range(min=0)),
+        probatio.Optional("limit", default=SEARCH_PAGE): probatio.All(
+            int, probatio.Range(min=1, max=MAX_PAGE)
+        ),
+        probatio.Optional("facets", default=True): bool,
+        probatio.Optional("entry_id"): str,
+    }
+)
+@callback
+def ws_search_catalog(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """One page of the search page's games, and the values of its filters with counts."""
+    coordinators = _coordinators(hass, msg)
+    if not coordinators:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "No Game Pass entry")
+        return
+    connection.send_result(
+        msg["id"],
+        catalog_search(
+            coordinators[0],
+            msg["query"],
+            msg["filters"],
+            msg["sort"],
+            msg["offset"],
+            msg["limit"],
+            msg["facets"],
+        ),
     )
 
 

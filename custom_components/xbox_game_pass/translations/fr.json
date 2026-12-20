@@ -1,0 +1,220 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xbox Game Pass",
+        "description": "Choisissez la région du Store et la langue des titres, des genres et des liens. Par défaut, ce sont celles de Home Assistant.",
+        "data": { "market": "Région du Store", "language": "Langue", "tier": "Votre abonnement" },
+        "data_description": {
+          "market": "Code pays à deux lettres, par exemple FR, BE ou CA. Le catalogue, les prix et les dates en dépendent.",
+          "language": "Code de langue, par exemple fr-FR ou fr-CA.",
+          "tier": "Les capteurs, le calendrier, les notifications et le tableau de bord montrent les jeux de cet abonnement. Vous pourrez le changer plus tard dans les options."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre le catalogue du Game Pass. Réessayez plus tard.",
+      "no_catalog": "Il n'existe pas de catalogue du Game Pass pour cette région."
+    },
+    "abort": { "already_configured": "Cette région et cette langue sont déjà configurées." }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options du Game Pass",
+        "description": "Choisissez d'abord votre abonnement ; l'étape suivante propose les plateformes qu'il comprend.",
+        "data": { "tier": "Votre abonnement" },
+        "data_description": {
+          "tier": "Les capteurs, le calendrier, les notifications et le tableau de bord montrent les jeux de cet abonnement. Ultimate comprend tout."
+        }
+      },
+      "settings": {
+        "title": "Options du Game Pass",
+        "data": {
+          "platforms": "Plateformes",
+          "window_weeks": "Nouveaux jeux des dernières semaines",
+          "include_dlc": "Inclure les extensions et les season pass",
+          "scan_interval": "Vérifier toutes les",
+          "catalog_details": "Charger les détails de tout le catalogue",
+          "llm_tools": "Outils pour les agents IA d'Assist"
+        },
+        "data_description": {
+          "platforms": "Seules les plateformes de votre abonnement sont proposées. Un appareil avec des capteurs, un calendrier et une entité d'événement est créé pour chaque plateforme, et un pour toutes les plateformes ensemble.",
+          "window_weeks": "Jusqu'où remontent les capteurs « nouveaux jeux ». Microsoft liste environ les huit dernières semaines.",
+          "include_dlc": "Les listes de Microsoft contiennent aussi des extensions de jeux du Game Pass. Elles sont exclues par défaut.",
+          "scan_interval": "Heures entre deux vérifications. Une vérification a aussi lieu peu après une arrivée ou un départ dont l'heure est connue.",
+          "catalog_details": "Nécessaire pour le filtre par genre, les recommandations et la page de recherche sur tout le catalogue. Chargé une fois par jour en arrière-plan ; avec Premium et Essential toujours, car leurs départs s'y trouvent.",
+          "llm_tools": "Permet à un agent de conversation IA (par exemple OpenAI ou Google) de répondre aux questions sur le Game Pass et d'ajouter des jeux à votre liste de suivi. Les outils accompagnent chaque requête à l'agent et l'allongent un peu ; l'agent intégré de Home Assistant ne les utilise pas. Désactivée, l'option ne retire que ces outils ; si un agent voit la liste de suivi comme liste de tâches dépend de son exposition à Assist."
+        }
+      }
+    },
+    "error": { "no_platform": "Choisissez au moins une plateforme." }
+  },
+  "selector": {
+    "platforms": {
+      "options": {
+        "console": "Game Pass sur console",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
+      }
+    },
+    "tier": {
+      "options": {
+        "ultimate": "Game Pass Ultimate",
+        "pc_game_pass": "PC Game Pass",
+        "premium": "Game Pass Premium",
+        "essential": "Game Pass Essential"
+      }
+    },
+    "list": {
+      "options": { "new": "Nouveautés", "coming": "Arrivées", "leaving": "Départs" }
+    },
+    "platform": {
+      "options": {
+        "all": "Toutes les plateformes",
+        "console": "Game Pass sur console",
+        "pc": "PC Game Pass",
+        "ea_play": "EA Play",
+        "ubisoft": "Ubisoft+ Classics"
+      }
+    }
+  },
+  "device": {
+    "console": { "name": "Game Pass Console" },
+    "pc": { "name": "PC Game Pass" },
+    "plan_pc": { "name": "Game Pass PC" },
+    "ea_play": { "name": "EA Play" },
+    "ubisoft": { "name": "Ubisoft+ Classics" },
+    "all": { "name": "Game Pass Global" }
+  },
+  "entity": {
+    "calendar": {
+      "calendar": { "name": "Programme" }
+    },
+    "event": {
+      "game_news": {
+        "name": "Nouveautés",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "added": "Ajouté",
+              "announced": "Annoncé",
+              "leaving": "Quitte bientôt",
+              "reminder": "Rappel",
+              "watchlist": "Liste de suivi"
+            }
+          },
+          "platform": { "name": "Plateforme" },
+          "count": { "name": "Nombre" },
+          "titles": { "name": "Titres" },
+          "games": { "name": "Jeux" },
+          "reminder_platform": { "name": "Plateforme du rappel" },
+          "reminder_platforms": { "name": "Plateformes du rappel" },
+          "stage": {
+            "name": "Étape",
+            "state": { "announced": "Départ annoncé", "final": "Dernier rappel" }
+          },
+          "platform_entity_id": { "name": "Entité de la plateforme" },
+          "platform_entities": { "name": "Entités des plateformes" }
+        }
+      }
+    },
+    "number": {
+      "watch_days": { "name": "Liste de suivi : dernier rappel avant le départ" }
+    },
+    "select": {
+      "genre_filter": {
+        "name": "Filtre par genre",
+        "state": { "all": "Tous les genres" }
+      },
+      "platform_filter": {
+        "name": "Filtre par plateforme",
+        "state": {
+          "all": "Toutes les plateformes",
+          "console": "Console",
+          "pc": "PC",
+          "ea_play": "EA Play",
+          "ubisoft": "Ubisoft+ Classics"
+        }
+      }
+    },
+    "switch": {
+      "cloud_filter": { "name": "Jeux Cloud uniquement" },
+      "watch_installed": { "name": "Liste de suivi : ajouter les jeux installés" }
+    },
+    "todo": {
+      "watchlist": { "name": "Liste de suivi" }
+    },
+    "sensor": {
+      "new_games": { "name": "Nouveaux jeux", "unit_of_measurement": "jeux" },
+      "coming_soon": { "name": "Bientôt disponibles", "unit_of_measurement": "jeux" },
+      "leaving_soon": { "name": "Quittent bientôt", "unit_of_measurement": "jeux" },
+      "next_arrival": { "name": "Prochaine arrivée" },
+      "next_departure": { "name": "Prochain départ" },
+      "popular": { "name": "Les plus populaires" },
+      "catalog_size": { "name": "Taille du catalogue", "unit_of_measurement": "jeux" },
+      "new_games_value": { "name": "Valeur des nouveaux jeux" },
+      "recommendations": { "name": "Recommandations", "unit_of_measurement": "jeux" },
+      "reminders": { "name": "Jeux suivis", "unit_of_measurement": "jeux" }
+    }
+  },
+  "exceptions": {
+    "update_failed": { "message": "Impossible de lire le catalogue du Game Pass : {error}" },
+    "watch_no_match": {
+      "message": "Aucun jeu nommé « {title} » dans les catalogues du Game Pass choisis. Saisissez son titre tel que le Store l'affiche."
+    },
+    "watch_unknown_item": { "message": "Ce jeu n'est plus dans la liste de suivi." },
+    "watch_rename": { "message": "Le titre d'un jeu suivi ne peut pas être modifié." },
+    "no_entry": { "message": "Xbox Game Pass n'est pas configuré ou pas encore chargé." },
+    "platform_not_chosen": {
+      "message": "La plateforme {platform} n'est pas choisie dans cette entrée Game Pass."
+    }
+  },
+  "issues": {
+    "blueprint_outdated": {
+      "title": "Notification Game Pass : mettre à jour le blueprint",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Mettre à jour le blueprint de notification Game Pass",
+            "description": "Votre automatisation utilise une ancienne version du blueprint **Xbox Game Pass – news notification** ; elle n'envoie donc aucun rappel pour les jeux de votre liste de suivi.\n\nCette réparation remplace le fichier du blueprint ({paths}) par la version fournie avec l'intégration et recharge les automatisations. Les réglages de vos automatisations restent inchangés ; les rappels et les départs des jeux suivis sont ensuite activés."
+          }
+        },
+        "abort": { "update_failed": "Impossible de remplacer le blueprint : {error}" }
+      }
+    }
+  },
+  "services": {
+    "get_games": {
+      "name": "Obtenir des jeux",
+      "description": "Liste les jeux nouveaux, annoncés ou sur le départ d'une plateforme, pour une réponse orale ou écrite.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entrée",
+          "description": "L'entrée Game Pass à interroger. Sans elle, la première."
+        },
+        "list": { "name": "Liste", "description": "Quels jeux." },
+        "platform": {
+          "name": "Plateforme",
+          "description": "Une plateforme choisie, ou toutes ensemble."
+        },
+        "limit": {
+          "name": "Nombre de jeux",
+          "description": "Au plus ce nombre de jeux ; la réponse indique aussi combien il y en a."
+        }
+      }
+    },
+    "search": {
+      "name": "Rechercher un jeu",
+      "description": "Indique si un jeu est dans le Game Pass, arrive ou part, sur quelles plateformes et avec quel abonnement.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entrée",
+          "description": "L'entrée Game Pass à interroger. Sans elle, la première."
+        },
+        "title": { "name": "Titre", "description": "Le titre du jeu, ou son début." }
+      }
+    }
+  }
+}

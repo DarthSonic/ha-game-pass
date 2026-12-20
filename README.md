@@ -32,6 +32,16 @@ integration of Home Assistant, your own Xbox.
 - **Dashboard included.** Pick *Xbox Game Pass* when you add a dashboard. It fits screens from phones to
   TVs, and you can take control and change everything. A click on a game shows its screenshots,
   trailer and description.
+- **Search.** A page of the dashboard searches the catalog by title, developer or publisher, with
+  filters for platform, status, plan, genre, devices, publisher, developer, year, age rating,
+  rating, size, price, cloud, Day One and your watchlist, each with several values at once.
+- **Ask Assist.** A second blueprint answers *What's new on Game Pass?*, *What's leaving?* or *Is
+  Starfield on Game Pass?* in five languages, with the built-in agent of Home Assistant. AI agents get
+  tools of their own, and two actions give scripts the lists and a search.
+- **In five languages.** English, German, French, Spanish and Italian. Entities, dashboard, calendar
+  and watchlist follow the language of your Home Assistant; the blueprint has its own setting for the
+  notifications. Corrections to the French, Spanish and Italian texts are welcome in an
+  [issue](https://github.com/DarthSonic/ha-game-pass/issues).
 - **Watchlist.** Watch games from their details, or let the integration add the Game Pass games
   installed on your Xbox. You hear when a watched game arrives (on the platforms you pick), when
   Microsoft announces that it leaves, and a few days before it goes. The watchlist is a to-do list too.
@@ -95,7 +105,8 @@ second offers the platforms of that plan and the other options.
 | New games of the last weeks | 4 | How far back the *New games* sensors look. Microsoft lists about eight weeks. |
 | Include add-ons and season passes | off | Microsoft's "recently added" lists also contain add-ons. They are left out by default. |
 | Check every | 6 h | Time between two checks. One more check runs shortly after a known arrival or departure time, so news is never more than minutes late on those days. |
-| Load details of the whole catalog | on | Needed for recommendations and the genre list over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there. |
+| Load details of the whole catalog | on | Needed for recommendations, the genre list and the [search page](#search) over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there. |
+| Tools for AI agents in Assist | on | Lets an AI conversation agent answer Game Pass questions and put games on your watchlist; see [Assist](#assist). The tools go along with every request to the agent and make it a little longer. Switched off, only these tools go: whether an agent sees the watchlist as a to-do list is set by exposing it to Assist. |
 
 Changing the plan or the platforms removes the devices of platforms that are no longer read, with
 their entities (and any names you gave them). The first check after a change only learns the new
@@ -196,9 +207,11 @@ any mix of targets:
 *Reminders for single games* and *Departures of watched games* are on by default; see
 [Watchlist](#watchlist). *Only games you can stream* leaves out games that have to be installed
 (messages of the watchlist are always sent; PC Game Pass has no cloud gaming). Under *More options*
-you can add conditions (for example only when someone is home).
+you can add conditions (for example only when someone is home). *Language* sets the language of the
+messages: English, Deutsch, Français, Español or Italiano.
 A blueprint imported before 0.3 still works; re-import it to get the cloud option and the Ubisoft+
-Classics name in the title.
+Classics name in the title. A blueprint imported before 0.5 offers only English and German; re-import
+it for the other languages.
 
 Without the blueprint, trigger on the event entity yourself:
 
@@ -282,7 +295,7 @@ platform; on the entity of *Game Pass Overall*, `reminder_platforms` lists them 
 ## Dashboard
 
 *Settings → Dashboards → Add dashboard → Xbox Game Pass* (under *Community dashboards*). The
-dashboard finds the entities on its own and has four views:
+dashboard finds the entities on its own and has five views:
 
 - **New:** the new games per platform with cover, date, genres, rating and cloud play. A platform
   without new games comes last.
@@ -296,6 +309,8 @@ dashboard finds the entities on its own and has four views:
 - **My Xbox** (only with the Xbox integration of Home Assistant): online status, what you are playing,
   gamerscore, friends, time in game over the last week, the console, free storage and whether the new
   games fit on it.
+- **Search:** the whole catalog with text and filters, see [Search](#search). Without the Xbox
+  integration it is the fourth view.
 
 **Click a game** (its cover or its title) to open its details: a carousel of screenshots and
 trailers (with sound, in current browsers and the Companion apps), the full description,
@@ -338,6 +353,7 @@ strategy:
   # max_columns: 4     most columns on wide screens (Coming & going and Discover: three at most)
   # layout: grid       game lists as cover grids instead of lists
   # sponsor: false     leave out the footer with the links to support the project
+  # search: false      leave out the Search view
 ```
 
 Each view ends in a footer across its whole width with two links to support the project, on GitHub
@@ -369,8 +385,111 @@ recommendations, or `reminders` for the watchlist); `kind:` sets it by hand. A c
 games at a time and pages through the rest; for the recommendations it asks Home Assistant for
 each further page, for the filters as they are set.
 
+### Search
+
+The *Search* view finds games in the catalogs of your platforms: by words of the title, the developer
+or the publisher, and with filters. Titles that are the text or start with it come first, then those
+with all the words in the title, then the others; within each, the order is the title, the rating, the
+newest on Game Pass, or the release date, as you choose.
+
+| Filter | Values |
+|---|---|
+| Platform | console, PC, EA Play, Ubisoft+ Classics (the platforms you chose) |
+| Status | playable now, new, leaving soon, coming soon |
+| Plan | the smallest plan that has the game, as in the tags |
+| Genre, Publisher, Developer | as the store names them |
+| Playable on | Xbox Series X\|S, Xbox One, PC, handhelds |
+| Release year, Age rating | as the store gives them |
+| Rating | 4.5 to 5, 4 to 4.5, 3 to 4, below 3, no rating |
+| Size | below 10 GB, 10 to 50 GB, 50 to 100 GB, 100 GB and more |
+| Store price | free, and up to four ranges with round limits from the prices of the catalog, in your currency |
+| Features | cloud, Day One, on your watchlist |
+
+Each filter takes several values: a game shows when it has one of them. Filters narrow each other, and
+the features must all fit. Every value says how many games it would show with the other filters as
+they are. Publishers and developers are listed by their number of games, and names the store writes
+in several ways that differ only in capitals or spaces ("Ubisoft", "UBISOFT") count as one; other
+variants ("Ubisoft Entertainment") stay apart. A filter with more than
+twelve values shows the first twelve, a button for the rest, and a box to narrow the list.
+The chosen values stand above the results, each with a button to remove it. With a platform chosen,
+status, dates and plan are those on that platform.
+
+On wide screens the filters stand beside the games; on phones and tablets the *Filter* button opens
+them above the games. The view shows 20 games a page. A product with its own PC version is a row of
+its own, as in the other lists. What you searched for is kept in the browser, so each device has its
+own search. Without the option *Load details of the whole catalog*, only the games of the lists (new,
+coming, leaving, popular) are found; the view says so.
+
+The search is a card you can also add to other dashboards (*Add card → Xbox Game Pass search*):
+
+```yaml
+type: custom:xbox-game-pass-search
+entity: sensor.game_pass_overall_recommendations   # any sensor of the entry to search
+layout: list            # or grid: a grid of covers
+title: Search           # optional
+```
+
 **Time played:** a *History stats* helper on the Xbox integration's *In game* sensor counts your hours
 per day or week (*Settings → Devices & services → Helpers → Create helper → History stats*).
+
+## Assist
+
+**Blueprint:** import *Xbox Game Pass – Assist* and create an automation from it:
+
+[![Open your Home Assistant instance and import the Assist blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FDarthSonic%2Fha-game-pass%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxbox_game_pass%2Fgame_pass_assist.yaml)
+
+```
+https://github.com/DarthSonic/ha-game-pass/blob/main/blueprints/automation/xbox_game_pass/game_pass_assist.yaml
+```
+
+Choose the platform the questions are about (all of yours by default) and how many titles an answer
+names. Then ask Assist, by voice or typed:
+
+| Question | English | Deutsch |
+|---|---|---|
+| New | *What's new on Game Pass?* | *Was ist neu im Game Pass?* |
+| Coming | *What's coming to Game Pass?* | *Was kommt in den Game Pass?* |
+| Leaving | *What's leaving Game Pass?* | *Was verlässt den Game Pass?* |
+| One game | *Is Starfield on Game Pass?* | *Ist Starfield im Game Pass?* |
+
+French, Spanish and Italian work too, for example *Quoi de neuf dans le Game Pass ?*, *¿Qué llega a
+Game Pass?* or *Cosa lascia il Game Pass?*; the answer comes in the language of your Assist. About a
+game, Assist says whether it is on Game Pass, where and with which plan, or when it comes or leaves;
+for a title it does not know it names similar ones. The blueprint works with the built-in
+conversation agent of Home Assistant, which runs on your own hardware, and also when an AI agent
+handles everything else, since sentences like these are answered first. A new version of the
+blueprint comes with a re-import (*Settings → Automations & scenes → Blueprints → ⋮ → Re-import
+blueprint*).
+
+**AI agents:** an AI conversation agent that may control Home Assistant (the *Assist* option of its
+integration, for example OpenAI or Google Gemini) gets three tools from this integration: the new,
+coming and leaving games, whether a game is on Game Pass, and putting a game on the watchlist. It can
+then answer freer questions such as *Which new shooters can I stream?* The tools go along with every
+request to the agent and make it a little longer; the option *Tools for AI agents in Assist* turns
+them off. The built-in agent does not use them. The option covers only these three tools: the
+watchlist is also a to-do list, and whether an agent sees it as one is set where entities are exposed
+to Assist (*Settings → Voice assistants → Expose*).
+
+**Actions** for scripts and automations, both with a response:
+
+```yaml
+action: xbox_game_pass.get_games   # list: new, coming or leaving
+data:
+  list: leaving
+  platform: all                    # or console, pc, ea_play, ubisoft
+  limit: 5
+response_variable: answer          # answer.total, answer.games: title, date, exit, game_pass, plan, cloud, watched …
+```
+
+```yaml
+action: xbox_game_pass.search
+data:
+  title: Starfield
+response_variable: answer          # answer.found, answer.status, answer.game_pass; else answer.matches
+```
+
+A game with a console and a PC version is one entry in both answers, with both platforms. With
+several entries (regions), `config_entry_id` picks one.
 
 ## Data and privacy
 
@@ -405,10 +524,20 @@ Home Assistant mitbringt: Mit ihr kommen die auf deiner Konsole installierten Ga
 selbst auf die Merkliste (Schalter *Merkliste: installierte Spiele übernehmen* am Gerät *Game Pass
 gesamt*, von Anfang an an), und das Dashboard bekommt die Seite *Meine Xbox* mit Online-Status,
 aktuellem Spiel, Gamerscore, Spielzeit und freiem Speicher der Konsole. Alle Meldungen gehen an
-dieselben Ziele wie die anderen. Jede Dashboard-Seite
+dieselben Ziele wie die anderen.
+
+Die Seite *Suche* durchsucht den Katalog nach Titel, Entwickler und Publisher und filtert nach
+Plattform, Status, Abo, Genre, Geräten, Publisher, Entwickler, Jahr, Altersfreigabe, Wertung, Größe,
+Preis, Cloud, Day One und Merkliste, jeweils mit mehreren Werten; was du gewählt hast, merkt sich der
+Browser. Der zweite Blueprint *Xbox Game Pass – Assist* beantwortet Fragen wie *Was ist neu im Game
+Pass?*, *Was kommt in den Game Pass?*, *Was verlässt den Game Pass?* oder *Ist Starfield im Game Pass?*
+mit dem eingebauten Agenten von Home Assistant; KI-Agenten bekommen eigene Werkzeuge (Option *Werkzeuge
+für KI-Agenten in Assist*), und die Aktionen `xbox_game_pass.get_games` und `xbox_game_pass.search`
+liefern Listen und Suche für Skripte. Jede Dashboard-Seite
 endet mit einer Fußzeile mit zwei Links, über die du das Projekt unterstützen kannst (GitHub Sponsors
-und Ko-fi); `sponsor: false` in der Strategie blendet sie aus. Alle Texte gibt es auf Deutsch, wenn
-Home Assistant auf Deutsch eingestellt ist.
+und Ko-fi); `sponsor: false` in der Strategie blendet sie aus. Alle Texte gibt es auf Deutsch,
+Englisch, Französisch, Spanisch und Italienisch, in der Sprache von Home Assistant; die Sprache der
+Meldungen stellst du im Blueprint ein.
 
 ## Support
 

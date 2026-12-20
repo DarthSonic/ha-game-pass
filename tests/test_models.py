@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import copy
 from datetime import UTC, datetime
+from typing import Any
 
-from custom_components.xbox_game_pass.models import Game, image_url, parse_game
+import pytest
+
+from custom_components.xbox_game_pass.models import TITLE_MAX, Game, image_url, parse_game
 from custom_components.xbox_game_pass.tiers import TIER_PASS
 
 from .conftest import load_fixture
@@ -243,7 +247,99 @@ def test_without_title_is_skipped() -> None:
 
 
 def test_image_url() -> None:
-    """Protocol-relative URLs get https and a width."""
+    """Protocol-relative URLs get https and a width; other addresses are no image."""
     assert image_url("//img.example/a", 300) == "https://img.example/a?w=300"
     assert image_url("https://img.example/a?x=1", 300) == "https://img.example/a?x=1&w=300"
     assert image_url(None, 300) is None
+    # A notification loads its image on the phone: never unencrypted, never from Home
+    # Assistant itself.
+    assert image_url("http://img.example/a", 300) is None
+    assert image_url("/local/a.png", 300) is None
+    assert image_url("javascript:alert(1)", 300) is None
+    assert image_url({"URL": "//img.example/a"}, 300) is None  # type: ignore[arg-type]
+
+
+def _odd(**changes: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    """A captured product with changed fields; mobile=… changes the mobile response."""
+    remote = copy.deepcopy(REMOTE["9NJL0P4CT2NZ"])
+    mobile = copy.deepcopy(MOBILE["9NJL0P4CT2NZ"])
+    mobile.update(changes.pop("mobile", {}))
+    remote.update(changes)
+    return remote, mobile
+
+
+def test_catalog_texts_on_one_line() -> None:
+    """Control characters, breaks and turned text go; a title has at most 150 characters."""
+    remote, mobile = _odd(
+        ProductTitle="  Odd\r\n\tGame\u202e™  \x00",
+        DeveloperName="Studio  Eins,\r\r\n Zwei",
+        LocalizedCategories=["Shooter", "Shooter", " Action\n", 7, "", "x" * 80],
+    )
+    odd = parse_game("9TESTGAME001", remote, mobile)
+    assert odd is not None
+    assert odd.title == "Odd Game ™"
+    assert odd.developer == "Studio Eins, Zwei"
+    assert odd.genres == ["Shooter", "Action", "x" * 49 + "…"]
+
+    remote, mobile = _odd(ProductTitle="A" * 400)
+    long = parse_game("9TESTGAME002", remote, mobile)
+    assert long is not None
+    assert len(long.title) == TITLE_MAX
+    assert long.title.endswith("…")
+
+    # A title that is no text: the one of the mobile response, else no game.
+    remote, mobile = _odd(ProductTitle=["Odd"], mobile={"ProductTitle": "Odd Game"})
+    assert parse_game("9TESTGAME003", remote, mobile).title == "Odd Game"
+    remote, mobile = _odd(ProductTitle={"de": "Odd"}, mobile={"ProductTitle": " \r\n"})
+    assert parse_game("9TESTGAME004", remote, mobile) is None
+
+
+def test_catalog_values_of_the_wrong_type() -> None:
+    """A size or a rating as text is none; the game and the lists that hold it stay."""
+    remote, mobile = _odd(
+        DeveloperName=42,
+        PublisherName={"name": "Odd"},
+        LocalizedCategories="Shooter",
+        Categories=None,
+        AnonymousPrice={"MSRP": {"value": "9.99", "formattedValue": 9.99, "currencyCode": 1}},
+        mobile={
+            "ApproximateSizeInBytes": "12345",
+            "ReviewScore": "4.5",
+            "ReviewCount": True,
+            "ProductType": ["Game"],
+            "Categories": ["Rollenspiele"],
+            "ContentRating": {"RatingValue": 18},
+            "DeveloperName": "Odd Studio",
+            "PublisherName": None,
+        },
+    )
+    odd = parse_game("9TESTGAME001", remote, mobile)
+    assert odd is not None
+    assert odd.developer == "Odd Studio"
+    assert odd.publisher is None
+    assert odd.genres == ["Rollenspiele"]
+    assert odd.size_bytes is None
+    assert odd.rating is None
+    assert odd.rating_count is None
+    assert odd.price is None
+    assert odd.price_formatted is None
+    assert odd.currency is None
+    assert odd.product_type is None
+    assert odd.age_rating is None
+    attribute = odd.as_attribute("de-DE")
+    assert attribute["size_gb"] is None
+    assert attribute["title"] == odd.title
+
+    remote, mobile = _odd(mobile={"ApproximateSizeInBytes": float("inf"), "ReviewScore": 4})
+    assert parse_game("9TESTGAME002", remote, mobile).size_bytes is None
+
+
+def test_restored_values_of_the_wrong_type() -> None:
+    """A game the store saved goes through the same checks."""
+    stored = game("9NBFGKQLMV33").to_dict()
+    restored = Game.from_dict({**stored, "size_bytes": "12345", "genres": "Action"})
+    assert restored.size_bytes is None
+    assert restored.genres == []
+    assert restored.as_attribute("de-DE")["size_gb"] is None
+    with pytest.raises(ValueError, match="no title"):
+        Game.from_dict({**stored, "title": 7})

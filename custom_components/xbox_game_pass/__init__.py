@@ -31,6 +31,7 @@ from .const import (
 )
 from .coordinator import STORE_VERSION, GamePassCoordinator
 from .notifications import async_check_blueprints
+from .services import async_register_services
 from .websocket import async_register_websocket_commands
 
 _LOGGER = logging.getLogger(__name__)
@@ -45,12 +46,17 @@ PLATFORMS = [
     Platform.TODO,
 ]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+# The files of the frontend folder that the dashboard loads: the strategy, and the trailer
+# player (HLS_URL in the strategy). Only these are served, each at its own path, so the
+# notes and the licence beside hls.js, and any file added to the folder later, are not.
+FRONTEND_FILES = (STRATEGY_FILE, "vendor/hls.min.js")
 
 type GamePassConfigEntry = ConfigEntry[GamePassCoordinator]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Serve the dashboard strategy and the game card to the frontend."""
+    """Serve the dashboard strategy and the game card to the frontend; register actions."""
+    async_register_services(hass)
     async_register_websocket_commands(hass)
     await _async_register_frontend(hass)
 
@@ -77,7 +83,10 @@ async def _async_register_frontend(hass: HomeAssistant) -> None:
     # file at once, also when the version stays the same (a manual copy, a beta).
     digest = await hass.async_add_executor_job(_file_digest, folder / STRATEGY_FILE)
     await hass.http.async_register_static_paths(
-        [StaticPathConfig(STRATEGY_URL, str(folder), cache_headers=False)]
+        [
+            StaticPathConfig(f"{STRATEGY_URL}/{name}", str(folder / name), cache_headers=False)
+            for name in FRONTEND_FILES
+        ]
     )
     add_extra_js_url(hass, f"{STRATEGY_URL}/{STRATEGY_FILE}?v={integration.version}-{digest}")
 

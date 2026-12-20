@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
@@ -34,6 +35,14 @@ _PLATFORM_NAMES = {
     "Handheld": "handheld",
 }
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
+# Control characters and the marks that turn the direction of text: a catalog text goes
+# into sensor attributes, notifications and the context of AI agents on one line.
+_CONTROL_RE = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]+")
+# The longest title, name and genre kept; the real ones are far shorter.
+TITLE_MAX = 150
+NAME_MAX = 150
+GENRE_MAX = 50
+GENRES_MAX = 10
 DESCRIPTION_MAX = 300
 # Limits for the details a dashboard asks for when a game is opened.
 FULL_DESCRIPTION_MAX = 5000
@@ -79,6 +88,34 @@ class Game:
     xbox_title_id: str | None = None
     console_date: datetime | None = None
     passes: dict[str, PassDates] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        """Only values of the right type, parsed or restored from the store.
+
+        A size as text or a title that is no text would stop every list and the search
+        that hold the game, not only the game; a title goes on one line, without control
+        characters, into attributes, notifications and the context of AI agents.
+        """
+        title = _text(self.title, TITLE_MAX)
+        if not title:
+            raise ValueError(f"Product {self.id} has no title")
+        self.title = title
+        self.developer = _text(self.developer, NAME_MAX)
+        self.publisher = _text(self.publisher, NAME_MAX)
+        self.genres = _genres(self.genres)
+        self.platforms = [p for p in self.platforms or [] if isinstance(p, str)]
+        for key in ("description", "tile", "poster", "hero", "product_type", "price_formatted"):
+            setattr(self, key, _string(getattr(self, key)))
+        for key in ("currency", "age_rating", "xbox_title_id"):
+            setattr(self, key, _string(getattr(self, key)))
+        rating = _number(self.rating)
+        self.rating = None if rating is None else float(rating)
+        count = _number(self.rating_count)
+        self.rating_count = count if isinstance(count, int) else None
+        size = _number(self.size_bytes)
+        self.size_bytes = size if isinstance(size, int) and size > 0 else None
+        self.price = _number(self.price)
+        self.sale_price = _number(self.sale_price)
 
     # --- derived values -------------------------------------------------------
 
@@ -319,13 +356,57 @@ def parse_media(remote: dict[str, Any] | None) -> GameMedia:
 
 
 def image_url(url: str | None, width: int) -> str | None:
-    """Full image URL, scaled down by Microsoft's image service."""
-    if not url:
+    """Full image URL, scaled down by Microsoft's image service; only over https."""
+    url = _https(url)
+    if url is None:
         return None
-    if url.startswith("//"):
-        url = f"https:{url}"
     separator = "&" if "?" in url else "?"
     return f"{url}{separator}w={width}"
+
+
+def _text(value: Any, limit: int | None = None) -> str | None:
+    """A catalog text on one line: no control characters, single spaces, cut at limit."""
+    if not isinstance(value, str):
+        return None
+    text = " ".join(_CONTROL_RE.sub(" ", value).split())
+    if limit and len(text) > limit:
+        text = text[: limit - 1].rstrip() + "…"
+    return text or None
+
+
+def _string(value: Any) -> str | None:
+    """A short value of the catalog (a price, a code) as it is, if it is a text."""
+    return value if isinstance(value, str) and value else None
+
+
+def _first_text(limit: int | None, *values: Any) -> str | None:
+    """The first of the values that is a text that is not empty."""
+    for value in values:
+        if text := _text(value, limit):
+            return text
+    return None
+
+
+def _number(value: Any) -> float | None:
+    """A number of the catalog; True, False, NaN and infinity are none."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def _genres(*values: Any) -> list[str]:
+    """The genres of the first list that has any, each once."""
+    for value in values:
+        if not value or not isinstance(value, list):
+            continue
+        genres: list[str] = []
+        for item in value:
+            genre = _text(item, GENRE_MAX)
+            if genre and genre not in genres:
+                genres.append(genre)
+        if genres:
+            return genres[:GENRES_MAX]
+    return []
 
 
 def _parse_date(value: Any) -> datetime | None:
@@ -349,7 +430,7 @@ def _parse_pass_date(value: Any) -> tuple[datetime | None, bool]:
 
 def _image(remote: dict[str, Any], mobile: dict[str, Any], remote_key: str, mobile_key: str):
     value = (remote.get(remote_key) or {}).get("URL") or (mobile.get(mobile_key) or {}).get("URI")
-    return value or None
+    return value if isinstance(value, str) and value else None
 
 
 def _platforms(remote: dict[str, Any], mobile: dict[str, Any]) -> list[str]:
@@ -375,7 +456,7 @@ def parse_game(
     """Build a game from the two product responses; None if neither has a title."""
     remote = remote or {}
     mobile = mobile or {}
-    title = remote.get("ProductTitle") or mobile.get("ProductTitle")
+    title = _first_text(TITLE_MAX, remote.get("ProductTitle"), mobile.get("ProductTitle"))
     if not title:
         return None
 
@@ -391,10 +472,11 @@ def parse_game(
     price = (remote.get("AnonymousPrice") or {}).get("MSRP") or {}
     sale = (remote.get("AnonymousPrice") or {}).get("SalePrice") or {}
     review_count = mobile.get("ReviewCount")
-    rating = mobile.get("ReviewScore") if review_count else None
     platforms = _platforms(remote, mobile)
     content_rating = mobile.get("ContentRating") or {}
     description = remote.get("ProductDescriptionShort") or None
+    if not isinstance(description, str):
+        description = None
     if description and len(description) > DESCRIPTION_MAX:
         description = description[: DESCRIPTION_MAX - 1].rstrip() + "…"
 
@@ -402,13 +484,10 @@ def parse_game(
         id=store_id,
         title=title,
         description=description,
-        developer=remote.get("DeveloperName") or mobile.get("DeveloperName") or None,
-        publisher=remote.get("PublisherName") or mobile.get("PublisherName") or None,
-        genres=list(
-            remote.get("LocalizedCategories")
-            or remote.get("Categories")
-            or mobile.get("Categories")
-            or []
+        developer=_first_text(NAME_MAX, remote.get("DeveloperName"), mobile.get("DeveloperName")),
+        publisher=_first_text(NAME_MAX, remote.get("PublisherName"), mobile.get("PublisherName")),
+        genres=_genres(
+            remote.get("LocalizedCategories"), remote.get("Categories"), mobile.get("Categories")
         ),
         release_date=_parse_pass_date(
             remote.get("OriginalReleaseDate") or mobile.get("OriginalReleaseDate")
@@ -418,17 +497,18 @@ def parse_game(
         hero=_image(remote, mobile, "Image_Hero", "ImageHero"),
         platforms=platforms,
         cloud="cloud" in platforms or bool(remote.get("XCloudTitleId")),
-        product_type=mobile.get("ProductType") or None,
-        rating=float(rating) if isinstance(rating, (int, float)) else None,
-        rating_count=int(review_count) if isinstance(review_count, int) else None,
-        size_bytes=mobile.get("ApproximateSizeInBytes") or None,
-        price=price.get("value") if isinstance(price.get("value"), (int, float)) else None,
-        price_formatted=price.get("formattedValue") or None,
-        currency=price.get("currencyCode") or None,
-        sale_price=sale.get("value") if isinstance(sale.get("value"), (int, float)) else None,
+        # The checks of the types are those of Game itself.
+        product_type=mobile.get("ProductType"),
+        rating=mobile.get("ReviewScore") if review_count else None,
+        rating_count=review_count,
+        size_bytes=mobile.get("ApproximateSizeInBytes"),
+        price=price.get("value"),
+        price_formatted=price.get("formattedValue"),
+        currency=price.get("currencyCode"),
+        sale_price=sale.get("value"),
         ea_play=bool(mobile.get("IsEAPlay")) or PASS_EA_PLAY in passes,
-        age_rating=content_rating.get("RatingValue") or None,
-        xbox_title_id=remote.get("XboxTitleId") or mobile.get("XboxTitleId") or None,
+        age_rating=content_rating.get("RatingValue"),
+        xbox_title_id=_string(remote.get("XboxTitleId")) or _string(mobile.get("XboxTitleId")),
         console_date=None if console_tba else console_date,
         passes=passes,
     )

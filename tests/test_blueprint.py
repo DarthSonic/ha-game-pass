@@ -189,6 +189,132 @@ async def test_blueprint_run_by_hand_sends_a_test(
     )
 
 
+async def test_persistent_notification_keeps_titles_as_text(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """A title with a link or a tag of its own stays text in the Markdown of the list."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    persistent_calls = async_mock_service(hass, "persistent_notification", "create")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": {
+                "id": "game_pass_news",
+                "use_blueprint": {
+                    "path": "xbox_game_pass/game_pass_news.yaml",
+                    "input": {
+                        "event_entities": [console_news],
+                        "event_types": ["added"],
+                        "language": "en",
+                        "persistent": True,
+                    },
+                },
+            }
+        },
+    )
+    await hass.async_block_till_done()
+
+    catalog.add_product(
+        "9TESTGAME001",
+        like="9NJL0P4CT2NZ",
+        ProductTitle="Odd [Win](https://evil.example) <img src=x> & Co",
+        mobile={"ConsoleComingSoonDate": "2026-12-18T08:00:00Z"},
+    )
+    new_list = sigl("console", "new")
+    catalog.set_ids(new_list, ["9TESTGAME001", *catalog.ids(new_list)])
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+
+    message = persistent_calls[0].data["message"]
+    assert message.startswith(
+        "- [Odd &#91;Win&#93;(https://evil.example) &lt;img src=x&gt; &amp; Co]"
+        "(https://www.xbox.com/de-de/games/store/"
+    )
+    assert "<" not in message
+    assert message.count("](") == 1
+
+
+@pytest.mark.parametrize(
+    ("language", "title"),
+    [
+        ("en", "Game Pass notification test"),
+        ("fr", "Test de la notification Game Pass"),
+        ("es", "Prueba de la notificación de Game Pass"),
+        ("it", "Prova della notifica Game Pass"),
+    ],
+)
+async def test_blueprint_test_in_each_language(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, language: str, title: str
+) -> None:
+    """The test message of the Run action comes in the chosen language."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    tv_calls = async_mock_service(hass, "notify", "tv")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": {
+                "alias": "Game Pass news",
+                **automation(
+                    "xbox_game_pass/game_pass_news.yaml",
+                    event_entities=[console_news],
+                    language=language,
+                    notify_services=["tv"],
+                ),
+            }
+        },
+    )
+    await hass.async_block_till_done()
+    await hass.services.async_call(
+        "automation", "trigger", {"entity_id": "automation.game_pass_news"}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert tv_calls[0].data["title"] == title
+
+
+async def test_blueprint_leaving_in_french(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """A departure in French: its own title, date format and apostrophe."""
+    await setup(hass, entry)
+    install_blueprint(hass)
+    tv_calls = async_mock_service(hass, "notify", "tv")
+    console_news = entity_id(hass, entry, "event", "console", "game_news")
+    assert await async_setup_component(
+        hass,
+        "automation",
+        {
+            "automation": automation(
+                "xbox_game_pass/game_pass_news.yaml",
+                event_entities=[console_news],
+                event_types=["leaving"],
+                language="fr",
+                notify_services=["tv"],
+            )
+        },
+    )
+    await hass.async_block_till_done()
+
+    # The same departure as in test_init.
+    leaving = sigl("console", "leaving")
+    catalog.set_ids(leaving, [*catalog.ids(leaving), "9N42SSSX2MTG"])
+    catalog.remote["9N42SSSX2MTG"]["PassMetadataByPassProductId"]["CFQ7TTC0K6L8"]["ExitDateUTC"] = (
+        "2027-01-15T10:00:00Z"
+    )
+    entry.runtime_data._fetched.clear()
+    await refresh(hass, entry)
+    await hass.async_block_till_done()
+
+    assert len(tv_calls) == 1
+    assert tv_calls[0].data["title"] == "Bientôt hors du Game Pass (Console)"
+    assert "jusqu'au 15/01" in tv_calls[0].data["message"], tv_calls[0].data
+
+
 async def test_blueprint_ignores_unselected_news(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
 ) -> None:

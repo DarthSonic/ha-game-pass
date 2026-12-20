@@ -6,6 +6,7 @@
     "blueprint",
     "frontend",
     "http",
+    "llm",
     "recorder",
     "repairs",
     "websocket_api"

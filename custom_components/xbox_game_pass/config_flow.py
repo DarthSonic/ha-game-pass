@@ -29,6 +29,7 @@ from .const import (
     CONF_CATALOG_DETAILS,
     CONF_INCLUDE_DLC,
     CONF_LANGUAGE,
+    CONF_LLM_TOOLS,
     CONF_MARKET,
     CONF_PLATFORMS,
     CONF_SCAN_INTERVAL,
@@ -36,6 +37,7 @@ from .const import (
     CONF_WINDOW_WEEKS,
     DEFAULT_CATALOG_DETAILS,
     DEFAULT_INCLUDE_DLC,
+    DEFAULT_LLM_TOOLS,
     DEFAULT_PLATFORMS,
     DEFAULT_SCAN_INTERVAL_HOURS,
     DEFAULT_TIER,
@@ -109,6 +111,7 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
                             CONF_INCLUDE_DLC: DEFAULT_INCLUDE_DLC,
                             CONF_SCAN_INTERVAL: DEFAULT_SCAN_INTERVAL_HOURS,
                             CONF_CATALOG_DETAILS: DEFAULT_CATALOG_DETAILS,
+                            CONF_LLM_TOOLS: DEFAULT_LLM_TOOLS,
                         },
                     )
 
@@ -178,6 +181,7 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
                         CONF_INCLUDE_DLC: bool(user_input[CONF_INCLUDE_DLC]),
                         CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
                         CONF_CATALOG_DETAILS: bool(user_input[CONF_CATALOG_DETAILS]),
+                        CONF_LLM_TOOLS: bool(user_input[CONF_LLM_TOOLS]),
                     }
                 )
 
@@ -225,6 +229,9 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
                 probatio.Required(
                     CONF_CATALOG_DETAILS,
                     default=options.get(CONF_CATALOG_DETAILS, DEFAULT_CATALOG_DETAILS),
+                ): BooleanSelector(),
+                probatio.Required(
+                    CONF_LLM_TOOLS, default=options.get(CONF_LLM_TOOLS, DEFAULT_LLM_TOOLS)
                 ): BooleanSelector(),
             }
         )
