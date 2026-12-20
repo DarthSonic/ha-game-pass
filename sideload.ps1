@@ -8,12 +8,14 @@
 # Needs: the "Advanced SSH & Web Terminal" app (or any SSH access to the config folder).
 # Usage: pwsh -File .\sideload.ps1 -HaHost homeassistant.local -HaUser root [-KeyFile <path>]
 # -SkipBlueprint copies only the integration and leaves the blueprints there as they are.
+# The default key ~\.ssh\ha_ed25519 is one key for the SSH app, shared by all integrations:
+# ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\ha_ed25519", then add the .pub to the app.
 
 param(
     [string]$HaHost = "homeassistant.local",
     [string]$HaUser = "root",
     [string]$ConfigRoot = "/config",
-    [string]$KeyFile = (Join-Path $env:USERPROFILE ".ssh\id_ed25519"),
+    [string]$KeyFile = (Join-Path $env:USERPROFILE ".ssh\ha_ed25519"),
     [switch]$SkipBlueprint
 )
 
