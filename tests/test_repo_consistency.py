@@ -1,7 +1,8 @@
 """Checks of the repository as a whole, from the template ha-integration-template.
 
 Change them in the template, not here; the checks of this project go into its other test files.
-They read the template's answers from .copier-answers.yml.
+They take the domain and the repository from manifest.json: .copier-answers.yml stays local, out of
+Git, so the CI has none.
 """
 
 from __future__ import annotations
@@ -9,6 +10,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import subprocess
 from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
@@ -19,10 +22,18 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).parent.parent
-ANSWERS = yaml.safe_load((ROOT / ".copier-answers.yml").read_text("utf-8"))
-DOMAIN: str = ANSWERS["domain"]
-REPOSITORY = f"https://github.com/{ANSWERS['github_user']}/{ANSWERS['repo_name']}"
-COMPONENT = ROOT / "custom_components" / DOMAIN
+# The integration: the folder of custom_components (HACS manages one per repository).
+COMPONENTS = sorted(path.parent for path in ROOT.glob("custom_components/*/manifest.json"))
+COMPONENT = COMPONENTS[0]
+DOMAIN = COMPONENT.name
+_REPOSITORY = re.match(
+    r"https://github\.com/[^/#?]+/[^/#?]+",
+    json.loads((COMPONENT / "manifest.json").read_text("utf-8")).get("documentation", ""),
+)
+# The repository on GitHub, as the manifest's documentation link names it.
+REPOSITORY = _REPOSITORY[0] if _REPOSITORY else ""
+# Local files that stay out of Git (.gitignore).
+LOCAL_ONLY = (".claude", "CLAUDE.md", ".copier-answers.yml", ".worktreeinclude")
 TRANSLATIONS = COMPONENT / "translations"
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 # Folders that are no part of the repository's content.
@@ -36,7 +47,7 @@ SKIPPED = {
     ".ruff_cache",
     ".promo",
 }
-# The worktrees of other branches, which Claude Code keeps inside the repository.
+# Worktrees of other branches, kept inside the repository.
 SKIPPED_PATHS = {ROOT / ".claude" / "worktrees"}
 TEXT_SUFFIXES = {
     ".cfg",
@@ -87,7 +98,9 @@ def test_manifest() -> None:
         "version",
     ):
         assert key in manifest, key
+    assert [path.name for path in COMPONENTS] == [DOMAIN], "HACS manages one integration"
     assert manifest["domain"] == DOMAIN
+    assert REPOSITORY, "documentation: the repository on GitHub"
     assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "a release needs X.Y.Z"
     assert manifest["documentation"].startswith(REPOSITORY)
     assert manifest["issue_tracker"] == f"{REPOSITORY}/issues"
@@ -177,7 +190,7 @@ README_LANGUAGES = {
 READMES = [ROOT / name for name in README_LANGUAGES if (ROOT / name).exists()]
 TRANSLATED_READMES = [p for p in READMES if p.name != "README.md"]
 BLOB = f"{REPOSITORY}/blob/main/"
-RAW = f"https://raw.githubusercontent.com/{ANSWERS['github_user']}/{ANSWERS['repo_name']}/main/"
+RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/"
 
 
 def switch(readme: Path) -> str:
@@ -326,6 +339,24 @@ def test_issue_config() -> None:
     assert config["blank_issues_enabled"] is False
     for link in config.get("contact_links", []):
         assert link["name"] and link["url"].startswith("https://") and link["about"]
+
+
+# --- files that stay local -------------------------------------------------------------------
+
+
+def test_local_files_not_in_git() -> None:
+    """The local files are not committed: .gitignore keeps them out."""
+    if not (ROOT / ".git").exists() or shutil.which("git") is None:
+        pytest.skip("not a Git checkout")
+    tracked = subprocess.run(
+        ["git", "ls-files", "--", *LOCAL_ONLY],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    ).stdout.split()
+    assert tracked == [], "local only; git rm --cached them"
 
 
 # --- leftovers of a template update ----------------------------------------------------------

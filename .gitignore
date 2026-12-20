@@ -14,8 +14,11 @@ htmlcov/
 # Node (dashboard tests)
 node_modules/
 
-# Local tools
-.claude/settings.local.json
+# Local files, not part of the repository
+.claude/
+CLAUDE.md
+.copier-answers.yml
+.worktreeinclude
 
 # Drafts of posts and pictures for promotion, kept local
 .promo/
