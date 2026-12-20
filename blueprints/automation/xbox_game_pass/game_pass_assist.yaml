@@ -57,11 +57,11 @@ triggers:
       - "what are the new games (on|in) [the] [xbox] (game pass|gamepass)"
       - "(new|latest) games (on|in) [the] [xbox] (game pass|gamepass)"
       - "what (came|was added) to [the] [xbox] (game pass|gamepass) [recently]"
-      - "was ist neu (im|in|bei) [xbox] (game pass|gamepass)"
-      - "(was gibt es|was gibts|gibt es) [was] neues (im|in|bei) [xbox] (game pass|gamepass)"
-      - "welche spiele sind neu (im|in) [xbox] (game pass|gamepass)"
-      - "(neue|neuen) spiele (im|in) [xbox] (game pass|gamepass)"
-      - "was kam neu in den [xbox] (game pass|gamepass)"
+      - "was ist neu (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "(was gibt es|was gibts|gibt es) [was] neues (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "welche spiele sind neu (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "(neue|neuen) spiele (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "was kam neu (in den|auf den|zu|zum) [xbox] (game pass|gamepass)"
       - "quoi de neuf (dans|sur) le [xbox] (game pass|gamepass)"
       - "qu'est-ce qu'il y a de nouveau (dans|sur) le [xbox] (game pass|gamepass)"
       - "quelles sont les nouveautés (du|dans le|sur le) [xbox] (game pass|gamepass)"
@@ -82,9 +82,9 @@ triggers:
     command:
       - "(what's|whats|what is) coming to [the] [xbox] (game pass|gamepass) [soon]"
       - "(which|what) games are coming to [the] [xbox] (game pass|gamepass) [soon]"
-      - "was kommt [bald|demnächst] (in den|im|zum) [xbox] (game pass|gamepass)"
-      - "welche spiele kommen [bald|demnächst] (in den|im|zum) [xbox] (game pass|gamepass)"
-      - "was erscheint [bald|demnächst] (im|für den) [xbox] (game pass|gamepass)"
+      - "was kommt [bald|demnächst] (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
+      - "welche spiele kommen [bald|demnächst] (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
+      - "was erscheint [bald|demnächst] (im|bei|auf [dem]|für [den]) [xbox] (game pass|gamepass)"
       - "qu'est-ce qui arrive [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
       - "quels jeux arrivent [bientôt] (dans|sur) le [xbox] (game pass|gamepass)"
       - "quels sont les prochains jeux (du|dans le|sur le) [xbox] (game pass|gamepass)"
@@ -100,10 +100,10 @@ triggers:
       - "(what's|whats|what is) leaving [the] [xbox] (game pass|gamepass) [soon]"
       - "(which|what) games are leaving [the] [xbox] (game pass|gamepass) [soon]"
       - "what leaves [the] [xbox] (game pass|gamepass) [soon]"
-      - "was verlässt [bald] den [xbox] (game pass|gamepass)"
-      - "welche spiele verlassen [bald] den [xbox] (game pass|gamepass)"
-      - "was (fliegt|geht) [bald] aus dem [xbox] (game pass|gamepass)"
-      - "welche spiele (fliegen|gehen) [bald] aus dem [xbox] (game pass|gamepass)"
+      - "was verlässt [bald] [den] [xbox] (game pass|gamepass)"
+      - "welche spiele verlassen [bald] [den] [xbox] (game pass|gamepass)"
+      - "was (fliegt|geht) [bald] (aus [dem]|vom) [xbox] (game pass|gamepass)"
+      - "welche spiele (fliegen|gehen) [bald] (aus [dem]|vom) [xbox] (game pass|gamepass)"
       - "qu'est-ce qui (quitte [bientôt] le|part [bientôt] du) [xbox] (game pass|gamepass)"
       - "quels jeux (quittent [bientôt]|vont quitter) le [xbox] (game pass|gamepass)"
       - "(qué|que) (sale|se va) [pronto] (de|del) [xbox] (game pass|gamepass)"
@@ -116,9 +116,10 @@ triggers:
       - "is {title} (on|in|included in) [the] [xbox] (game pass|gamepass)"
       - "is {title} coming to [the] [xbox] (game pass|gamepass)"
       - "can i play {title} (on|with) [the] [xbox] (game pass|gamepass)"
-      - "ist {title} (im|in) [xbox] (game pass|gamepass) [enthalten|dabei]"
-      - "kann ich {title} (im|mit [dem]) [xbox] (game pass|gamepass) spielen"
-      - "kommt {title} (in den|im) [xbox] (game pass|gamepass)"
+      - "ist {title} (im|in|bei|auf [dem]) [xbox] (game pass|gamepass) [enthalten|dabei]"
+      - "gibt es {title} (im|in|bei|auf [dem]) [xbox] (game pass|gamepass)"
+      - "kann ich {title} (im|mit [dem]|bei|auf [dem]) [xbox] (game pass|gamepass) spielen"
+      - "kommt {title} (in den|im|auf den|zu|zum) [xbox] (game pass|gamepass)"
       - "est-ce que {title} est (dans|sur) le [xbox] (game pass|gamepass)"
       - "{title} est-il (dans|sur) le [xbox] (game pass|gamepass)"
       - "est-ce que je peux jouer à {title} (avec|dans|sur) le [xbox] (game pass|gamepass)"
@@ -138,6 +139,15 @@ conditions:
 variables:
   platform: !input platform
   games: !input games
+  # What was asked. "Gibt es {title} im Game Pass" also catches "Gibt es was Neues im Game
+  # Pass"; a "title" like that asks for the new games, with "bald" for the coming ones.
+  question: >-
+    {%- set title = trigger.slots.title | default('') | string | lower | trim if trigger.id == 'search' else '' -%}
+    {%- if title is search('(^| )(neues|neue spiele|neue games|neuigkeiten|neuheiten)$') -%}
+      {{ 'coming' if title is search('(^| )(bald|demnächst)( |$)') else 'new' }}
+    {%- else -%}
+      {{ trigger.id }}
+    {%- endif -%}
   language: >-
     {% set asked = trigger.user_input.language if trigger.user_input is defined else none %}
     {{ (asked or 'en') | lower | regex_replace('[-_].*$', '') }}
@@ -260,23 +270,19 @@ variables:
 
 actions:
   - choose:
-      - conditions:
-          - condition: trigger
-            id: search
+      - conditions: "{{ question == 'search' }}"
         sequence:
           - action: xbox_game_pass.search
             continue_on_error: true
             data:
               title: "{{ trigger.slots.title }}"
             response_variable: result
-      - conditions:
-          - condition: trigger
-            id: [new, coming, leaving]
+      - conditions: "{{ question in ['new', 'coming', 'leaving'] }}"
         sequence:
           - action: xbox_game_pass.get_games
             continue_on_error: true
             data:
-              list: "{{ trigger.id }}"
+              list: "{{ question }}"
               platform: "{{ platform }}"
               limit: "{{ games }}"
             response_variable: result
@@ -300,7 +306,7 @@ actions:
         {%- endmacro -%}
         {%- if result is not defined or result is none or result is not mapping -%}
           {{ t.failed }}
-        {%- elif trigger.id == 'search' -%}
+        {%- elif question == 'search' -%}
           {%- set ns = namespace(where=[]) -%}
           {%- for p in result.game_pass | default([]) -%}
             {%- set ns.where = ns.where + [t.platforms[p]] -%}
@@ -325,20 +331,20 @@ actions:
             {{ t.not_found | replace('{query}', result.query) }}
           {%- endif -%}
         {%- elif result.total == 0 -%}
-          {{ t['none_' ~ trigger.id] }}
+          {{ t['none_' ~ question] }}
         {%- else -%}
           {%- set ns = namespace(items=[]) -%}
           {%- for game in result.games -%}
-            {%- if trigger.id == 'new' -%}
+            {%- if question == 'new' -%}
               {%- set ns.items = ns.items + [game.title] -%}
-            {%- elif trigger.id == 'coming' and not game.date -%}
+            {%- elif question == 'coming' and not game.date -%}
               {%- set ns.items = ns.items + [t.tba | replace('{title}', game.title)] -%}
             {%- else -%}
-              {%- set iso = game.exit if trigger.id == 'leaving' else game.date -%}
+              {%- set iso = game.exit if question == 'leaving' else game.date -%}
               {%- set ns.items = ns.items + [t.dated | replace('{title}', game.title) | replace('{on}', day(iso, 'on')) if iso else game.title] -%}
             {%- endif -%}
           {%- endfor -%}
-          {{ t[trigger.id] | replace('{games}', names(ns.items)) }}{{ more(result.total, result.games | count) }}
+          {{ t[question] | replace('{games}', names(ns.items)) }}{{ more(result.total, result.games | count) }}
         {%- endif -%}
   # No second full stop after a title that ends in one, like "Club Plus!."
   - set_conversation_response: >-
