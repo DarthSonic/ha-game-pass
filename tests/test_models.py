@@ -11,7 +11,7 @@ import pytest
 from custom_components.xbox_game_pass.models import TITLE_MAX, Game, image_url, parse_game
 from custom_components.xbox_game_pass.tiers import TIER_PASS
 
-from .conftest import load_fixture
+from .common import load_fixture
 
 REMOTE = load_fixture("products_remote.json")["Products"]
 MOBILE = load_fixture("products_mobile.json")["Products"]

@@ -16,7 +16,7 @@ from homeassistant.core import Context, HomeAssistant
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from .conftest import FakeCatalog, make_entry
+from .common import FakeCatalog, make_entry
 from .test_init import setup
 
 ROOT = Path(__file__).parent.parent

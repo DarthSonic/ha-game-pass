@@ -16,7 +16,7 @@ from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
 from custom_components.xbox_game_pass.const import DOMAIN
 
-from .conftest import FakeCatalog, make_entry, sigl
+from .common import FakeCatalog, make_entry, sigl
 from .test_blueprint import automation, install_blueprint
 from .test_init import entity_id, refresh, setup, state
 from .test_reminders import ARMATUS, client_for, reload

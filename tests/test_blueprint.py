@@ -25,7 +25,7 @@ from custom_components.xbox_game_pass.const import (
     ISSUE_BLUEPRINT_OUTDATED,
 )
 
-from .conftest import FakeCatalog, sigl
+from .common import FakeCatalog, sigl
 from .test_init import entity_id, refresh, setup
 from .test_reminders import ARMATUS, arrive, client_for
 

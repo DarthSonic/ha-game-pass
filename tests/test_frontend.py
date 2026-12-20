@@ -20,7 +20,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.xbox_game_pass.search import SEARCH_GROUPS, catalog_search
 
-from .conftest import FakeCatalog, make_entry, sigl
+from .common import FakeCatalog, make_entry, sigl
 from .test_init import entity_id as find_entity
 from .test_init import setup
 from .test_reminders import ARMATUS

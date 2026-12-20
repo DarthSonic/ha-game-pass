@@ -14,7 +14,7 @@ from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.xbox_game_pass.const import STRATEGY_FILE, STRATEGY_URL
 
-from .conftest import FakeCatalog
+from .common import FakeCatalog
 from .test_init import setup
 
 FRONTEND = Path(__file__).parent.parent / "custom_components" / "xbox_game_pass" / "frontend"

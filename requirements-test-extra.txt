@@ -1,0 +1,8 @@
+# Test needs of this project only, for example the matching libraries of an integration this one
+# works with. requirements-test.txt (from the template) includes this file.
+#
+# The sentence matching of the conversation integration, for the Assist blueprint
+# (the requirements of its manifest in Home Assistant 2026.10.4).
+gazetteer-matcher==1.1.0
+hassil==3.12.1
+home-assistant-intents==2026.10.6

@@ -15,7 +15,7 @@ from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 from custom_components.xbox_game_pass.const import DOMAIN, FILTER_ALL, LIST_CATALOG
 from custom_components.xbox_game_pass.diagnostics import async_get_config_entry_diagnostics
 
-from .conftest import FakeCatalog, make_entry, sigl
+from .common import FakeCatalog, make_entry, sigl
 
 CONSOLE_NEW = sigl("console", "new")
 CONSOLE_COMING = sigl("console", "coming")

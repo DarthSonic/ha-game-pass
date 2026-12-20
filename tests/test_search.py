@@ -22,7 +22,7 @@ from custom_components.xbox_game_pass.watchlist import (
     normalize_title,
 )
 
-from .conftest import FakeCatalog, make_entry, sigl
+from .common import FakeCatalog, make_entry, sigl
 from .test_init import setup
 from .test_reminders import ARMATUS
 from .test_watchlist import HOUSE_FLIPPER

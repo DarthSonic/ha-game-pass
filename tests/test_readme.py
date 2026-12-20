@@ -20,7 +20,7 @@ from homeassistant.components.conversation.default_agent import DefaultAgent
 from homeassistant.core import Context, HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from .conftest import FakeCatalog
+from .common import FakeCatalog
 from .test_assist import ask, use_assist
 from .test_init import setup
 

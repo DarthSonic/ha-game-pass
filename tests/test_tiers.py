@@ -15,7 +15,7 @@ from custom_components.xbox_game_pass.const import DOMAIN
 from custom_components.xbox_game_pass.coordinator import STORE_VERSION
 from custom_components.xbox_game_pass.tiers import LISTS_VERSION, PASS_PC, PASS_PREMIUM, Sigl
 
-from .conftest import NOW, FakeCatalog, make_entry, sigl
+from .common import NOW, FakeCatalog, make_entry, sigl
 from .test_init import entity_id, refresh, setup, state, titles
 
 UBISOFT_LIST = "66ec875c-a391-44f5-9a54-a28bd6f976ce"

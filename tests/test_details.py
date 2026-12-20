@@ -12,7 +12,7 @@ from custom_components.xbox_game_pass.models import (
     parse_media,
 )
 
-from .conftest import FakeCatalog, sigl
+from .common import FakeCatalog, sigl
 from .test_init import refresh, setup
 
 SHOT = "//store-images.s-microsoft.com/image/apps.1.shot"

@@ -13,7 +13,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from custom_components.xbox_game_pass.api import GamePassClient, GamePassError
 from custom_components.xbox_game_pass.const import DOMAIN
 
-from .conftest import FakeCatalog, make_entry
+from .common import FakeCatalog, make_entry
 
 
 async def test_user_flow_defaults_to_home_assistant_settings(

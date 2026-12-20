@@ -15,7 +15,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.xbox_game_pass import llm as game_pass_llm
 from custom_components.xbox_game_pass.search import MAX_QUERY, search_game
 
-from .conftest import FakeCatalog, make_entry
+from .common import FakeCatalog, make_entry
 from .test_init import setup
 from .test_reminders import ARMATUS
 from .test_watchlist import HOUSE_FLIPPER

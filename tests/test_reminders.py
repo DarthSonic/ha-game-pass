@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from .conftest import FakeCatalog, sigl
+from .common import FakeCatalog, sigl
 from .test_init import entity_id, refresh, setup, state
 
 # Announced for console and PC, same product id, on 2027-01-07.

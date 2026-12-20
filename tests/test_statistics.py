@@ -16,7 +16,7 @@ from pytest_homeassistant_custom_component.components.recorder.common import (
     async_wait_recording_done,
 )
 
-from .conftest import FakeCatalog
+from .common import FakeCatalog
 from .test_init import setup, state
 
 STATISTIC_ID = "sensor.game_pass_overall_watched_games"
