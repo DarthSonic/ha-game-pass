@@ -1,6 +1,6 @@
 [project]
 name = "ha-game-pass"
-version = "0.5.1"
+version = "0.5.2"
 description = "Home Assistant integration for the Xbox Game Pass catalog"
 requires-python = ">=3.13"
 
