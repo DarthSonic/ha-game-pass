@@ -133,6 +133,8 @@ def generate(
         ],
         capture_output=True,
         text=True,
+        # Node writes UTF-8; without this Windows reads it in its own code page and fails.
+        encoding="utf-8",
         check=True,
         timeout=60,
     )
