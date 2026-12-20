@@ -325,7 +325,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
         for game_id, raw in (stored.get("games") or {}).items():
             try:
                 self._games[game_id] = Game.from_dict(raw)
-            except (TypeError, ValueError, KeyError):
+            except TypeError, ValueError, KeyError:
                 continue
         for game_id, value in (stored.get("fetched") or {}).items():
             parsed = dt_util.parse_datetime(value) if isinstance(value, str) else None
@@ -337,7 +337,7 @@ class GamePassCoordinator(DataUpdateCoordinator[GamePassData]):
             for raw in stored.get("watchlist") or []:
                 try:
                     item = WatchItem.from_dict(raw)
-                except (TypeError, ValueError, KeyError):
+                except TypeError, ValueError, KeyError:
                     continue
                 self._watch[item.game_id] = item
         else:
