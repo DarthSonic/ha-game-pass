@@ -62,9 +62,12 @@ def test_blueprints_point_to_themselves() -> None:
         assert source_url(blueprint) == REPOSITORY + blueprint.relative_to(ROOT).as_posix()
 
 
-def test_readme_imports_the_published_blueprints() -> None:
-    """Each import address in the README is a published blueprint, and each one is there."""
-    readme = unquote((ROOT / "README.md").read_text("utf-8"))
+@pytest.mark.parametrize(
+    "readme_file", ["README.md", "README.de.md", "README.fr.md", "README.es.md", "README.it.md"]
+)
+def test_readme_imports_the_published_blueprints(readme_file: str) -> None:
+    """Each import address in a README is a published blueprint, and each one is there."""
+    readme = unquote((ROOT / readme_file).read_text("utf-8"))
     assert set(IMPORT_ADDRESS.findall(readme)) == {source_url(path) for path in PUBLISHED}
 
 

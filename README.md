@@ -1,5 +1,7 @@
 # Xbox Game Pass for Home Assistant
 
+**English** · [Deutsch](https://github.com/DarthSonic/ha-game-pass/blob/main/README.de.md) · [Français](https://github.com/DarthSonic/ha-game-pass/blob/main/README.fr.md) · [Español](https://github.com/DarthSonic/ha-game-pass/blob/main/README.es.md) · [Italiano](https://github.com/DarthSonic/ha-game-pass/blob/main/README.it.md)
+
 Know when games join or leave your Game Pass plan, on console, on PC, in EA Play and in Ubisoft+
 Classics, and get a notification on the devices you choose. A ready-made dashboard shows the new games of the last weeks with their cover
 art, what is coming, what is leaving, recommendations by genre and rating, and, if you use the Xbox
@@ -229,6 +231,9 @@ actions:
       message: "{{ trigger.to_state.attributes.titles | join(', ') }}"
 ```
 
+Entity ids follow the language Home Assistant had when the integration was set up: in a German
+installation this entity is `event.game_pass_konsole_neuigkeiten`.
+
 ## Watchlist
 
 Open a game in the dashboard and press *Watch*. The watchlist is in the *Coming & going* view and, as
@@ -456,7 +461,7 @@ names. Then ask Assist, by voice or typed:
 
 French, Spanish and Italian work too, for example *Quoi de neuf dans le Game Pass ?*, *¿Qué llega a
 Game Pass?* or *Cosa lascia il Game Pass?*; the answer comes in the language of your Assist. About a
-game, Assist says whether it is on Game Pass, where and with which plan, or when it comes or leaves;
+game, Assist says whether it is on Game Pass and on which platforms, or when it comes or leaves;
 for a title it does not know it names similar ones. The blueprint works with the built-in
 conversation agent of Home Assistant, which runs on your own hardware, and also when an AI agent
 handles everything else, since sentences like these are answered first. A new version of the
@@ -506,41 +511,6 @@ your Microsoft account; this integration only compares it with the catalogs and 
 This project is not affiliated with or endorsed by Microsoft. Xbox and Game Pass are trademarks of
 Microsoft. Game titles and images belong to their owners and are shown as the store shows them.
 
-## Deutsch (kurz)
-
-Die Integration meldet neue, angekündigte und auslaufende Spiele deines Game-Pass-Abos (Ultimate,
-PC Game Pass, Premium oder Essential) für Konsole, PC, EA Play und Ubisoft+ Classics, je Plattform
-und zusammen. Empfehlungen und Meldungen lassen sich auf Cloud-Spiele beschränken. Der Blueprint schickt die Meldung an Handy, Benachrichtigungs-
-Entitäten, TV, Alexa, Sprachausgabe oder eigene Aktionen. Das Dashboard findest du unter
-*Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Game Pass*; ein Klick auf ein Spiel zeigt
-Screenshots, Trailer und Beschreibung, das nötige Abo („ab Premium“, „nur Ultimate“ … in der Farbe des
-Abos, auch in den Listen) und den Knopf
-*Merken*. Gemerkte Spiele stehen auf der *Merkliste* (im Dashboard und als To-do-Liste). Du bekommst
-eine Meldung, wenn Microsoft ihren Abgang ankündigt, und noch einmal kurz davor; wie viele Tage
-vorher, stellst du an der Entität *Merkliste: letzte Erinnerung vor dem Abgang* ein (Standard 3).
-Bei angekündigten Spielen wählst du zusätzlich Plattformen für eine Meldung, sobald das Spiel dort im
-Game Pass ist.
-
-Empfehlenswert dazu ist die [Xbox-Integration](https://www.home-assistant.io/integrations/xbox/), die
-Home Assistant mitbringt: Mit ihr kommen die auf deiner Konsole installierten Game-Pass-Spiele von
-selbst auf die Merkliste (Schalter *Merkliste: installierte Spiele übernehmen* am Gerät *Game Pass
-gesamt*, von Anfang an an), und das Dashboard bekommt die Seite *Meine Xbox* mit Online-Status,
-aktuellem Spiel, Gamerscore, Spielzeit und freiem Speicher der Konsole. Alle Meldungen gehen an
-dieselben Ziele wie die anderen.
-
-Die Seite *Suche* durchsucht den Katalog nach Titel, Entwickler und Publisher und filtert nach
-Plattform, Status, Abo, Genre, Geräten, Publisher, Entwickler, Jahr, Altersfreigabe, Wertung, Größe,
-Preis, Cloud, Day One und Merkliste, jeweils mit mehreren Werten; was du gewählt hast, merkt sich der
-Browser. Der zweite Blueprint *Xbox Game Pass – Assist* beantwortet Fragen wie *Was ist neu im Game
-Pass?*, *Was kommt in den Game Pass?*, *Was verlässt den Game Pass?* oder *Ist Starfield im Game Pass?*
-mit dem eingebauten Agenten von Home Assistant; KI-Agenten bekommen eigene Werkzeuge (Option *Werkzeuge
-für KI-Agenten in Assist*), und die Aktionen `xbox_game_pass.get_games` und `xbox_game_pass.search`
-liefern Listen und Suche für Skripte. Jede Dashboard-Seite
-endet mit einer Fußzeile mit zwei Links, über die du das Projekt unterstützen kannst (GitHub Sponsors
-und Ko-fi); `sponsor: false` in der Strategie blendet sie aus. Alle Texte gibt es auf Deutsch,
-Englisch, Französisch, Spanisch und Italienisch, in der Sprache von Home Assistant; die Sprache der
-Meldungen stellst du im Blueprint ein.
-
 ## Support
 
 Found a bug or have an idea? [Open an issue](https://github.com/DarthSonic/ha-game-pass/issues) and,
@@ -563,7 +533,9 @@ py -3.14 -m venv .venv
 On Linux run `pytest`. The dashboard tests need Node.js. The tests run against captured catalog
 responses in `tests/fixtures`; `python -I scripts/capture_fixtures.py tests/fixtures` captures new ones.
 `sideload.ps1` copies the integration and the blueprint to a Home Assistant over SSH for a test before a
-release.
+release. This README comes in five languages; a change goes into all of them, and
+`tests/test_readme.py` fails while one lacks a section, link, picture, table or code block of the
+others.
 
 ## License
 
