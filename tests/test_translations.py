@@ -1,8 +1,11 @@
-"""Every language has the same texts as English, with the same placeholders."""
+"""The texts outside the translation files have every language, with the same placeholders.
+
+The translation files of the integration (es-419.json included) are checked by
+tests/test_repo_consistency.py of the template.
+"""
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -15,7 +18,6 @@ from homeassistant.util.yaml import load_yaml
 from custom_components.xbox_game_pass.const import CALENDAR_TEXT, WATCH_TEXT
 
 ROOT = Path(__file__).parent.parent
-TRANSLATIONS = ROOT / "custom_components" / "xbox_game_pass" / "translations"
 BLUEPRINT = ROOT / "blueprints" / "automation" / "xbox_game_pass" / "game_pass_news.yaml"
 ASSIST = ROOT / "blueprints" / "automation" / "xbox_game_pass" / "game_pass_assist.yaml"
 
@@ -40,23 +42,6 @@ def assert_same_texts(english: dict[str, str], other: dict[str, str]) -> None:
     for key, text in english.items():
         assert set(PLACEHOLDER.findall(other[key])) == set(PLACEHOLDER.findall(text)), key
         assert bool(other[key].strip()) == bool(text.strip()), key
-
-
-def translation(language: str) -> dict[str, str]:
-    """The integration's translation file of a language, flattened."""
-    return flatten(json.loads((TRANSLATIONS / f"{language}.json").read_text("utf-8")))
-
-
-@pytest.mark.parametrize("language", [*LANGUAGES, "es-419"])
-def test_integration_translations(language: str) -> None:
-    """Options, entities, repairs and errors are translated completely."""
-    assert_same_texts(translation("en"), translation(language))
-
-
-def test_latin_american_spanish_is_spanish() -> None:
-    """Home Assistant loads es-419.json for Latin American Spanish, not es.json."""
-    spanish = (TRANSLATIONS / "es.json").read_text("utf-8")
-    assert (TRANSLATIONS / "es-419.json").read_text("utf-8") == spanish
 
 
 @pytest.mark.parametrize("texts", [CALENDAR_TEXT, WATCH_TEXT], ids=["calendar", "watchlist"])

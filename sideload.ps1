@@ -1,13 +1,13 @@
-# sideload.ps1 - copy the integration and the blueprints to a Home Assistant for a test before a release.
+# sideload.ps1 - copy the integration and its blueprints to a Home Assistant for a test before a release.
+# From the template ha-integration-template: change it there, not in a project.
 #
 # The Marketplace installs from releases. To try a change first, this packs the integration and the
-# blueprint, copies them over SSH (OpenSSH is part of Windows) and unpacks them under /config.
+# blueprints, copies them over SSH (OpenSSH is part of Windows) and unpacks them under /config.
 # Restart Home Assistant afterwards so the new code and translations load.
 #
 # Needs: the "Advanced SSH & Web Terminal" app (or any SSH access to the config folder).
 # Usage: pwsh -File .\sideload.ps1 -HaHost homeassistant.local -HaUser root [-KeyFile <path>]
-# -SkipBlueprint copies only the integration and leaves the blueprints there as they are, for
-# example to try the repair that updates an old notification blueprint.
+# -SkipBlueprint copies only the integration and leaves the blueprints there as they are.
 
 param(
     [string]$HaHost = "homeassistant.local",
@@ -28,28 +28,30 @@ if (Test-Path $KeyFile) {
     $ssh += @("-i", $KeyFile, "-o", "IdentitiesOnly=yes")
 }
 
-$component = "custom_components/xbox_game_pass"
-$blueprints = @(
-    "blueprints/automation/xbox_game_pass/game_pass_news.yaml",
-    "blueprints/automation/xbox_game_pass/game_pass_assist.yaml"
-)
-[string[]]$paths = if ($SkipBlueprint) { $component } else { @($component) + $blueprints }
+$domain = "xbox_game_pass"
+$component = "custom_components/$domain"
+[string[]]$paths = @($component)
+if (-not $SkipBlueprint) {
+    # Every blueprint of the repository, in the folders Home Assistant reads them from.
+    $paths += Get-ChildItem -Path (Join-Path $PSScriptRoot "blueprints") -Recurse -Filter *.yaml -ErrorAction SilentlyContinue |
+        ForEach-Object { [IO.Path]::GetRelativePath($PSScriptRoot, $_.FullName).Replace("\", "/") }
+}
 foreach ($path in $paths) {
     if (-not (Test-Path (Join-Path $PSScriptRoot $path))) { throw "Not found: $path" }
 }
 
-$archive = Join-Path $env:TEMP "xbox_game_pass_sideload.tgz"
+$archive = Join-Path $env:TEMP "${domain}_sideload.tgz"
 tar --exclude="*__pycache__*" -czf $archive -C $PSScriptRoot @paths
 if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 
 $target = "${HaUser}@${HaHost}"
-scp @ssh $archive "${target}:/tmp/xbox_game_pass_sideload.tgz"
+scp @ssh $archive "${target}:/tmp/${domain}_sideload.tgz"
 if ($LASTEXITCODE -ne 0) { throw "scp failed" }
 
-$remote = "cd '$ConfigRoot' && rm -rf '$component' && tar -xzf /tmp/xbox_game_pass_sideload.tgz " +
-          "&& rm -f /tmp/xbox_game_pass_sideload.tgz && grep version '$component/manifest.json'"
+$remote = "cd '$ConfigRoot' && rm -rf '$component' && tar -xzf /tmp/${domain}_sideload.tgz " +
+          "&& rm -f /tmp/${domain}_sideload.tgz && grep version '$component/manifest.json'"
 ssh @ssh $target $remote
 if ($LASTEXITCODE -ne 0) { throw "unpacking on Home Assistant failed" }
 Remove-Item $archive -Force -ErrorAction SilentlyContinue
 
-Write-Host "Copied. Restart Home Assistant: Settings > System > Restart." -ForegroundColor Green
+Write-Host "Copied: $($paths -join ', '). Restart Home Assistant: Settings > System > Restart." -ForegroundColor Green

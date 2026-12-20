@@ -1,3 +1,4 @@
+# From the template ha-integration-template: change it there, not in a project.
 name: Validate
 
 on:

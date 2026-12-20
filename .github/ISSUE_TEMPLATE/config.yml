@@ -1,0 +1,10 @@
+# From the template ha-integration-template: change it there, not in a project.
+# Only the forms of this folder: a bug report or an idea, each with the fields that help.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/DarthSonic/ha-game-pass/security/advisories/new
+    about: Privately, please, not in a public issue (see SECURITY.md).
+  - name: Questions about Home Assistant
+    url: https://community.home-assistant.io/
+    about: For questions about Home Assistant itself rather than this integration.

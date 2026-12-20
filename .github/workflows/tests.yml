@@ -1,3 +1,4 @@
+# From the template ha-integration-template: change it there, not in a project.
 name: Tests
 
 on:
@@ -15,12 +16,18 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
+          # pytest-homeassistant-custom-component needs the Python of its Home Assistant release.
           python-version: "3.14"
           cache: pip
+      # For tests of dashboard code (strategies, cards) that render it with Node.js.
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
       - name: Install test dependencies
         run: pip install -r requirements-test.txt
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
       - name: Run pytest
         run: pytest

@@ -8,6 +8,8 @@ does not exist, which breaks importing the HA test harness.
 This shim provides the referenced names so the harness imports. Loaded via
 ``PYTHONPATH`` before pytest starts on Windows; ignored on Linux/CI (built-in wins).
 See ``fcntl.py`` in this directory for the same pattern.
+
+From the template ha-integration-template: change it there, not in a project.
 """
 
 from __future__ import annotations

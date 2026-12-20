@@ -6,9 +6,11 @@ unit tests never reach. On native Windows ``fcntl`` does not exist, so importing
 HA test harness fails at collection time.
 
 This shim provides the handful of names HA references, as no-ops, so the harness
-imports. Put this directory on ``PYTHONPATH`` *before* launching pytest on Windows
-(see the test-run note in the project STATUS/brief). On Linux/CI it is never used —
-the real ``fcntl`` shadows it because it is a built-in.
+imports. ``run_tests.ps1`` puts this directory on ``PYTHONPATH`` before pytest starts
+on Windows. On Linux/CI it is never used — the real ``fcntl`` shadows it because it is
+a built-in.
+
+From the template ha-integration-template: change it there, not in a project.
 """
 
 from __future__ import annotations

@@ -1,8 +1,5 @@
-[project]
-name = "ha-game-pass"
-version = "0.6.0"
-description = "Home Assistant integration for the Xbox Game Pass catalog"
-requires-python = ">=3.13"
+# From the template ha-integration-template: change it there, not in a project.
+# The version of the integration lives only in custom_components/<domain>/manifest.json.
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -11,8 +8,9 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Texts in other languages use characters such as « » and typographic quotes on purpose.
 ignore = ["RUF001", "RUF002", "RUF003"]

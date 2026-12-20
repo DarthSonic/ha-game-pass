@@ -1,0 +1,108 @@
+# From the template ha-integration-template: change it there, not in a project.
+name: Bug report
+description: >-
+  Something in Xbox Game Pass does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Before you report: update Xbox Game Pass to the newest release, and look through the
+        [open issues](https://github.com/DarthSonic/ha-game-pass/issues) for the same problem. A security problem goes into a
+        [private report](https://github.com/DarthSonic/ha-game-pass/security/advisories/new), not here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: >-
+        What you did, what happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >-
+        If you know them, for example the options of the entry or the automation that fails.
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: markdown
+    attributes:
+      value: "## Versions"
+  - type: input
+    id: integration_version
+    attributes:
+      label: >-
+        Version of Xbox Game Pass
+      description: >-
+        The Marketplace shows it, or `version` in `custom_components/xbox_game_pass/manifest.json`.
+    validations:
+      required: true
+  - type: input
+    id: last_working_version
+    attributes:
+      label: Last version that worked
+      description: >-
+        If you know it, otherwise leave it blank.
+  - type: input
+    id: ha_version
+    attributes:
+      label: Version of Home Assistant
+      description: >-
+        Settings → About.
+    validations:
+      required: true
+  - type: dropdown
+    id: installation_type
+    attributes:
+      label: Installation type
+      description: >-
+        [Settings → System → Repairs → ⋮ → System information](https://my.home-assistant.io/redirect/system_health/).
+      options:
+        - Home Assistant OS
+        - Home Assistant Container
+        - Home Assistant Supervised
+        - Home Assistant Core
+    validations:
+      required: true
+  - type: dropdown
+    id: installed_through
+    attributes:
+      label: Installed through
+      options:
+        - Marketplace (HACS)
+        - By hand
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## Details"
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings → Devices & services → Xbox Game Pass → ⋮ → Download diagnostics, then drag
+        the file into this box. It holds the settings of the entry and what the integration read
+        last. If the integration could not be
+        set up and offers no diagnostics, write that here.
+      placeholder: Drag the diagnostics file here (do not paste its content).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        A debug log helps most: Settings → Devices & services → Xbox Game Pass → ⋮ → Enable
+        debug logging, make the problem happen, then ⋮ → Disable debug logging, and the browser
+        downloads the log. Drag the file into this box, or paste the lines that mention
+        `xbox_game_pass` between two lines of three backticks (```).
+  - type: textarea
+    id: additional
+    attributes:
+      label: Anything else
+      description: >-
+        Screenshots, the YAML of an automation or a dashboard card, other integrations involved.

@@ -1,3 +1,5 @@
+# From the template ha-integration-template: change it there, not in a project.
+
 # Python
 __pycache__/
 *.py[cod]
@@ -9,5 +11,11 @@ venv/
 .coverage
 htmlcov/
 
+# Node (dashboard tests)
+node_modules/
+
 # Local tools
 .claude/settings.local.json
+
+# Drafts of posts and pictures for promotion, kept local
+.promo/

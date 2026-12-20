@@ -1,7 +1,10 @@
-# Pinned to the Home Assistant release the tests were last run against (2026.10.4).
+# From the template ha-integration-template: change it there, not in a project.
+#
+# pytest-homeassistant-custom-component 0.13.375 runs the tests on Home Assistant 2026.10.4 and
+# needs Python 3.14. Its releases come some weeks after Home Assistant's, so the tested release can
+# be older than the minimum in hacs.json.
 pytest-homeassistant-custom-component==0.13.375
-# The sentence matching of the conversation integration, for the Assist blueprint
-# (the requirements of its manifest in that release).
-gazetteer-matcher==1.1.0
-hassil==3.12.1
-home-assistant-intents==2026.10.6
+ruff==0.17.8
+
+# The project's own test needs.
+-r requirements-test-extra.txt
