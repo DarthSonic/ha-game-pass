@@ -392,6 +392,8 @@ or the publisher, and with filters. Titles that are the text or start with it co
 with all the words in the title, then the others; within each, the order is the title, the rating, the
 newest on Game Pass, or the release date, as you choose.
 
+![The Search view: a search box and the sort order, the chosen filters Shooter and Cloud as chips, the filters with the number of games each value would show, and the games that fit, sorted by rating](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/search.jpg)
+
 | Filter | Values |
 |---|---|
 | Platform | console, PC, EA Play, Ubisoft+ Classics (the platforms you chose) |
