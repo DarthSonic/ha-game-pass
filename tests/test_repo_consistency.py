@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 from collections import Counter
 from collections.abc import Iterator
@@ -130,6 +131,32 @@ def test_constraints_match_home_assistant() -> None:
         f"constraints of {releases}, installed Home Assistant {HA_VERSION}: "
         "pip install -r requirements-test.txt, or fix the address"
     )
+
+
+# --- diagnostics and brand icons -------------------------------------------------------------
+
+# The icons of the skeleton carry this text in a PNG text chunk (scripts/make_placeholder_icons.py
+# of the template).
+PLACEHOLDER_MARK = b"ha-integration-template placeholder"
+
+
+def test_diagnostics_platform() -> None:
+    """The bug form asks for the diagnostics file, so the integration offers one."""
+    diagnostics = COMPONENT / "diagnostics.py"
+    assert diagnostics.exists(), "diagnostics.py: the bug form asks for the file"
+    assert "async def async_get_config_entry_diagnostics(" in diagnostics.read_text("utf-8")
+
+
+@pytest.mark.parametrize(("name", "size"), [("icon.png", 256), ("icon@2x.png", 512)])
+def test_brand_icon(name: str, size: int) -> None:
+    """Home Assistant shows the icon of a custom integration from brand/, as square PNGs."""
+    icon = COMPONENT / "brand" / name
+    assert icon.exists(), f"brand/{name}: without it Home Assistant shows no icon"
+    data = icon.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "not a PNG"
+    assert struct.unpack(">II", data[16:24]) == (size, size), f"{size} × {size} px"
+    if PLACEHOLDER_MARK in data:
+        pytest.skip("placeholder of the template: an own motif before the first release")
 
 
 # --- translations ----------------------------------------------------------------------------
