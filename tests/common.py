@@ -74,6 +74,7 @@ class FakeCatalog:
         self.remote: dict[str, dict[str, Any]] = load_fixture("products_remote.json")["Products"]
         self.mobile: dict[str, dict[str, Any]] = load_fixture("products_mobile.json")["Products"]
         self.failing_lists: set[Sigl | str] = set()
+        self.fail_lists = False
         self.fail_products = False
         self.list_calls = 0
         self.requested: list[Sigl] = []
@@ -106,7 +107,7 @@ class FakeCatalog:
         """Fake of GamePassClient.async_get_list."""
         self.list_calls += 1
         self.requested.append(sigl)
-        if sigl in self.failing_lists or sigl.key in self.failing_lists:
+        if self.fail_lists or sigl in self.failing_lists or sigl.key in self.failing_lists:
             raise GamePassError("list failed")
         return self.ids(sigl)
 

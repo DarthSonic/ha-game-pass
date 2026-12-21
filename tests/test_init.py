@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import timedelta
 from unittest.mock import patch
 
@@ -472,6 +473,30 @@ async def test_diagnostics(
     result = await async_get_config_entry_diagnostics(hass, entry)
     assert result["coordinator"]["lists"]["console"]["new"] == 8
     assert "Armatus" in result["views"]["console"]["coming"]
+    assert result["setup"] == {"state": "loaded", "reason": None}
+
+
+async def test_diagnostics_without_setup(
+    hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry
+) -> None:
+    """When the setup failed, the file still comes, with the reason and no counts.
+
+    Home Assistant sets runtime_data only after a successful setup; reading it directly
+    made "Download diagnostics" fail with HTTP 500 for exactly the entries it should explain.
+    """
+    catalog.fail_lists = True
+    entry.add_to_hass(hass)
+    assert not await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+
+    result = await async_get_config_entry_diagnostics(hass, entry)
+    assert result["setup"]["state"] == "setup_retry"
+    assert "list failed" in result["setup"]["reason"]
+    assert result["data"] == dict(entry.data)
+    assert "coordinator" not in result
+    assert "views" not in result
+    json.dumps(result)
 
 
 async def test_unload(hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry) -> None:
