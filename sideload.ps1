@@ -43,7 +43,11 @@ foreach ($path in $paths) {
 }
 
 $archive = Join-Path $env:TEMP "${domain}_sideload.tgz"
-tar --exclude="*__pycache__*" -czf $archive -C $PSScriptRoot @paths
+# The tar of Windows. Started from Git Bash, "tar" would be Git's GNU tar, which reads "D:\..." as a
+# remote host and fails.
+$tar = Join-Path $env:SystemRoot "System32\tar.exe"
+if (-not (Test-Path $tar)) { $tar = "tar" }
+& $tar --exclude="*__pycache__*" -czf $archive -C $PSScriptRoot @paths
 if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 
 $target = "${HaUser}@${HaHost}"

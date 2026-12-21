@@ -144,7 +144,13 @@ def test_diagnostics_platform() -> None:
     """The bug form asks for the diagnostics file, so the integration offers one."""
     diagnostics = COMPONENT / "diagnostics.py"
     assert diagnostics.exists(), "diagnostics.py: the bug form asks for the file"
-    assert "async def async_get_config_entry_diagnostics(" in diagnostics.read_text("utf-8")
+    code = diagnostics.read_text("utf-8")
+    assert "async def async_get_config_entry_diagnostics(" in code
+    # Home Assistant sets runtime_data only once the setup succeeded. Read directly, it fails the
+    # download (HTTP 500) for exactly the entries the file should explain.
+    assert "entry.runtime_data" not in code, (
+        "diagnostics.py reads entry.runtime_data directly: use getattr(entry, 'runtime_data', None)"
+    )
 
 
 @pytest.mark.parametrize(("name", "size"), [("icon.png", 256), ("icon@2x.png", 512)])
