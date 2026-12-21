@@ -6,5 +6,10 @@
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.8
 
+# Home Assistant's libraries in the versions that release ships. Without them pip takes the newest
+# (habluetooth 10.0.0 broke the setup of every test, 2026-12-21). The release in the address must be
+# the one above; test_repo_consistency.py checks it against the installed Home Assistant.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.4/homeassistant/package_constraints.txt
+
 # The project's own test needs.
 -r requirements-test-extra.txt

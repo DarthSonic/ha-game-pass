@@ -20,6 +20,7 @@ from urllib.parse import unquote
 
 import pytest
 import yaml
+from homeassistant.const import __version__ as HA_VERSION
 
 ROOT = Path(__file__).parent.parent
 # The integration: the folder of custom_components (HACS manages one per repository).
@@ -114,6 +115,21 @@ def test_hacs_json() -> None:
     assert minimum, "hacs.json: homeassistant as 2026.11.0"
     for readme in ROOT.glob("README*.md"):
         assert f"Home Assistant {minimum.group(1)}" in readme.read_text("utf-8"), readme.name
+
+
+def test_constraints_match_home_assistant() -> None:
+    """requirements-test.txt pins HA's libraries to the release the tests run on."""
+    text = (ROOT / "requirements-test.txt").read_text("utf-8")
+    releases = re.findall(
+        r"^-c https://raw\.githubusercontent\.com/home-assistant/core/([^/]+)/"
+        r"homeassistant/package_constraints\.txt$",
+        text,
+        re.MULTILINE,
+    )
+    assert releases == [HA_VERSION], (
+        f"constraints of {releases}, installed Home Assistant {HA_VERSION}: "
+        "pip install -r requirements-test.txt, or fix the address"
+    )
 
 
 # --- translations ----------------------------------------------------------------------------
