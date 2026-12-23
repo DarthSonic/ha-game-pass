@@ -59,6 +59,8 @@ consigli per genere e valutazione e, se usi l'integrazione Xbox di Home Assistan
 
 Richiede Home Assistant 2026.11 o successivo.
 
+**Giochi anche su PlayStation?** [PlayStation Plus per Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) fa lo stesso per i giochi di PlayStation Plus.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installazione
 

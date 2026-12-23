@@ -55,6 +55,8 @@ integration of Home Assistant, your own Xbox.
 
 Requires Home Assistant 2026.11 or later.
 
+**Also on PlayStation?** [PlayStation Plus for Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) does the same for the games of PlayStation Plus.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
