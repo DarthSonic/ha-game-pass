@@ -57,6 +57,8 @@ Requires Home Assistant 2026.11 or later.
 
 **Also on PlayStation?** [PlayStation Plus for Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) does the same for the games of PlayStation Plus.
 
+**Is the Xbox network down?** [Xbox Status for Home Assistant](https://github.com/DarthSonic/ha-xbox-status) shows the status of every Xbox service and reports outages.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 

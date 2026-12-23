@@ -60,6 +60,8 @@ Benötigt Home Assistant 2026.11 oder neuer.
 
 **Auch auf der PlayStation unterwegs?** [PlayStation Plus für Home Assistant](https://github.com/DarthSonic/ha-playstation-plus) macht dasselbe für die Spiele von PlayStation Plus.
 
+**Ist das Xbox-Netzwerk gestört?** [Xbox Status für Home Assistant](https://github.com/DarthSonic/ha-xbox-status) zeigt den Status aller Xbox-Dienste und meldet Störungen.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
