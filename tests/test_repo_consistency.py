@@ -118,6 +118,16 @@ def test_hacs_json() -> None:
         assert f"Home Assistant {minimum.group(1)}" in readme.read_text("utf-8"), readme.name
 
 
+def test_zip_release() -> None:
+    """The Marketplace looks for the zip that .github/workflows/release.yml attaches."""
+    hacs = read_json(ROOT / "hacs.json")
+    if not hacs.get("zip_release"):
+        pytest.skip("the Marketplace installs from the source of the tag")
+    assert hacs.get("filename") == f"{DOMAIN}.zip", "the name release.yml gives the zip"
+    # The Marketplace asks for the zip on the default branch too, where there is none.
+    assert hacs.get("hide_default_branch") is True, "installing from the default branch fails"
+
+
 def test_constraints_match_home_assistant() -> None:
     """requirements-test.txt pins HA's libraries to the release the tests run on."""
     text = (ROOT / "requirements-test.txt").read_text("utf-8")

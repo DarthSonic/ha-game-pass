@@ -1,0 +1,47 @@
+# From the template ha-integration-template: change it there, not in a project.
+#
+# A pushed tag vX.Y.Z becomes a draft release with <domain>.zip attached; publishing it stays a step by
+# hand. The Marketplace installs that zip (zip_release in hacs.json), and GitHub counts its downloads.
+# A release published without the zip could not be installed, hence the draft.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  draft:
+    name: Draft with the zip
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Pack the integration
+        run: |
+          manifest=$(ls custom_components/*/manifest.json)
+          domain=$(jq -r .domain "$manifest")
+          version=$(jq -r .version "$manifest")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but manifest.json says $version"
+            exit 1
+          fi
+          mkdir "$RUNNER_TEMP/dist"
+          # The Marketplace unpacks into custom_components/<domain>, so manifest.json is at the top.
+          git archive --format=zip --output "$RUNNER_TEMP/dist/$domain.zip" "HEAD:custom_components/$domain"
+          unzip -l "$RUNNER_TEMP/dist/$domain.zip"
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/dist/*.zip --draft --verify-tag \
+              --title "${GITHUB_REF_NAME#v}" --notes "Draft: write the notes, then publish."
+          fi
