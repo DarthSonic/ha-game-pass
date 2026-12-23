@@ -34,9 +34,9 @@ tu propia Xbox.
 - **Notificaciones en cualquier parte.** Un blueprint envía las novedades a teléfonos (con portada y
   enlace a la Store), entidades de notificación, televisores, Alexa y otras acciones de notificación,
   texto a voz, una notificación persistente o tus propias acciones.
-- **Panel incluido.** Elige *Xbox Game Pass* al añadir un panel de control. Se adapta a pantallas desde
-  teléfonos hasta televisores, y puedes tomar el control y cambiarlo todo. Un clic en un juego muestra
-  sus capturas de pantalla, su tráiler y su descripción.
+- **Panel incluido.** Está en la barra lateral nada más configurar la integración y se adapta a
+  pantallas desde teléfonos hasta televisores. Un clic en un juego muestra sus capturas de pantalla, su
+  tráiler y su descripción. También puedes añadir uno propio, tomar el control y cambiarlo todo.
 - **Búsqueda.** Una página del panel busca en el catálogo por título, desarrollador o editor, con
   filtros de plataforma, estado, plan, género, dispositivos, editor, desarrollador, año, clasificación
   por edad, valoración, tamaño, precio, nube, Day One y tu lista de seguimiento, cada uno con varios
@@ -118,6 +118,7 @@ tu plan; el segundo ofrece las plataformas de ese plan y las demás opciones.
 | Comprobar cada | 6 h | Tiempo entre dos comprobaciones. Poco después de una hora conocida de llegada o de salida se hace una comprobación más, así que esos días las novedades nunca llegan con más de unos minutos de retraso. |
 | Cargar los detalles de todo el catálogo | activado | Necesario para las recomendaciones, la lista de géneros y la [página de búsqueda](#búsqueda) en todo el catálogo. Se carga una vez al día en segundo plano; con Premium y Essential siempre, porque ahí se encuentran los juegos que salen. |
 | Herramientas para agentes de IA en Assist | activado | Permite que un agente de conversación de IA responda preguntas sobre Game Pass y añada juegos a tu lista de seguimiento; consulta [Assist](#assist). Las herramientas acompañan cada petición al agente y la alargan un poco. Desactivada, solo se quitan estas herramientas: si un agente ve la lista de seguimiento como lista de tareas depende de si está expuesta a Assist. |
+| Panel en la barra lateral | activado | Muestra el [panel](#panel-de-control) listo para usar, salvo que ya hayas añadido uno propio. Con varias entradas, se mantiene mientras una de ellas tenga la opción activada. |
 
 Si cambias el plan o las plataformas, se eliminan los dispositivos de las plataformas que ya no se
 leen, con sus entidades (y los nombres que les hayas dado). La primera comprobación tras un cambio
@@ -326,8 +327,9 @@ seguimiento, `stage` es `announced` o `final` (el último aviso).
 
 ## Panel de control
 
-*Configuración → Paneles de control → Añadir panel de control → Xbox Game Pass* (en *Paneles de
-control de la comunidad*). El panel encuentra las entidades por sí solo y tiene cinco vistas:
+*Xbox Game Pass* aparece en la barra lateral en cuanto configuras la integración. Si ya añadiste por tu
+cuenta un panel de Game Pass, el tuyo se queda como está y no aparece un segundo. El panel encuentra las
+entidades por sí solo y tiene cinco vistas:
 
 - **Novedades:** los juegos nuevos por plataforma con portada, fecha, géneros, valoración y juego en
   la nube. Una plataforma sin juegos nuevos va al final.
@@ -376,8 +378,13 @@ las etiquetas son un poco más oscuras que en los detalles, para que destaquen m
 
 Las imágenes muestran la interfaz en inglés. Las vistas son del tipo *Secciones*, así que las columnas
 se adaptan a la pantalla: una en un teléfono, dos en una tableta en vertical, más en monitores y
-televisores. Para cambiar el panel, ábrelo y elige *⋮ → Editar panel de control → Tomar el control*.
-Todo, salvo las listas de juegos, son tarjetas que vienen con Home Assistant.
+televisores.
+
+El panel de la barra lateral no se puede editar. Para tener uno propio, desactiva *Panel en la barra
+lateral* en las opciones y elige después *Configuración → Paneles de control → Añadir panel de control →
+Xbox Game Pass* (en *Paneles de control de la comunidad*). Para cambiarlo, ábrelo y elige *⋮ → Editar
+panel de control → Tomar el control*. Todo, salvo las listas de juegos, son tarjetas que vienen con Home
+Assistant.
 
 En YAML, el panel es:
 

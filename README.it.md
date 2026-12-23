@@ -32,9 +32,9 @@ consigli per genere e valutazione e, se usi l'integrazione Xbox di Home Assistan
 - **Notifiche ovunque.** Un blueprint invia le novità ai telefoni (con copertina e link allo Store),
   alle entità di notifica, ai televisori, ad Alexa e ad altre azioni di notifica, alla sintesi vocale,
   a una notifica persistente o alle tue azioni.
-- **Plancia inclusa.** Scegli *Xbox Game Pass* quando aggiungi una plancia. Si adatta agli schermi dal
-  telefono al televisore, e puoi prenderne il controllo e cambiare tutto. Un clic su un gioco ne
-  mostra gli screenshot, il trailer e la descrizione.
+- **Plancia inclusa.** È nella barra laterale subito dopo la configurazione e si adatta agli schermi dal
+  telefono al televisore. Un clic su un gioco ne mostra gli screenshot, il trailer e la descrizione.
+  Puoi anche aggiungerne una tua, prenderne il controllo e cambiare tutto.
 - **Ricerca.** Una pagina della plancia cerca nel catalogo per titolo, sviluppatore o editore, con
   filtri per piattaforma, stato, abbonamento, genere, dispositivi, editore, sviluppatore, anno,
   classificazione per età, valutazione, dimensioni, prezzo, cloud, Day One e i tuoi giochi seguiti,
@@ -114,6 +114,7 @@ abbonamento, il secondo offre le piattaforme di quell'abbonamento e le altre opz
 | Controlla ogni | 6 h | Tempo tra due controlli. Poco dopo un orario di arrivo o di uscita noto avviene un controllo in più, così in quei giorni le novità non arrivano mai con più di qualche minuto di ritardo. |
 | Carica i dettagli di tutto il catalogo | attivata | Necessaria per i consigli, l'elenco dei generi e la [pagina di ricerca](#ricerca) su tutto il catalogo. I dettagli vengono caricati una volta al giorno in background; con Premium ed Essential sempre, perché lì si trovano i loro giochi in uscita. |
 | Strumenti per gli agenti IA di Assist | attivata | Permette a un agente di conversazione IA di rispondere alle domande sul Game Pass e di aggiungere giochi ai tuoi giochi seguiti; vedi [Assist](#assist). Gli strumenti accompagnano ogni richiesta all'agente e la allungano un po'. Disattivata, toglie solo questi strumenti: se un agente vede i giochi seguiti come lista di attività dipende dalla loro esposizione ad Assist. |
+| Plancia nella barra laterale | attivata | Mostra la [plancia](#plancia) già pronta, a meno che tu non ne abbia già aggiunta una tua. Con più voci, resta finché una di esse ha l'opzione attivata. |
 
 Se cambi l'abbonamento o le piattaforme, vengono rimossi i dispositivi delle piattaforme che non
 vengono più lette, con le loro entità (e i nomi che hai dato loro). Il primo controllo dopo una
@@ -318,8 +319,9 @@ seguiti, `stage` è `announced` o `final` (l'ultimo avviso).
 
 ## Plancia
 
-*Impostazioni → Plance → Aggiungi plancia → Xbox Game Pass* (in *Plance della comunità*). La plancia
-trova da sola le entità e ha cinque viste:
+*Xbox Game Pass* appare nella barra laterale appena configuri l'integrazione. Se hai già aggiunto tu una
+plancia del Game Pass, la tua resta com'è e non ne appare una seconda. La plancia trova da sola le entità
+e ha cinque viste:
 
 - **Novità:** i nuovi giochi per piattaforma con copertina, data, generi, valutazione e gioco in cloud.
   Una piattaforma senza nuovi giochi viene per ultima.
@@ -367,8 +369,11 @@ le etichette sono un po' più scure che nei dettagli, così restano in secondo p
 
 Le immagini mostrano l'interfaccia in inglese. Le viste sono di tipo *Sezioni*, quindi le colonne
 seguono lo schermo: una su un telefono, due su un tablet in verticale, di più su monitor e televisori.
-Per cambiare la plancia, aprila, *⋮ → Modifica plancia → Prendi il controllo*. Tutto tranne gli
-elenchi dei giochi sono schede incluse in Home Assistant.
+
+La plancia nella barra laterale non si può modificare. Per averne una tua, disattiva *Plancia nella barra
+laterale* nelle opzioni, poi scegli *Impostazioni → Plance → Aggiungi plancia → Xbox Game Pass* (in
+*Plance della comunità*). Per cambiarla, aprila, *⋮ → Modifica plancia → Prendi il controllo*. Tutto
+tranne gli elenchi dei giochi sono schede incluse in Home Assistant.
 
 In YAML la plancia è:
 

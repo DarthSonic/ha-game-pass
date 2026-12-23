@@ -34,9 +34,10 @@ l'intégration Xbox de Home Assistant, votre propre Xbox.
 - **Des notifications partout.** Un blueprint envoie les nouveautés vers des téléphones (avec jaquette
   et lien vers le Store), des entités de notification, des téléviseurs, Alexa et d'autres actions de
   notification, la synthèse vocale, une notification persistante ou vos propres actions.
-- **Tableau de bord inclus.** Choisissez *Xbox Game Pass* quand vous ajoutez un tableau de bord. Il
-  s'adapte aux écrans, du téléphone au téléviseur, et vous pouvez en prendre le contrôle et tout
-  modifier. Un clic sur un jeu affiche ses captures d'écran, sa bande-annonce et sa description.
+- **Tableau de bord inclus.** Il est dans la barre latérale dès la configuration et s'adapte aux
+  écrans, du téléphone au téléviseur. Un clic sur un jeu affiche ses captures d'écran, sa
+  bande-annonce et sa description. Vous pouvez aussi ajouter le vôtre, en prendre le contrôle et tout
+  modifier.
 - **Recherche.** Une vue du tableau de bord cherche dans le catalogue par titre, développeur ou
   éditeur, avec des filtres par plateforme, statut, abonnement, genre, appareils, éditeur, développeur,
   année, classification, note, taille, prix, cloud, Day One et votre liste de suivi, chacun avec
@@ -118,6 +119,7 @@ abonnement, la seconde propose les plateformes de cet abonnement et les autres o
 | Vérifier toutes les | 6 h | Temps entre deux vérifications. Une vérification de plus a lieu peu après une heure d'arrivée ou de départ connue, si bien que les nouveautés n'ont jamais plus de quelques minutes de retard ces jours-là. |
 | Charger les détails de tout le catalogue | activé | Nécessaire pour les recommandations, la liste des genres et la [vue Recherche](#recherche) sur tout le catalogue. Chargé une fois par jour en arrière-plan ; avec Premium et Essential toujours, car c'est là que se trouvent leurs jeux sur le départ. |
 | Outils pour les agents IA d'Assist | activé | Permet à un agent de conversation IA de répondre aux questions sur le Game Pass et d'ajouter des jeux à votre liste de suivi ; voir [Assist](#assist). Les outils accompagnent chaque requête à l'agent et l'allongent un peu. Désactivée, l'option ne retire que ces outils : c'est l'exposition de la liste de suivi à Assist qui décide si un agent la voit comme liste de tâches. |
+| Tableau de bord dans la barre latérale | activé | Affiche le [tableau de bord](#tableau-de-bord) prêt à l'emploi, sauf si vous en avez déjà ajouté un. Avec plusieurs entrées, il reste tant que l'option est activée dans l'une d'elles. |
 
 Changer l'abonnement ou les plateformes supprime les appareils des plateformes qui ne sont plus lues,
 avec leurs entités (et les noms que vous leur avez donnés). La première vérification après un
@@ -326,8 +328,9 @@ associe à chacune l'entité de nouveautés de sa plateforme. Pour la liste de s
 
 ## Tableau de bord
 
-*Paramètres → Tableaux de bord → Ajouter un tableau de bord → Xbox Game Pass* (sous *Tableaux de bord
-communautaires*). Le tableau de bord trouve les entités de lui-même et a cinq vues :
+*Xbox Game Pass* apparaît dans la barre latérale dès que l'intégration est configurée. Si vous avez déjà
+ajouté vous-même un tableau de bord Game Pass, le vôtre reste tel quel et aucun second n'apparaît. Le
+tableau de bord trouve les entités de lui-même et a cinq vues :
 
 - **Nouveautés :** les nouveaux jeux par plateforme avec jaquette, date, genres, note et jeu dans le
   cloud. Une plateforme sans nouveaux jeux vient en dernier.
@@ -378,8 +381,13 @@ listes, les étiquettes sont un peu plus sombres que dans les détails, pour res
 
 Les images montrent l'interface en anglais. Les vues sont de type *Sections*, les colonnes suivent
 donc l'écran : une sur un téléphone, deux sur une tablette en portrait, davantage sur les moniteurs et
-les téléviseurs. Pour modifier le tableau de bord, ouvrez-le, puis *⋮ → Modifier le tableau de bord →
-Prendre le contrôle*. Tout, sauf les listes de jeux, se compose de cartes fournies avec Home Assistant.
+les téléviseurs.
+
+Le tableau de bord de la barre latérale n'est pas modifiable. Pour en avoir un à vous, désactivez
+*Tableau de bord dans la barre latérale* dans les options, puis choisissez *Paramètres → Tableaux de
+bord → Ajouter un tableau de bord → Xbox Game Pass* (sous *Tableaux de bord communautaires*). Pour le
+modifier, ouvrez-le, puis *⋮ → Modifier le tableau de bord → Prendre le contrôle*. Tout, sauf les listes
+de jeux, se compose de cartes fournies avec Home Assistant.
 
 En YAML, le tableau de bord s'écrit :
 

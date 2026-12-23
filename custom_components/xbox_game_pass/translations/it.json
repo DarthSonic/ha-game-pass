@@ -36,7 +36,8 @@
           "include_dlc": "Includi contenuti aggiuntivi e season pass",
           "scan_interval": "Controlla ogni",
           "catalog_details": "Carica i dettagli di tutto il catalogo",
-          "llm_tools": "Strumenti per gli agenti IA di Assist"
+          "llm_tools": "Strumenti per gli agenti IA di Assist",
+          "dashboard": "Plancia nella barra laterale"
         },
         "data_description": {
           "platforms": "Sono offerte solo le piattaforme del tuo abbonamento. Per ogni piattaforma viene creato un dispositivo con sensori, un calendario e un'entità evento, e uno per tutte le piattaforme insieme.",
@@ -44,7 +45,8 @@
           "include_dlc": "Le liste di Microsoft contengono anche contenuti aggiuntivi di giochi del Game Pass. Per impostazione predefinita sono esclusi.",
           "scan_interval": "Ore tra due controlli. Un controllo avviene anche poco dopo un arrivo o un'uscita con orario noto.",
           "catalog_details": "Necessario per il filtro per genere, per i consigli e per la pagina di ricerca su tutto il catalogo. Caricato una volta al giorno in background; con Premium ed Essential sempre, perché lì si trovano le loro uscite.",
-          "llm_tools": "Permette a un agente di conversazione IA (per esempio OpenAI o Google) di rispondere alle domande sul Game Pass e di aggiungere giochi ai giochi seguiti. Gli strumenti accompagnano ogni richiesta all'agente e la allungano un po'; l'agente integrato di Home Assistant non li usa. Disattivata, toglie solo questi strumenti; se un agente vede i giochi seguiti come elenco di cose da fare dipende dalla loro esposizione ad Assist."
+          "llm_tools": "Permette a un agente di conversazione IA (per esempio OpenAI o Google) di rispondere alle domande sul Game Pass e di aggiungere giochi ai giochi seguiti. Gli strumenti accompagnano ogni richiesta all'agente e la allungano un po'; l'agente integrato di Home Assistant non li usa. Disattivata, toglie solo questi strumenti; se un agente vede i giochi seguiti come elenco di cose da fare dipende dalla loro esposizione ad Assist.",
+          "dashboard": "Mostra la plancia già pronta, a meno che tu non ne abbia già aggiunta una tua. Disattivala per nasconderla o prima di aggiungerne una che puoi modificare."
         }
       }
     },

@@ -23,6 +23,8 @@ from homeassistant.loader import async_get_integration
 
 from .const import (
     CLOUD_FILTER_KEY,
+    CONF_DASHBOARD,
+    DEFAULT_DASHBOARD,
     DOMAIN,
     PLATFORM_ALL,
     STRATEGY_FILE,
@@ -33,6 +35,12 @@ from .coordinator import STORE_VERSION, GamePassCoordinator
 from .notifications import async_check_blueprints
 from .services import async_register_services
 from .websocket import async_register_websocket_commands
+
+try:
+    from .dashboard import async_show_dashboard
+except ImportError:
+    # It builds on inner parts of Home Assistant; without them only the sidebar entry is missing.
+    async_show_dashboard = None
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -111,7 +119,29 @@ async def async_setup_entry(hass: HomeAssistant, entry: GamePassConfigEntry) -> 
         coordinator.async_start_installed_sync()
 
     entry.async_on_unload(async_at_started(hass, start_installed_sync))
+    await _async_add_dashboard(hass, entry)
     return True
+
+
+async def _async_add_dashboard(hass: HomeAssistant, entry: GamePassConfigEntry) -> None:
+    """Show the dashboard in the sidebar, unless it is switched off in the options.
+
+    Whatever goes wrong here costs only the sidebar entry, never the setup.
+    """
+    if not entry.options.get(CONF_DASHBOARD, DEFAULT_DASHBOARD):
+        return
+    if async_show_dashboard is None:
+        _LOGGER.warning("The dashboard cannot be added on its own; add it under Dashboards")
+        return
+    try:
+        remove = await async_show_dashboard(hass, entry.entry_id)
+    except Exception:
+        _LOGGER.warning(
+            "The dashboard cannot be added on its own; add it under Dashboards", exc_info=True
+        )
+        return
+    if remove is not None:
+        entry.async_on_unload(remove)
 
 
 def _async_remove_stale(

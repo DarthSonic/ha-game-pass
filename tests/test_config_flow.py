@@ -39,6 +39,7 @@ async def test_user_flow_defaults_to_home_assistant_settings(
     assert result["options"]["tier"] == "ultimate"
     # A new entry gets all platforms of its plan.
     assert result["options"]["platforms"] == ["console", "pc", "ea_play", "ubisoft"]
+    assert result["options"]["dashboard"] is True
     assert result["result"].unique_id == "at_de-at"
 
 
@@ -104,6 +105,7 @@ async def test_options_flow(hass: HomeAssistant, catalog: FakeCatalog) -> None:
         "scan_interval": 3.0,
         "catalog_details": False,
         "llm_tools": False,
+        "dashboard": False,
     }
     result = await hass.config_entries.options.async_configure(result["flow_id"], values)
     assert result["errors"] == {"platforms": "no_platform"}
@@ -121,6 +123,7 @@ async def test_options_flow(hass: HomeAssistant, catalog: FakeCatalog) -> None:
         "scan_interval": 3,
         "catalog_details": False,
         "llm_tools": False,
+        "dashboard": False,
     }
     assert entry.runtime_data.window_weeks == 6
 

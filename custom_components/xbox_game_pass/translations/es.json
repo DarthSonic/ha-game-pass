@@ -36,7 +36,8 @@
           "include_dlc": "Incluir complementos y pases de temporada",
           "scan_interval": "Comprobar cada",
           "catalog_details": "Cargar los detalles de todo el catálogo",
-          "llm_tools": "Herramientas para agentes de IA en Assist"
+          "llm_tools": "Herramientas para agentes de IA en Assist",
+          "dashboard": "Panel en la barra lateral"
         },
         "data_description": {
           "platforms": "Solo se ofrecen las plataformas de tu plan. Para cada plataforma se crea un dispositivo con sensores, un calendario y una entidad de evento, y otro para todas las plataformas juntas.",
@@ -44,7 +45,8 @@
           "include_dlc": "Las listas de Microsoft también contienen complementos de juegos de Game Pass. Por defecto se dejan fuera.",
           "scan_interval": "Horas entre dos comprobaciones. También se comprueba poco después de una llegada o una salida con hora conocida.",
           "catalog_details": "Necesario para el filtro de género, las recomendaciones y la página de búsqueda en todo el catálogo. Se carga una vez al día en segundo plano; con Premium y Essential siempre, porque ahí están sus salidas.",
-          "llm_tools": "Permite que un agente de conversación de IA (por ejemplo OpenAI o Google) responda preguntas sobre Game Pass y añada juegos a tu lista de seguimiento. Las herramientas acompañan cada petición al agente y la alargan un poco; el agente integrado de Home Assistant no las usa. Desactivada, solo quita estas herramientas; si un agente ve la lista de seguimiento como lista de tareas depende de si está expuesta a Assist."
+          "llm_tools": "Permite que un agente de conversación de IA (por ejemplo OpenAI o Google) responda preguntas sobre Game Pass y añada juegos a tu lista de seguimiento. Las herramientas acompañan cada petición al agente y la alargan un poco; el agente integrado de Home Assistant no las usa. Desactivada, solo quita estas herramientas; si un agente ve la lista de seguimiento como lista de tareas depende de si está expuesta a Assist.",
+          "dashboard": "Muestra el panel listo para usar, salvo que ya hayas añadido uno propio. Desactívalo para ocultarlo o antes de añadir uno que puedas editar."
         }
       }
     },

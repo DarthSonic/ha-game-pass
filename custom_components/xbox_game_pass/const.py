@@ -16,6 +16,7 @@ CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_CATALOG_DETAILS: Final = "catalog_details"
 CONF_TIER: Final = "tier"
 CONF_LLM_TOOLS: Final = "llm_tools"
+CONF_DASHBOARD: Final = "dashboard"
 
 PLATFORM_CONSOLE: Final = "console"
 PLATFORM_PC: Final = "pc"
@@ -166,6 +167,14 @@ GAME_PASS_MARKETS: Final = [
 
 STRATEGY_URL: Final = "/xbox_game_pass_frontend"
 STRATEGY_FILE: Final = "xbox-game-pass-strategy.js"
+STRATEGY_TYPE: Final = "custom:xbox-game-pass"
+# The dashboard in the sidebar, with the title, icon and address the dialog for a new one
+# suggests (getCreateSuggestions in the strategy). The dialog picks another address while
+# this one is taken.
+DASHBOARD_PATH: Final = "xbox-game-pass"
+DASHBOARD_TITLE: Final = "Xbox Game Pass"
+DASHBOARD_ICON: Final = "mdi:gamepad-variant"
+DEFAULT_DASHBOARD: Final = True
 
 # Calendar event titles. Entity names, states and attributes are translated by
 # Home Assistant; calendar events are plain text, so they are kept here.

@@ -7,6 +7,7 @@
     "frontend",
     "http",
     "llm",
+    "lovelace",
     "recorder",
     "repairs",
     "websocket_api"

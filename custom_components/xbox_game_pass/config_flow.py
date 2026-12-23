@@ -27,6 +27,7 @@ from homeassistant.helpers.selector import (
 from .api import GamePassClient, GamePassError, market_language
 from .const import (
     CONF_CATALOG_DETAILS,
+    CONF_DASHBOARD,
     CONF_INCLUDE_DLC,
     CONF_LANGUAGE,
     CONF_LLM_TOOLS,
@@ -36,6 +37,7 @@ from .const import (
     CONF_TIER,
     CONF_WINDOW_WEEKS,
     DEFAULT_CATALOG_DETAILS,
+    DEFAULT_DASHBOARD,
     DEFAULT_INCLUDE_DLC,
     DEFAULT_LLM_TOOLS,
     DEFAULT_PLATFORMS,
@@ -112,6 +114,7 @@ class GamePassConfigFlow(ConfigFlow, domain=DOMAIN):
                             CONF_SCAN_INTERVAL: DEFAULT_SCAN_INTERVAL_HOURS,
                             CONF_CATALOG_DETAILS: DEFAULT_CATALOG_DETAILS,
                             CONF_LLM_TOOLS: DEFAULT_LLM_TOOLS,
+                            CONF_DASHBOARD: DEFAULT_DASHBOARD,
                         },
                     )
 
@@ -182,6 +185,7 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
                         CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
                         CONF_CATALOG_DETAILS: bool(user_input[CONF_CATALOG_DETAILS]),
                         CONF_LLM_TOOLS: bool(user_input[CONF_LLM_TOOLS]),
+                        CONF_DASHBOARD: bool(user_input[CONF_DASHBOARD]),
                     }
                 )
 
@@ -232,6 +236,9 @@ class GamePassOptionsFlow(OptionsFlowWithReload):
                 ): BooleanSelector(),
                 probatio.Required(
                     CONF_LLM_TOOLS, default=options.get(CONF_LLM_TOOLS, DEFAULT_LLM_TOOLS)
+                ): BooleanSelector(),
+                probatio.Required(
+                    CONF_DASHBOARD, default=options.get(CONF_DASHBOARD, DEFAULT_DASHBOARD)
                 ): BooleanSelector(),
             }
         )

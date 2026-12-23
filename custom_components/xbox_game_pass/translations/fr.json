@@ -36,7 +36,8 @@
           "include_dlc": "Inclure les extensions et les season pass",
           "scan_interval": "Vérifier toutes les",
           "catalog_details": "Charger les détails de tout le catalogue",
-          "llm_tools": "Outils pour les agents IA d'Assist"
+          "llm_tools": "Outils pour les agents IA d'Assist",
+          "dashboard": "Tableau de bord dans la barre latérale"
         },
         "data_description": {
           "platforms": "Seules les plateformes de votre abonnement sont proposées. Un appareil avec des capteurs, un calendrier et une entité d'événement est créé pour chaque plateforme, et un pour toutes les plateformes ensemble.",
@@ -44,7 +45,8 @@
           "include_dlc": "Les listes de Microsoft contiennent aussi des extensions de jeux du Game Pass. Elles sont exclues par défaut.",
           "scan_interval": "Heures entre deux vérifications. Une vérification a aussi lieu peu après une arrivée ou un départ dont l'heure est connue.",
           "catalog_details": "Nécessaire pour le filtre par genre, les recommandations et la page de recherche sur tout le catalogue. Chargé une fois par jour en arrière-plan ; avec Premium et Essential toujours, car leurs départs s'y trouvent.",
-          "llm_tools": "Permet à un agent de conversation IA (par exemple OpenAI ou Google) de répondre aux questions sur le Game Pass et d'ajouter des jeux à votre liste de suivi. Les outils accompagnent chaque requête à l'agent et l'allongent un peu ; l'agent intégré de Home Assistant ne les utilise pas. Désactivée, l'option ne retire que ces outils ; si un agent voit la liste de suivi comme liste de tâches dépend de son exposition à Assist."
+          "llm_tools": "Permet à un agent de conversation IA (par exemple OpenAI ou Google) de répondre aux questions sur le Game Pass et d'ajouter des jeux à votre liste de suivi. Les outils accompagnent chaque requête à l'agent et l'allongent un peu ; l'agent intégré de Home Assistant ne les utilise pas. Désactivée, l'option ne retire que ces outils ; si un agent voit la liste de suivi comme liste de tâches dépend de son exposition à Assist.",
+          "dashboard": "Affiche le tableau de bord prêt à l'emploi, sauf si vous en avez déjà ajouté un. Désactivez l'option pour le masquer, ou avant d'en ajouter un que vous pouvez modifier."
         }
       }
     },

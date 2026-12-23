@@ -32,9 +32,9 @@ eigene Xbox.
 - **Meldungen überallhin.** Ein Blueprint schickt Neuigkeiten an Handys (mit Cover und Store-Link),
   Benachrichtigungs-Entitäten, Fernseher, Alexa und andere Benachrichtigungsaktionen, Sprachausgabe,
   eine dauerhafte Benachrichtigung oder deine eigenen Aktionen.
-- **Dashboard inklusive.** Wähle *Xbox Game Pass*, wenn du ein Dashboard hinzufügst. Es passt auf
-  Bildschirme vom Handy bis zum Fernseher, und du kannst die Kontrolle übernehmen und alles ändern. Ein
-  Klick auf ein Spiel zeigt seine Screenshots, Trailer und Beschreibung.
+- **Dashboard inklusive.** Es steht gleich nach der Einrichtung in der Seitenleiste und passt auf
+  Bildschirme vom Handy bis zum Fernseher. Ein Klick auf ein Spiel zeigt seine Screenshots, Trailer und
+  Beschreibung. Du kannst auch ein eigenes anlegen, die Kontrolle übernehmen und alles ändern.
 - **Suche.** Eine Seite des Dashboards durchsucht den Katalog nach Titel, Entwickler oder Publisher, mit
   Filtern für Plattform, Status, Abo, Genre, Geräte, Publisher, Entwickler, Jahr, Altersfreigabe,
   Wertung, Größe, Preis, Cloud, Day One und deine Merkliste, jeder mit mehreren Werten zugleich.
@@ -114,6 +114,7 @@ deinem Abo, der zweite bietet die Plattformen dieses Abos und die übrigen Optio
 | Prüfen alle | 6 h | Zeit zwischen zwei Prüfungen. Kurz nach einem bekannten Start- oder Endtermin läuft eine weitere Prüfung, so kommen Neuigkeiten an diesen Tagen höchstens Minuten zu spät. |
 | Details des ganzen Katalogs laden | an | Nötig für Empfehlungen, die Genre-Liste und die [Suchseite](#suche) über den ganzen Katalog. Wird einmal am Tag im Hintergrund geladen; bei Premium und Essential immer, weil dort die Spiele gefunden werden, die gehen. |
 | Werkzeuge für KI-Agenten in Assist | an | Lässt einen KI-Gesprächsagenten Game-Pass-Fragen beantworten und Spiele auf deine Merkliste setzen; siehe [Assist](#assist). Die Werkzeuge gehen bei jeder Anfrage an den Agenten mit und machen sie etwas länger. Ausgeschaltet fallen nur diese Werkzeuge weg: Ob ein Agent die Merkliste als To-do-Liste sieht, legt ihre Freigabe für Assist fest. |
+| Dashboard in der Seitenleiste | an | Zeigt das fertige [Dashboard](#dashboard), außer du hast schon ein eigenes angelegt. Bei mehreren Einträgen bleibt es, solange einer davon die Option an hat. |
 
 Änderst du Abo oder Plattformen, werden die Geräte der Plattformen entfernt, die nicht mehr gelesen
 werden, mit ihren Entitäten (und allen Namen, die du ihnen gegeben hast). Die erste Prüfung nach einer
@@ -319,8 +320,9 @@ Plattform; an der Entität von *Game Pass gesamt* listet `reminder_platforms` si
 
 ## Dashboard
 
-*Einstellungen → Dashboards → Dashboard hinzufügen → Xbox Game Pass* (unter *Community-Dashboards*).
-Das Dashboard findet die Entitäten von selbst und hat fünf Seiten:
+*Xbox Game Pass* erscheint in der Seitenleiste, sobald die Integration eingerichtet ist. Hast du schon
+selbst ein Game-Pass-Dashboard angelegt, bleibt deines, wie es ist, und es kommt kein zweites dazu. Das
+Dashboard findet die Entitäten von selbst und hat fünf Seiten:
 
 - **Neu:** die neuen Spiele je Plattform mit Cover, Datum, Genres, Wertung und Cloud. Eine Plattform
   ohne neue Spiele kommt zuletzt.
@@ -367,8 +369,12 @@ legt fest, wie sehr (Standard `0.8`, `1` für volle Farbe).
 
 Die Bilder zeigen die englische Oberfläche. Die Seiten nutzen den Ansichtstyp *Abschnitte*, deshalb
 folgen die Spalten dem Bildschirm: eine auf einem Handy, zwei auf einem Tablet im Hochformat, mehr auf
-Monitoren und Fernsehern. Um das Dashboard zu ändern, öffne es, *⋮ → Dashboard bearbeiten → Kontrolle
-übernehmen*. Alles außer den Spielelisten sind Karten, die Home Assistant mitbringt.
+Monitoren und Fernsehern.
+
+Das Dashboard in der Seitenleiste lässt sich nicht bearbeiten. Für ein eigenes schalte in den Optionen
+*Dashboard in der Seitenleiste* aus und wähle dann *Einstellungen → Dashboards → Dashboard hinzufügen →
+Xbox Game Pass* (unter *Community-Dashboards*). Um es zu ändern, öffne es, *⋮ → Dashboard bearbeiten →
+Kontrolle übernehmen*. Alles außer den Spielelisten sind Karten, die Home Assistant mitbringt.
 
 In YAML lautet das Dashboard:
 

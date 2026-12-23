@@ -44,7 +44,8 @@
           "include_dlc": "Erweiterungen und Season Passes mitzählen",
           "scan_interval": "Prüfen alle",
           "catalog_details": "Details des ganzen Katalogs laden",
-          "llm_tools": "Werkzeuge für KI-Agenten in Assist"
+          "llm_tools": "Werkzeuge für KI-Agenten in Assist",
+          "dashboard": "Dashboard in der Seitenleiste"
         },
         "data_description": {
           "platforms": "Angeboten werden nur die Plattformen deines Abos. Je Plattform entsteht ein Gerät mit Sensoren, Kalender und Ereignis-Entität, dazu eines für alle Plattformen zusammen.",
@@ -52,7 +53,8 @@
           "include_dlc": "Die Listen von Microsoft enthalten auch Erweiterungen zu Game-Pass-Spielen. Sie sind standardmäßig ausgeblendet.",
           "scan_interval": "Stunden zwischen zwei Prüfungen. Kurz nach einem bekannten Start- oder Endtermin wird zusätzlich geprüft.",
           "catalog_details": "Nötig für den Genre-Filter, die Empfehlungen und die Suchseite über den ganzen Katalog. Wird einmal am Tag im Hintergrund geladen; bei Premium und Essential immer, weil dort die Abgänge herkommen.",
-          "llm_tools": "Damit kann ein KI-Gesprächsagent (zum Beispiel OpenAI oder Google) Fragen zum Game Pass beantworten und Spiele auf deine Merkliste setzen. Die Werkzeuge gehen bei jeder Anfrage an den Agenten mit und machen sie etwas länger; der eingebaute Agent von Home Assistant nutzt sie nicht. Ausgeschaltet fallen nur diese Werkzeuge weg; ob ein Agent die Merkliste als To-do-Liste sieht, legt ihre Freigabe für Assist fest."
+          "llm_tools": "Damit kann ein KI-Gesprächsagent (zum Beispiel OpenAI oder Google) Fragen zum Game Pass beantworten und Spiele auf deine Merkliste setzen. Die Werkzeuge gehen bei jeder Anfrage an den Agenten mit und machen sie etwas länger; der eingebaute Agent von Home Assistant nutzt sie nicht. Ausgeschaltet fallen nur diese Werkzeuge weg; ob ein Agent die Merkliste als To-do-Liste sieht, legt ihre Freigabe für Assist fest.",
+          "dashboard": "Zeigt das fertige Dashboard, außer du hast schon ein eigenes angelegt. Schalte es aus, um es auszublenden oder bevor du eines anlegst, das du bearbeiten kannst."
         }
       }
     },

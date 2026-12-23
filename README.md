@@ -31,9 +31,9 @@ integration of Home Assistant, your own Xbox.
 - **Notifications anywhere.** A blueprint sends news to phones (with cover image and store link),
   notify entities, TVs, Alexa and other notify actions, text-to-speech, a persistent notification, or
   your own actions.
-- **Dashboard included.** Pick *Xbox Game Pass* when you add a dashboard. It fits screens from phones to
-  TVs, and you can take control and change everything. A click on a game shows its screenshots,
-  trailer and description.
+- **Dashboard included.** It is in the sidebar right after the setup and fits screens from phones to
+  TVs. A click on a game shows its screenshots, trailer and description. You can also add one of your
+  own, take control and change everything.
 - **Search.** A page of the dashboard searches the catalog by title, developer or publisher, with
   filters for platform, status, plan, genre, devices, publisher, developer, year, age rating,
   rating, size, price, cloud, Day One and your watchlist, each with several values at once.
@@ -109,6 +109,7 @@ second offers the platforms of that plan and the other options.
 | Check every | 6 h | Time between two checks. One more check runs shortly after a known arrival or departure time, so news is never more than minutes late on those days. |
 | Load details of the whole catalog | on | Needed for recommendations, the genre list and the [search page](#search) over the whole catalog. Loaded once a day in the background; with Premium and Essential always, since their leaving games are found there. |
 | Tools for AI agents in Assist | on | Lets an AI conversation agent answer Game Pass questions and put games on your watchlist; see [Assist](#assist). The tools go along with every request to the agent and make it a little longer. Switched off, only these tools go: whether an agent sees the watchlist as a to-do list is set by exposing it to Assist. |
+| Dashboard in the sidebar | on | Shows the ready-made [dashboard](#dashboard), unless you already added one of your own. With several entries it stays while one of them has this on. |
 
 Changing the plan or the platforms removes the devices of platforms that are no longer read, with
 their entities (and any names you gave them). The first check after a change only learns the new
@@ -299,8 +300,9 @@ platform; on the entity of *Game Pass Overall*, `reminder_platforms` lists them 
 
 ## Dashboard
 
-*Settings → Dashboards → Add dashboard → Xbox Game Pass* (under *Community dashboards*). The
-dashboard finds the entities on its own and has five views:
+*Xbox Game Pass* appears in the sidebar as soon as the integration is set up. If you already added a
+Game Pass dashboard yourself, yours stays as it is and no second one appears. The dashboard finds the
+entities on its own and has five views:
 
 - **New:** the new games per platform with cover, date, genres, rating and cloud play. A platform
   without new games comes last.
@@ -345,8 +347,12 @@ much (default `0.8`, `1` for full colour).
 ![On a phone: the list of new games, and the details of one game filling the screen](https://raw.githubusercontent.com/DarthSonic/ha-game-pass/main/docs/images/phone.jpg)
 
 The views are sections views, so the columns follow the screen: one on a phone, two on a tablet in
-portrait, more on monitors and TVs. To change the dashboard, open it, *⋮ → Edit dashboard → Take
-control*. Everything except the game lists are cards that come with Home Assistant.
+portrait, more on monitors and TVs.
+
+The dashboard in the sidebar cannot be edited. For one of your own, turn off *Dashboard in the
+sidebar* in the options, then choose *Settings → Dashboards → Add dashboard → Xbox Game Pass* (under
+*Community dashboards*). To change it, open it, *⋮ → Edit dashboard → Take control*. Everything except
+the game lists are cards that come with Home Assistant.
 
 In YAML the dashboard is:
 
