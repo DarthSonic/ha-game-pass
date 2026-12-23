@@ -342,6 +342,9 @@ e ha cinque viste:
 - **Cerca:** tutto il catalogo con testo e filtri, vedi [Ricerca](#ricerca). Senza l'integrazione Xbox
   è la quarta vista.
 
+Se nella plancia compare *Timeout waiting for strategy element*, la pagina era già aperta durante la configurazione, oppure
+è stata caricata mentre Home Assistant si avviava. Ricaricala una volta; chiudi e riapri l'app.
+
 **Fai clic su un gioco** (sulla copertina o sul titolo) per aprirne i dettagli: un carosello di
 screenshot e trailer (con audio, nei browser attuali e nelle app Companion), la descrizione completa,
 generi, valutazione, piattaforme, gli abbonamenti che comprendono il gioco, dimensioni, classificazione

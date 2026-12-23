@@ -351,6 +351,9 @@ entidades por sí solo y tiene cinco vistas:
 - **Buscar:** todo el catálogo con texto y filtros; consulta [Búsqueda](#búsqueda). Sin la
   integración Xbox, es la cuarta vista.
 
+Si en el panel aparece *Timeout waiting for strategy element*, la página ya estaba abierta al configurar la
+integración, o se cargó mientras Home Assistant arrancaba. Recárgala una vez; cierra la app y vuelve a abrirla.
+
 **Haz clic en un juego** (en su portada o en su título) para abrir sus detalles: un carrusel de
 capturas y tráileres (con sonido, en los navegadores actuales y en las apps Companion), la
 descripción completa, géneros, valoración, plataformas, los planes que incluyen el juego, tamaño,

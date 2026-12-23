@@ -16,7 +16,10 @@
       "cannot_connect": "Impossible de joindre le catalogue du Game Pass. Réessayez plus tard.",
       "no_catalog": "Il n'existe pas de catalogue du Game Pass pour cette région."
     },
-    "abort": { "already_configured": "Cette région et cette langue sont déjà configurées." }
+    "abort": { "already_configured": "Cette région et cette langue sont déjà configurées." },
+    "create_entry": {
+      "default": "**Rechargez une fois Home Assistant dans le navigateur** ; fermez et rouvrez l'application. Le tableau de bord *Xbox Game Pass* de la barre latérale fonctionne alors. Les pages ouvertes avant la configuration ne le connaissent pas encore."
+    }
   },
   "options": {
     "step": {

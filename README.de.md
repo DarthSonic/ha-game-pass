@@ -343,6 +343,9 @@ Dashboard findet die Entitäten von selbst und hat fünf Seiten:
 - **Suche:** der ganze Katalog mit Text und Filtern, siehe [Suche](#suche). Ohne die Xbox-Integration
   ist sie die vierte Seite.
 
+Steht im Dashboard *Timeout waiting for strategy element*, war die Seite beim Einrichten schon offen, oder sie
+wurde geladen, während Home Assistant noch startete. Lade sie einmal neu; die App schließt und öffnest du neu.
+
 **Klick auf ein Spiel** (sein Cover oder seinen Titel), und seine Details öffnen sich: ein Karussell
 aus Screenshots und Trailern (mit Ton, in aktuellen Browsern und den Companion-Apps), die volle
 Beschreibung, Genres, Wertung, Plattformen, die Abos, die das Spiel enthalten, Größe, Altersfreigabe und

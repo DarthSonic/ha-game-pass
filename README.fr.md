@@ -353,6 +353,9 @@ tableau de bord trouve les entités de lui-même et a cinq vues :
 - **Recherche :** tout le catalogue avec texte et filtres, voir [Recherche](#recherche). Sans
   l'intégration Xbox, c'est la quatrième vue.
 
+Si le tableau de bord affiche *Timeout waiting for strategy element*, la page était déjà ouverte lors de la configuration,
+ou elle a été chargée pendant le démarrage de Home Assistant. Rechargez-la une fois ; fermez et rouvrez l'application.
+
 **Cliquez sur un jeu** (sa jaquette ou son titre) pour ouvrir ses détails : un carrousel de captures
 d'écran et de bandes-annonces (avec le son, dans les navigateurs récents et les applications
 Companion), la description complète, les genres, la note, les plateformes, les abonnements qui

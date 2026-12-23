@@ -323,6 +323,9 @@ entities on its own and has five views:
 - **Search:** the whole catalog with text and filters, see [Search](#search). Without the Xbox
   integration it is the fourth view.
 
+If the dashboard says *Timeout waiting for strategy element*, the page was already open when the integration was
+set up, or it loaded while Home Assistant was still starting. Reload it once; close and reopen the app.
+
 **Click a game** (its cover or its title) to open its details: a carousel of screenshots and
 trailers (with sound, in current browsers and the Companion apps), the full description,
 genres, rating, platforms, the plans that hold the game, size, age rating and store price, a link
