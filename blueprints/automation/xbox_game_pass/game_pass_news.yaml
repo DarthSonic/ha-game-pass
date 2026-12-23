@@ -122,8 +122,10 @@ blueprint:
         notify_services:
           name: Notify actions by name
           description: >-
-            Names of notify actions without "notify.", for example
-            lg_webos_tv_living_room or alexa_media_kitchen_echo. They get the full text.
+            For targets that are an action and not an entity, for example
+            lg_webos_tv_living_room. Home Assistant cannot list actions here, so the list is
+            empty: type the name and press Enter. You find the names under Developer tools >
+            Actions, search for "notify". They get the full text.
           default: []
           selector:
             select:
@@ -133,8 +135,8 @@ blueprint:
         speak_services:
           name: Notify actions that read aloud
           description: >-
-            Notify actions of speakers, for example alexa_media_kitchen_echo. They get a short
-            text made for listening.
+            Notify actions of speakers, for example alexa_media_kitchen_echo. Type the name and
+            press Enter, as above. They get a short text made for listening.
           default: []
           selector:
             select:
