@@ -396,9 +396,10 @@ strategy:
   # search: false      ohne die Seite Suche
 ```
 
-Jede Seite endet mit einer Fußzeile über die ganze Breite mit zwei Links zur Unterstützung des
-Projekts, auf GitHub Sponsors und auf Ko-fi. Die Knöpfe zeichnet das Dashboard selbst, es lädt also
-nichts von anderen Seiten; `sponsor: false` lässt die Fußzeile weg.
+Unten am Bildschirmrand hat jede Seite eine schmale, halbtransparente Fußzeile mit zwei kleinen Links
+zur Unterstützung des Projekts, auf GitHub Sponsors und auf Ko-fi. Die Knöpfe zeichnet das Dashboard
+selbst, es lädt also nichts von anderen Seiten. Das *x* blendet die Fußzeile für 30 Tage aus,
+`sponsor: false` lässt sie ganz weg.
 
 Mit `layout: grid` werden die Listen zu Cover-Rastern, hier die Seite *Entdecken*:
 

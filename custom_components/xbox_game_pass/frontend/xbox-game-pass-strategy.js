@@ -49,11 +49,8 @@ const SOURCE_PLATFORMS = ["console", "pc", "ea_play", "ubisoft"];
 const MAX_GAMERS = 6;
 const CARD_TYPE = "xbox-game-pass-games";
 const SEARCH_TYPE = "xbox-game-pass-search";
+// The footer of the views, from support-footer.js beside this file.
 const SUPPORT_TYPE = "xbox-game-pass-support";
-const SUPPORT_LINKS = {
-  github: "https://github.com/sponsors/DarthSonic",
-  kofi: "https://ko-fi.com/darthsonic",
-};
 
 const ICONS = {
   console: "mdi:gamepad-variant",
@@ -198,7 +195,6 @@ const TEXT = {
     until: "until",
     cloud: "Cloud",
     stars: "{n} of 5 stars",
-    support: { github: "Sponsor me on GitHub", kofi: "Support me on Ko-fi" },
     details: {
       since: "On Game Pass since {date}",
       comes: "Joins Game Pass on {date}",
@@ -371,7 +367,6 @@ const TEXT = {
     until: "bis",
     cloud: "Cloud",
     stars: "{n} von 5 Sternen",
-    support: { github: "Auf GitHub sponsern", kofi: "Auf Ko-fi unterstützen" },
     details: {
       since: "Seit {date} im Game Pass",
       comes: "Ab {date} im Game Pass",
@@ -545,7 +540,6 @@ const TEXT = {
     until: "jusqu'au",
     cloud: "Cloud",
     stars: "{n} étoiles sur 5",
-    support: { github: "Me soutenir sur GitHub", kofi: "Me soutenir sur Ko-fi" },
     details: {
       since: "Dans le Game Pass depuis le {date}",
       comes: "Arrive dans le Game Pass le {date}",
@@ -721,7 +715,6 @@ const TEXT = {
     until: "hasta el",
     cloud: "Cloud",
     stars: "{n} de 5 estrellas",
-    support: { github: "Patrocíname en GitHub", kofi: "Apóyame en Ko-fi" },
     details: {
       since: "En Game Pass desde el {date}",
       comes: "Llega a Game Pass el {date}",
@@ -897,7 +890,6 @@ const TEXT = {
     until: "fino al",
     cloud: "Cloud",
     stars: "{n} stelle su 5",
-    support: { github: "Sponsorizzami su GitHub", kofi: "Sostienimi su Ko-fi" },
     details: {
       since: "Nel Game Pass dal {date}",
       comes: "Arriva nel Game Pass il {date}",
@@ -1111,9 +1103,9 @@ function section(cards, columnSpan) {
   return result;
 }
 
-function supportSection(columns) {
-  // The footer of a view: a section as wide as the view, below all others.
-  return section([{ type: `custom:${SUPPORT_TYPE}`, grid_options: { columns: "full" } }], columns);
+function supportFooter() {
+  // As wide as the view, whatever its columns: by default a footer is 600 px wide and centred.
+  return { card: { type: `custom:${SUPPORT_TYPE}` }, max_width: 10000 };
 }
 
 function badge(entity, name) {
@@ -1430,7 +1422,7 @@ class XboxGamePassDashboardStrategy extends HTMLElement {
       }
     }
     if (config.sponsor !== false) {
-      for (const view of views) view.sections.push(supportSection(view.max_columns || 4));
+      for (const view of views) view.footer = supportFooter();
     }
     return { title: config.title || T.title, views };
   }
@@ -3649,75 +3641,10 @@ class XboxGamePassSearchCard extends XboxGamePassGamesCard {
   }
 }
 
-/* --- footer card: links to support the project ---------------------------------- */
-
-// Octicons' heart-fill (MIT, GitHub Inc.), as on the button of the README.
-const HEART =
-  "M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 " +
-  "10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 " +
-  "1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.044 5.231-3.886 6.818a22.094 22.094 0 0 " +
-  "1-3.433 2.48 20.11 20.11 0 0 1-.31.17l-.018.01-.008.004a.75.75 0 0 1-.69 0Z";
-
-function supportHtml(T) {
-  // The two buttons of the README, drawn here: the dashboard loads nothing from other sites.
-  const link = (key, icon) =>
-    `<a class="sponsor ${key}" href="${SUPPORT_LINKS[key]}" target="_blank" ` +
-    `rel="noreferrer noopener">${icon}${esc(T.support[key])}</a>`;
-  return (
-    `<div class="support">` +
-    link("github", `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${HEART}"/></svg>`) +
-    link("kofi", `<ha-icon icon="mdi:coffee" aria-hidden="true"></ha-icon>`) +
-    `</div>`
-  );
-}
-
-const SUPPORT_STYLE = `
-  :host { display: block; }
-  .support {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-    gap: 10px 12px; padding: 18px 8px 6px; border-top: 1px solid var(--divider-color);
-  }
-  .sponsor {
-    box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px;
-    height: 30px; padding: 0 14px 0 12px; border-radius: 8px; white-space: nowrap;
-    color: #202020; text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial,
-      sans-serif;
-  }
-  .sponsor:hover { filter: brightness(1.07); }
-  .sponsor:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-  .github { background: #ea4aaa; }
-  .github svg { width: 19px; height: 19px; fill: #fff; }
-  .kofi { background: #72a4f2; }
-  .kofi ha-icon { --mdc-icon-size: 20px; color: #fff; }
-`;
-
-class XboxGamePassSupportCard extends HTMLElement {
-  setConfig(config) {
-    this._config = config || {};
-  }
-
-  set hass(hass) {
-    const T = texts(hass);
-    if (this._texts === T) return; // drawn once per language
-    this._texts = T;
-    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
-    this.shadowRoot.innerHTML = `<style>${SUPPORT_STYLE}</style>${supportHtml(T)}`;
-  }
-
-  getCardSize() {
-    return 1;
-  }
-
-  getGridOptions() {
-    return { columns: "full", rows: "auto" };
-  }
-}
-
 // Building blocks, for the tests of this file.
 XboxGamePassGamesCard.render = {
   listHtml, dialogHtml, detailParts, statusText, remindHtml, remindPlatforms, neededPlan, sized,
-  esc, texts, supportHtml, daysText, languages: Object.keys(TEXT),
+  esc, texts, daysText, languages: Object.keys(TEXT),
   facetsHtml, facetOptions, facetLabel, activeHtml, activeItems, priceLabel, groupTitle,
   searchGroups: SEARCH_GROUPS, searchSorts: SEARCH_SORTS,
 };
@@ -3748,11 +3675,6 @@ if (!customElements.get(SEARCH_TYPE)) {
     preview: false,
     documentationURL: "https://github.com/DarthSonic/ha-game-pass#dashboard",
   });
-}
-
-if (!customElements.get(SUPPORT_TYPE)) {
-  // Not in the card picker: it is the footer of the dashboard.
-  customElements.define(SUPPORT_TYPE, XboxGamePassSupportCard);
 }
 
 if (!customElements.get("ll-strategy-dashboard-xbox-game-pass")) {

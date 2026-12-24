@@ -406,9 +406,10 @@ strategy:
   # search: false      sin la vista Buscar
 ```
 
-Cada vista termina con un pie a todo el ancho con dos enlaces para apoyar el proyecto, en GitHub
-Sponsors y en Ko-fi. Los botones los dibuja el propio panel, así que no carga nada de otros sitios;
-`sponsor: false` quita el pie.
+En la parte inferior de la pantalla, cada vista tiene un pie estrecho y semitransparente con dos
+pequeños enlaces para apoyar el proyecto, en GitHub Sponsors y en Ko-fi. Los botones los dibuja el
+propio panel, así que no carga nada de otros sitios. La *x* oculta el pie durante 30 días;
+`sponsor: false` lo quita del todo.
 
 Con `layout: grid`, las listas se convierten en cuadrículas de portadas; aquí, la vista *Descubrir*:
 

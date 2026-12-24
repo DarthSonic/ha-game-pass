@@ -167,6 +167,8 @@ GAME_PASS_MARKETS: Final = [
 
 STRATEGY_URL: Final = "/xbox_game_pass_frontend"
 STRATEGY_FILE: Final = "xbox-game-pass-strategy.js"
+# The footer of the dashboard, a file of the template.
+SUPPORT_FILE: Final = "support-footer.js"
 STRATEGY_TYPE: Final = "custom:xbox-game-pass"
 # The dashboard in the sidebar, with the title, icon and address the dialog for a new one
 # suggests (getCreateSuggestions in the strategy). The dialog picks another address while

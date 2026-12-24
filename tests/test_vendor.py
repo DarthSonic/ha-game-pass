@@ -50,7 +50,7 @@ async def test_only_the_dashboard_files_are_served(
     hass.config.components.add("frontend")
     with patch("custom_components.xbox_game_pass.add_extra_js_url") as add_module:
         await setup(hass, entry)
-    module = add_module.call_args.args[1]
+    module = add_module.call_args_list[0].args[1]
     script = (FRONTEND / STRATEGY_FILE).read_text(encoding="utf-8")
     match = re.search(r'const HLS_URL = "([^"]+)";', script)
     assert match is not None

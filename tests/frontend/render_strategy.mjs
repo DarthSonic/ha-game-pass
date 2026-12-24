@@ -212,7 +212,6 @@ process.stdout.write(
     watch,
     plans,
     plan,
-    support: R.supportHtml(T),
     // Every language's texts, and the days left of a game in its last days.
     texts: Object.fromEntries(R.languages.map((language) => [language, R.texts({ language })])),
     days: Object.fromEntries([3, 1, 0].map((n) => [n, R.daysText({ days_left: n }, T)])),

@@ -395,9 +395,10 @@ strategy:
   # search: false      senza la vista Cerca
 ```
 
-Ogni vista termina con un piè di pagina su tutta la larghezza con due link per sostenere il progetto,
-su GitHub Sponsors e su Ko-fi. I pulsanti li disegna la plancia stessa, quindi non carica nulla da
-altri siti; `sponsor: false` omette il piè di pagina.
+In fondo allo schermo ogni vista ha un piè di pagina sottile e semitrasparente con due piccoli link per
+sostenere il progetto, su GitHub Sponsors e su Ko-fi. I pulsanti li disegna la plancia stessa, quindi
+non carica nulla da altri siti. La *x* nasconde il piè di pagina per 30 giorni; `sponsor: false` lo
+toglie del tutto.
 
 Con `layout: grid` gli elenchi diventano griglie di copertine, qui la vista *Scopri*:
 

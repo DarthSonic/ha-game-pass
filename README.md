@@ -374,9 +374,10 @@ strategy:
   # search: false      leave out the Search view
 ```
 
-Each view ends in a footer across its whole width with two links to support the project, on GitHub
-Sponsors and on Ko-fi. The buttons are drawn by the dashboard itself, so it loads nothing from other
-sites; `sponsor: false` leaves the footer out.
+At the bottom of the screen each view has a low, half-transparent footer with two small links to
+support the project, on GitHub Sponsors and on Ko-fi. The buttons are drawn by the dashboard itself,
+so it loads nothing from other sites. The *x* hides the footer for 30 days; `sponsor: false` leaves
+it out for good.
 
 With `layout: grid` the lists become grids of covers, here the *Discover* view:
 

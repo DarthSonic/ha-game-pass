@@ -338,10 +338,10 @@ async def test_view_layouts(
 
     # Three lists in equal parts of the width.
     assert views["upcoming"]["max_columns"] == 3
-    assert all("column_span" not in s for s in views["upcoming"]["sections"][:-1])
+    assert all("column_span" not in s for s in views["upcoming"]["sections"])
 
     discover = views["discover"]
-    filters, recommendations, *others, footer = discover["sections"]
+    filters, recommendations, *others = discover["sections"]
     # The filters and the recommendations are bars over the whole width, each filter tile one
     # column of the view wide; below them the popular lists and the catalog, a column each.
     assert discover["max_columns"] == 3
@@ -364,8 +364,6 @@ async def test_view_layouts(
     grid = generate(hass, tmp_path, config={"layout": "grid"})["dashboard"]["views"]
     covers = next(v for v in grid if v["path"] == "discover")["sections"][1]["cards"][1]
     assert (covers["layout"], covers["page_size"]) == ("grid", 20)
-    assert footer["column_span"] == 3
-    assert footer["cards"][0]["type"] == "custom:xbox-game-pass-support"
 
 
 async def test_game_dialog(
@@ -700,8 +698,8 @@ async def test_search_page(
     result = generate(hass, tmp_path, search={"answer": answer, "filters": filters, "whole": whole})
     view = next(v for v in result["dashboard"]["views"] if v["path"] == "search")
     assert (view["title"], view["icon"]) == ("Suche", "mdi:magnify")
-    main, footer = view["sections"]
-    assert main["column_span"] == view["max_columns"] == footer["column_span"]
+    (main,) = view["sections"]
+    assert main["column_span"] == view["max_columns"]
     (card,) = main["cards"]
     assert card["type"] == "custom:xbox-game-pass-search"
     assert card["grid_options"] == {"columns": "full"}
@@ -788,44 +786,34 @@ async def test_search_page(
     assert answer["games"][0]["title"].split(":")[0] in games
 
 
-FOOTER = {
-    "type": "grid",
-    "cards": [{"type": "custom:xbox-game-pass-support", "grid_options": {"columns": "full"}}],
-}
+# Wider than any view, so as wide as the view: by default a footer is 600 px wide and centred.
+FOOTER = {"card": {"type": "custom:xbox-game-pass-support"}, "max_width": 10000}
 
 
 async def test_support_footer(
     hass: HomeAssistant, catalog: FakeCatalog, entry: MockConfigEntry, tmp_path: Path
 ) -> None:
-    """Every view ends in a footer as wide as the view, with the two links to support."""
+    """Every view has the footer with the links to support the project."""
     await setup(hass, entry)
     result = generate(hass, tmp_path, config={"max_columns": 3})
     views = result["dashboard"]["views"]
     assert len(views) >= 3
     for view in views:
-        assert view["sections"][-1] == {**FOOTER, "column_span": 3}
-        assert FOOTER["cards"][0] not in [c for s in view["sections"][:-1] for c in s["cards"]]
-    support = result["support"]
-    assert 'href="https://github.com/sponsors/DarthSonic" target="_blank"' in support
-    assert 'href="https://ko-fi.com/darthsonic" target="_blank"' in support
-    assert "Auf GitHub sponsern" in support and "Auf Ko-fi unterstützen" in support
-    assert "<img" not in support  # drawn here, nothing loaded from other sites
+        assert view["footer"] == FOOTER
+        assert "support" not in json.dumps(view["sections"])
     # The footer is not offered in the card picker.
     assert [card["type"] for card in result["cards"]] == [
         "xbox-game-pass-games",
         "xbox-game-pass-search",
     ]
 
-    english = generate(hass, tmp_path, language="en")
-    assert "Sponsor me on GitHub" in english["support"]
-    assert "Support me on Ko-fi" in english["support"]
-
     # It can be left out.
     dashboard = generate(hass, tmp_path, config={"sponsor": False})["dashboard"]
-    assert not [c for c in cards(dashboard) if c["type"] == "custom:xbox-game-pass-support"]
+    assert not [v for v in dashboard["views"] if "footer" in v]
+    assert "support" not in json.dumps(dashboard)
 
 
 async def test_support_footer_before_setup(hass: HomeAssistant, tmp_path: Path) -> None:
     """Also the page that explains the setup has the footer."""
     dashboard = generate(hass, tmp_path)["dashboard"]
-    assert dashboard["views"][0]["sections"][-1] == {**FOOTER, "column_span": 4}
+    assert dashboard["views"][0]["footer"] == FOOTER

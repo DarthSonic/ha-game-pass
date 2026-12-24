@@ -29,6 +29,7 @@ from .const import (
     PLATFORM_ALL,
     STRATEGY_FILE,
     STRATEGY_URL,
+    SUPPORT_FILE,
     WATCH_INSTALLED_KEY,
 )
 from .coordinator import STORE_VERSION, GamePassCoordinator
@@ -54,10 +55,12 @@ PLATFORMS = [
     Platform.TODO,
 ]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-# The files of the frontend folder that the dashboard loads: the strategy, and the trailer
-# player (HLS_URL in the strategy). Only these are served, each at its own path, so the
-# notes and the licence beside hls.js, and any file added to the folder later, are not.
-FRONTEND_FILES = (STRATEGY_FILE, "vendor/hls.min.js")
+# The files of the frontend folder that the dashboard loads: the strategy and its footer with
+# the page, and the trailer player (HLS_URL in the strategy) when it is needed. Only these are
+# served, each at its own path, so the notes and the licence beside hls.js, and any file added
+# to the folder later, are not.
+FRONTEND_MODULES = (STRATEGY_FILE, SUPPORT_FILE)
+FRONTEND_FILES = (*FRONTEND_MODULES, "vendor/hls.min.js")
 
 type GamePassConfigEntry = ConfigEntry[GamePassCoordinator]
 
@@ -87,16 +90,17 @@ async def _async_register_frontend(hass: HomeAssistant) -> None:
         return
     integration = await async_get_integration(hass, DOMAIN)
     folder = Path(__file__).parent / "frontend"
-    # The content hash in the URL makes browsers and the Companion app load a changed
-    # file at once, also when the version stays the same (a manual copy, a beta).
-    digest = await hass.async_add_executor_job(_file_digest, folder / STRATEGY_FILE)
     await hass.http.async_register_static_paths(
         [
             StaticPathConfig(f"{STRATEGY_URL}/{name}", str(folder / name), cache_headers=False)
             for name in FRONTEND_FILES
         ]
     )
-    add_extra_js_url(hass, f"{STRATEGY_URL}/{STRATEGY_FILE}?v={integration.version}-{digest}")
+    for name in FRONTEND_MODULES:
+        # The content hash in the URL makes browsers and the Companion app load a changed
+        # file at once, also when the version stays the same (a manual copy, a beta).
+        digest = await hass.async_add_executor_job(_file_digest, folder / name)
+        add_extra_js_url(hass, f"{STRATEGY_URL}/{name}?v={integration.version}-{digest}")
 
 
 def _file_digest(path: Path) -> str:

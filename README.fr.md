@@ -409,9 +409,10 @@ strategy:
   # search: false      sans la vue Recherche
 ```
 
-Chaque vue se termine par un pied de page sur toute sa largeur avec deux liens pour soutenir le projet,
-sur GitHub Sponsors et sur Ko-fi. Les boutons sont dessinés par le tableau de bord lui-même, qui ne
-charge donc rien depuis d'autres sites ; `sponsor: false` retire le pied de page.
+En bas de l'écran, chaque vue a un pied de page étroit et semi-transparent avec deux petits liens pour
+soutenir le projet, sur GitHub Sponsors et sur Ko-fi. Les boutons sont dessinés par le tableau de bord
+lui-même, qui ne charge donc rien depuis d'autres sites. Le *x* masque le pied de page pendant
+30 jours ; `sponsor: false` le retire complètement.
 
 Avec `layout: grid`, les listes deviennent des grilles de jaquettes, ici la vue *Découvrir* :
 
